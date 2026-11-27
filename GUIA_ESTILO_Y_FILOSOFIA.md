@@ -3,7 +3,7 @@
 **Proyecto:** `Geometry_and_Physics` (Rama: `main`)  
 **Alcance:** Manual único del **CÓMO** se diseña, imparte y maqueta cada sesión (Notas de Lectura, Diapositivas Beamer, Tareas Semanales y Laboratorios Semi-Resueltos en Jupyter).  
 **Documentos complementarios (sin traslape):**
-* [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md) — **El QUÉ y CUÁNDO:** currículo de 54 sesiones (Fase I) + Fase II, lecturas por capa y prerrequisitos para intercalado.
+* [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md) — **El QUÉ y CUÁNDO:** currículo continuo en cuatro etapas (`M00`–`M14`, `S01`–`S74`), lecturas por capa y prerrequisitos para intercalado.
 * [`CONVENCIONES_MATEMATICAS.md`](CONVENCIONES_MATEMATICAS.md) — **El DICCIONARIO:** signos, composición de grupos, formas torcidas, signos simplécticos, notación de Dirac y macros LaTeX.
 
 ---
@@ -13,20 +13,20 @@
 1. **Constructivismo Subterráneo (No Declarativo):**
    - El aprendizaje constructivista guía la secuencia de experimentos, fallos productivos y teoremas, pero **nunca se nombra explícitamente** en los materiales de clase.
    - **Prohibición estricta de meta-etiquetas docentes:**
-     - ❌ *Prohibido:* *"Reto en clase (8 minutos)"*, *"Actividad 1"*, *"Discusión 2"*, *"Pregunta de consolidación"*, *"Preguntas de arranque"*, *"Cuestiones conceptuales"*, *"Para reflexionar en equipo"*, *"Mecanismo neurocognitivo"*.
+     - *Prohibido:* *"Reto en clase (8 minutos)"*, *"Actividad 1"*, *"Discusión 2"*, *"Pregunta de consolidación"*, *"Preguntas de arranque"*, *"Cuestiones conceptuales"*, *"Para reflexionar en equipo"*, *"Mecanismo neurocognitivo"*.
    - **Títulos 100% Disciplinares:**
      - Todo título de diapositiva, sección o problema es puramente matemático, geométrico o físico (e.g., *La Geometría de la Rigidez y la Condición $R^T R = I$*, *De $C_4$ al Plano Complejo*).
 
 2. **Cero Referencias hacia el Futuro (No Spoilers):**
    - Cada sesión es conceptualmente autosuficiente y se apoya exclusivamente en lo construido en sesiones anteriores (`1..k-1`) según [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md).
-   - ❌ *Prohibido:* *"como veremos en el módulo 3"*, *"esto se entenderá cuando veamos Berry"*.
+   - *Prohibido:* *"como veremos en el módulo 3"*, *"esto se entenderá cuando veamos Berry"*.
 
 3. **Universalidad y Cero Etiquetas Profesionales:**
-   - No clasificar ideas por perfil profesional (❌ *"útil para ingenieros"*, *"un físico hace esto"*). El lenguaje es claro, riguroso y formativo para ciencias físico-matemáticas.
+   - No clasificar ideas por perfil profesional (evitar *"útil para ingenieros"*, *"un físico hace esto"*). El lenguaje es claro, riguroso y formativo para ciencias físico-matemáticas.
 
 4. **Arquitectura de Doble Capa («Asymmetric Feynman Dual-Track»):**
-   - **Capa A — Track del Tutor (+2 semanas de ventaja):** Estudio profundo de las monografías primarias (*Carter, Needham, Fortney, Lam, Burke, Hehl & Obukhov, Bengtsson & Życzkowski, Nielsen & Chuang*) sintetizando cada tema en **(1) un invariante geométrico** y **(2) una obstrucción física o topológica**.
-   - **Capa B — Track de Clase (Prepa 4to–6to Semestre):**
+   - **Capa A — Track del Tutor (+2 semanas de ventaja):** Estudio profundo de las monografías primarias (*Carter, Needham, Fortney, Lam, Burke, Hehl & Obukhov, Bengtsson & Życzkowski, Nielsen & Chuang, Bronstein et al., Pilch, Izhikevich, Dayan & Abbott*) sintetizando cada tema en **(1) un invariante geométrico** y **(2) una obstrucción física o topológica**.
+   - **Capa B — Track de Sesión Guiada (2 h semanales, avance por dominio):**
      - **Desvanecimiento Concreto $\to$ Abstracto (*Concrete Fading*, `G → C → F`):** **(G)** Geometría manipulable y dibujo generativo $\to$ **(C)** Caso finito / matricial $2\times 2$ / experimento en `Lab_XX.ipynb` $\to$ **(F)** Formalismo invariante como compresión de lo ya visto.
      - **Puente de Cálculo Multivariable:** La derivada y el Jacobiano se introducen como **Álgebra Lineal bajo zoom ($1000\times$)**: $f(a + h) \approx f(a) + Df(a)\,h$ (*amplitwist* / aproximación lineal local).
      - **Criterio de Feynman:** Si un concepto avanzado no puede aterrizarse en un diagrama limpio y un caso $2\times 2$, la intuición del tutor aún requiere refinamiento.
@@ -39,15 +39,15 @@
 
 | Minutos | Bloque | Protocolo Operativo y Mecanismo Cognitivo |
 | :---: | :--- | :--- |
-| `00–12` | **Recuperación en Frío** | *Slide 2* sin apuntes: 1 pregunta de la sesión anterior, 1 de hace 3–4 semanas y 1 traducción dibujo $\leftrightarrow$ ecuación. La estudiante anota su **confianza (`1–3`)** antes de verificar (*retrieval practice* + *hypercorrection effect*). |
-| `12–52` | **Mitad Ultradiana I (`G → C → F`)** | *Productive Failure* (*Slide A*): predecir o intentar antes de ver la definición formal (*Slide B*). Todo objeto axiomático denso llega después de un contraejemplo o caso que «rompa» la intuición ingenua (inspiración García Ariza). Antes de proyectar TikZ, la estudiante dibuja su propia conjetura en cuaderno. |
+| `00–12` | **Recuperación en Frío** | *Slide 2* sin apuntes: 1 pregunta de la sesión anterior, 1 de hace 3–4 semanas y 1 traducción dibujo $\leftrightarrow$ ecuación. Quien estudia anota su **confianza (`1–3`)** antes de verificar (*retrieval practice* + *hypercorrection effect*). |
+| `12–52` | **Mitad Ultradiana I (`G → C → F`)** | *Productive Failure* (*Slide A*): predecir o intentar antes de ver la definición formal (*Slide B*). Todo objeto axiomático denso llega después de un contraejemplo o caso que «rompa» la intuición ingenua (inspiración García Ariza). Antes de proyectar TikZ, se dibuja la propia conjetura en cuaderno. |
 | `52–60` | **Corte Neurobiológico** | **2 minutos de reposo despierto sin pantallas ni conversación** (facilita *replay* hipocampal por *sharp-wave ripples*) + 6 minutos de descanso físico. |
 | `60–100` | **Mitad Ultradiana II + `Lab_XX.ipynb`** | Segunda cadena de deducción + trabajo en notebook semi-resuelto. **Regla obligatoria:** formular una predicción verbal o escrita en la celda Markdown **antes** de ejecutar (`Shift+Enter`) cada bloque `# TODO`. |
-| `100–115` | **Pizarrón Invertido (*Efecto Protégé*)** | La estudiante pasa al pizarrón sin notas y explica al tutor la construcción central de la sesión; el tutor plantea 2 preguntas socráticas de frontera (*«¿qué ocurre si hay un agujero?»*, *«¿dónde entró la métrica?»*). |
+| `100–115` | **Pizarrón Invertido (*Efecto Protégé*)** | Quien aprende pasa al pizarrón sin notas y explica al tutor la construcción central de la sesión; el tutor plantea 2 preguntas socráticas de frontera (*«¿qué ocurre si hay un agujero?»*, *«¿dónde entró la métrica?»*). |
 | `115–120` | **Auditoría y Tensión Abierta** | Cierre de *Última Slide* en 2 frases + planteamiento de una anomalía visual/física que la herramienta actual aún no resuelve (*Efecto Zeigarnik*). |
 
 ### 2.2 Micro-Protocolo Asíncrono entre Sesiones
-Para garantizar consolidación espaciada sin sobrecargar la semana escolar de preparatoria, `Tarea_XX` se distribuye en tres toques breves:
+Para consolidar la memoria a largo plazo entre sesiones semanales sin saturar la carga diaria, `Tarea_XX` se distribuye en tres toques breves:
 1. **Día +1 (15 min):** Resumen visual de una página hecho a mano + 5 tarjetas conceptuales (corta la caída inicial del olvido a las 24 h).
 2. **Día +3 (35 min):** Parte A y Parte B de `Tarea_XX` (construcción visual y algebraica).
 3. **Día +5 (30 min):** Parte C (aplicaciones e intercalado) + bloque computacional y envío de foto al tutor 24 h antes de clase (*Just-in-Time Teaching* para calibrar la apertura de la siguiente sesión).

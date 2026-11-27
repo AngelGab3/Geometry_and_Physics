@@ -1,52 +1,43 @@
-# Roadmap Maestro: Geometría, Física Teórica y Computación Cuántica
+# Roadmap Maestro: De la Geometría Visual a la Física Teórica, Computación Cuántica, Deep Learning Geométrico y Neurociencia
 
 **Propósito:** Bitácora curricular única (**QUÉ y CUÁNDO**) diseñada bajo arquitectura de **Doble Capa Asimétrica**:
-* **Track Tutor:** Profundización rigurosa (+2 semanas de ventaja) sobre las 11 obras base.
-* **Track Clase:** Instrucción semanal de **2 horas** para una estudiante de preparatoria (**4to a 6to semestre**), arrancando desde **Teoría Visual de Grupos** (sin prerrequisito previo de Cálculo Multivariable) y culminando en **Computación Cuántica**.
+* **Track Tutor:** Estudio profundo (+2 semanas de ventaja) sobre las monografías primarias de las 4 etapas.
+* **Track Sesión Guiada:** Sesiones semanales de **2 horas** con avance estrictamente regido por **dominio conceptual (*mastery-based*)**, partiendo desde **Teoría Visual de Grupos** (sin prerrequisito previo de Cálculo Multivariable) y organizado en **4 Etapas autocontenidas**.
+
+> **Hitos Naturales de Cierre:** El ritmo se adapta al dominio real de cada bloque y no a un calendario semestral fijo. Cada etapa cierra un edificio físico-matemático completo; en particular, la **Etapa I (`M00`–`M06`, `S01–S36`)** culmina en el Electromagnetismo Pre-Métrico y la Mecánica Simpléctica, funcionando como primer gran ciclo autocontenido antes de abordar los espacios de Hilbert y la computación cuántica.
 
 ---
 
-## 1. Arquitectura Global en Dos Fases
+## 1. Arquitectura Global en Cuatro Etapas
 
 ```mermaid
 flowchart LR
-    subgraph F1["FASE I · Preparatoria 4to-6to Semestre (54 Sesiones x 2h)"]
-        direction TB
-        S4["4to Semestre (S01-S18)<br/>M00: Grupos Visuales a C y U(1)<br/>M01: Afin, Indices, SO(3) y Zoom Lineal Df<br/>M02: Formas en R^n, Cuña Matricial y d"]
-        S5["5to Semestre (S19-S36)<br/>M03: Hodge *, Stokes y Bilinguismo<br/>M04: Compleja, Amplitwist y Cauchy por Stokes<br/>M05: EM Pre-Metrico (dF=0, dG=J, G=*F)<br/>M06: Variedades Q, T*Q y Mecanica Simplectica"]
-        S6["6to Semestre (S37-S54)<br/>M07: Cuaterniones, SU(2) y Esfera de Bloch CP1<br/>M08: Dinamica Kahler, Berry y Entrelazamiento<br/>M09: Circuitos, Grover, Shor, Kraus y Errores"]
-        S4 --> S5 --> S6
-    end
-    subgraph F2["FASE II · Track Avanzado Tutor / 1er Año Universidad"]
-        direction TB
-        E3["Etapa 3: Geometric Deep Learning y Tensores<br/>Bronstein 5G (Erlangen), GNNs/Gauge CNNs, Metrica Pullback en VAEs"]
-        E4["Etapa 4: Neurociencia Computacional<br/>Izhikevich (Bifurcaciones) + Dayan & Abbott (Fisher, Hebb/STDP, Toros T^2)"]
-        E3 --> E4
-    end
-    F1 --> F2
+    E1["Etapa I · Cimientos Visuales, Clásica y EM Intrínseco (M00-M06 · S01-S36)<br/>M00: Grupos Visuales a C y U(1)<br/>M01: Afin, Indices, SO(3) y Zoom Lineal Df<br/>M02-M03: Formas en R^n, Cartan, Hodge * y Stokes<br/>M04: Compleja, Amplitwist y Cauchy por Stokes<br/>M05-M06: EM Pre-Metrico (dF=0, dG=J) y Mecanica Simplectica"]
+    E2["Etapa II · Geometría Cuántica y Computación Cuántica (M07-M09 · S37-S54)<br/>M07: Cuaterniones, SU(2) y Esfera de Bloch CP1<br/>M08: Dinamica Kahler, Berry y Entrelazamiento<br/>M09: Circuitos, Grover, Shor, Kraus y Errores"]
+    E3["Etapa III · Geometric Deep Learning y Espacios Latentes (M10-M12 · S55-S66)<br/>M10: Algebra Tensorial y Diagramas de Penrose<br/>M11: Programa de Erlangen 5G (CNNs, GNNs, Transformers)<br/>M12: Metrica Pullback y Geodesicas en VAEs/Flujos"]
+    E4["Etapa IV · Dinámica No Lineal y Neurociencia Computacional (M13-M14 · S67-S74)<br/>M13: Excitabilidad Neuronal y Bifurcaciones (Izhikevich)<br/>M14: Fisher, Hebb/STDP y Atractores Toroidales T^2"]
+    E1 --> E2 --> E3 --> E4
 ```
 
 ---
 
 ## 2. Mapeo del Material Existente en el Repositorio
 
-El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y se inserta exactamente en su posición óptima de la Fase I:
+El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y se inserta exactamente en su posición de la **Etapa I**:
 
 | Material Actual en el Repo | Estado Actual | Posición en el Roadmap | Ajuste / Puente al Reubicar |
 | :--- | :---: | :--- | :--- |
-| `Modulo_00_Arsenal_Indicial/Semana_01..04` | ✅ Listas (`.tex/.pdf`) | **M01 · Sesiones S07–S10** | Al llegar aquí ya domina grupos finitos y $C_4 \to \C \to \U(1)\cong\SO(2)$; se añaden `Lab_07..10.ipynb` y el puente de `S11–S12` (*Zoom Lineal* $Df$). |
-| `Modulo_01_Geometria_Visual_Rn/Semana_05` | ✅ Lista (`.tex/.pdf`) | **M02 · Sesión S13** | Se mantiene íntegra como apertura de formas diferenciales. |
-| `Modulo_01_Geometria_Visual_Rn/Semana_06..07` | ⏳ En cola | **M02 · Sesiones S14–S15** | Reciclar `Mathematical_Methods_1/1_Forms/` + cuña matricial de Ariza (`Coordenadas curvilíneas/07(1).pdf`). |
-| `Modulo_02_Calculo_Cartan_Topologia_I/Semana_08..10` | ⏳ En cola | **M02 (S16–S17) y M03 (S19)** | Reciclar `Exterior_Derivative/` y `Circulation_density_Orientation/`, más formas discretas en grafos (`S18`). |
-| `Modulo_03_Integracion_Stokes_Variedades/Semana_11..13` | ⏳ En cola | **M03 (S20–S21) y M06 (S31)** | Reciclar `Diiferential_Operators/` y Ariza (`10(1), 11(1)`); separar `Q, TQ` (`S31`) como apertura directa de Mecánica Simpléctica. |
-| `Modulo_04_Mecanica_Simplectica/Semana_14..16` | ⏳ En cola | **M06 · Sesiones S32–S36** | Expandir con laboratorio de integradores simplécticos (`S34`) y `Kai S. Lam` (*Classical Mechanics*). |
-| `Mathematical_Methods_1/*.tex` | 📚 Borradores fuente | **Cantera de M01–M03** | Sirven como base LaTeX/TikZ para redactar `S14–S21` respetando [`GUIA_ESTILO_Y_FILOSOFIA.md`](GUIA_ESTILO_Y_FILOSOFIA.md). |
+| `Modulo_00_Arsenal_Indicial/Semana_01..04` | Publicado (`.tex/.pdf`) | **M01 · Sesiones S07–S10** | Al llegar aquí ya domina grupos finitos y $C_4 \to \C \to \U(1)\cong\SO(2)$; se añaden `Lab_07..10.ipynb` y el puente de `S11–S12` (*Zoom Lineal* $Df$). |
+| `Modulo_01_Geometria_Visual_Rn/Semana_05` | Publicado (`.tex/.pdf`) | **M02 · Sesión S13** | Se mantiene íntegra como apertura de formas diferenciales. |
+| `Modulo_01_Geometria_Visual_Rn/Semana_06..07` | En preparación | **M02 · Sesiones S14–S15** | Reciclar `Mathematical_Methods_1/1_Forms/` + cuña matricial de Ariza (`Coordenadas curvilíneas/07(1).pdf`). |
+| `Modulo_02_Calculo_Cartan_Topologia_I/Semana_08..10` | En preparación | **M02 (S16–S17) y M03 (S19)** | Reciclar `Exterior_Derivative/` y `Circulation_density_Orientation/`, más formas discretas en grafos (`S18`). |
+| `Modulo_03_Integracion_Stokes_Variedades/Semana_11..13` | En preparación | **M03 (S20–S21) y M06 (S31)** | Reciclar `Diiferential_Operators/` y Ariza (`10(1), 11(1)`); separar `Q, TQ` (`S31`) como apertura directa de Mecánica Simpléctica. |
+| `Modulo_04_Mecanica_Simplectica/Semana_14..16` | En preparación | **M06 · Sesiones S32–S36** | Expandir con laboratorio de integradores simplécticos (`S34`) y `Kai S. Lam` (*Classical Mechanics*). |
+| `Mathematical_Methods_1/*.tex` | Borradores fuente | **Cantera de M01–M03** | Sirven como base LaTeX/TikZ para redactar `S14–S21` respetando [`GUIA_ESTILO_Y_FILOSOFIA.md`](GUIA_ESTILO_Y_FILOSOFIA.md). |
 
 ---
 
-## 3. Fase I — Desglose Completo de las 54 Sesiones (4to a 6to Semestre)
-
-### 4TO SEMESTRE (Sesiones 01–18): *Grupos Visuales, Espacio Afín-Métrico y Formas en $\R^n$*
+## 3. Etapa I — Cimientos Visuales, Mecánica Clásica y Electromagnetismo Intrínseco (`M00`–`M06` · `S01`–`S36`)
 
 #### M00 — Teoría Visual de Grupos y Nacimiento de $\C$ (Sesiones 01–06)
 *Fuentes Tutor:* **Nathan Carter** (*Visual Group Theory*, Caps. 1–9) + **García Ariza** (`Simetrías/05.pdf`, `Simetrías/06.pdf`).
@@ -82,11 +73,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 | **S15** | **Producto Cuña $\wedge$ desde Matrices y Sombras Orientadas** *(Semana 07)*<br>*¿Qué matriz antisimétrica mide áreas orientadas y cómo generalizamos determinantes sin mano derecha?* | Ariza `Curvilíneas/07(1).pdf` + Bachman Cap. 3 + Fortney Cap. 3: $u^T M v$ con $M=\binom{0\;\;1}{-1\;0}$, $\extd x\wedge\extd y = r\,\extd r\wedge\extd\theta$. | Construcción de $\extd x \wedge \extd y$ como funcional bilineal del área orientada; cambio a polares en 2 líneas usando $\extd r \wedge \extd r = 0$. `Lab_15`: paralelogramos y sombras proyectadas. | S08 ($\epsilon_{ijk}$), S10, S14. |
 | **S16** | **Derivada Exterior $\extd$: Densidad de Circulación** *(Semana 08)*<br>*¿Qué mide un pequeño molinete sumergido en un campo de fuerzas o fluido?* | Fortney Cap. 4 + Bachman 5.1–5.4 + Ariza `Curvilíneas/06(1), 08`: límite $\text{Circulación}/\text{Área}$, regla graduada. | Recicla `Exterior_Derivative/` y `Circulation_density_Orientation/`. Comparar vórtice vs. fuente radial alrededor de cuadrados pequeños. `Lab_16`: mapa de molinetes locales. | S11, S14, S15. |
 | **S17** | **Nilpotencia $\extd^2=0$, Poincaré y Agujeros Topológicos** *(Semana 09)*<br>*Si un campo no tiene remolinos locales ($\extd\omega=0$), ¿por qué un agujero destruye el potencial?* | Nakahara 1.8–1.9, 6.2–6.3 + Baez & Muniain Caps. 1–2: formas cerradas vs. exactas, vórtice $\extd\theta$, $H^1(\R^2\setminus\{0\})\cong\R$. | Demostración de $\extd^2=0$ vía Schwarz; cálculo explícito de $\oint \extd\theta = 2\pi$ y analogía física con Aharonov-Bohm. `Lab_17`: integral de lazo rodeando o evitando el origen. | S11 (Schwarz), S15, S16. |
-| **S18** | **Formas Discretas en Grafos y Síntesis del 1er Semestre**<br>*¿Cómo funciona todo el cálculo exterior en una red finita sin derivadas ni integrales?* | Cálculo Exterior Discreto (coadenas en 0-nodos, 1-aristas, 2-caras; operador coborde $\delta$ y $\delta^2=0$). | Experimentar que en un grafo $\extd\phi(u\to v) = \phi(v)-\phi(u)$ y sumar alrededor de un triángulo cancela todo ($\extd^2=0$) + **Seminario Invertido I**. `Lab_18`: flujos y ciclos en grafos (puente GNNs). | S01, S14–S17. |
-
----
-
-### 5TO SEMESTRE (Sesiones 19–36): *Stokes, Electromagnetismo Pre-Métrico, Compleja y Mecánica Simpléctica*
+| **S18** | **Formas Discretas en Grafos y Síntesis de Cálculo Exterior**<br>*¿Cómo funciona todo el cálculo exterior en una red finita sin derivadas ni integrales?* | Cálculo Exterior Discreto (coadenas en 0-nodos, 1-aristas, 2-caras; operador coborde $\delta$ y $\delta^2=0$). | Experimentar que en un grafo $\extd\phi(u\to v) = \phi(v)-\phi(u)$ y sumar alrededor de un triángulo cancela todo ($\extd^2=0$) + **Seminario Invertido I**. `Lab_18`: flujos y ciclos en grafos (puente GNNs). | S01, S14–S17. |
 
 #### M03 — Marcos Móviles, Estrella de Hodge $\hodge$ y Teorema Generalizado de Stokes (Sesiones 19–22)
 *Fuentes Tutor:* `Modulo_02/Semana_10`, `Modulo_03/Semana_11..12` + **O'Neill** (Cap. 2) + **Fortney** (Cap. 7) + **Bachman** (Caps. 4, 6) + **Ariza** (`Curvilíneas/10, 10(1), 11(1)`) + **Pérez de la Rosa** (`PresAnalisisII_15, 18, 19`).
@@ -132,7 +119,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 
 ---
 
-### 6TO SEMESTRE (Sesiones 37–54): *Geometría Cuántica, Fases de Berry y Computación Cuántica*
+## 4. Etapa II — Teoría Cuántica Geométrica y Computación Cuántica (`M07`–`M09` · `S37`–`S54`)
 
 #### M07 — De Cuaterniones y $\SU(2)$ a la Esfera de Bloch y Geometría Cuántica (Sesiones 37–42)
 *Fuentes Tutor:* **García Ariza** (`Simetrías/07, 08, LFA3052(8), LFA3052(9)`) + **Bengtsson & Życzkowski** (*Geometry of Quantum States*, Caps. 1–5, 9) + **Nielsen & Chuang** (Caps. 1–2, 4).
@@ -172,25 +159,58 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 
 ---
 
-## 4. Fase II — Track Avanzado (Etapas 3 y 4: Tutor / Continuación Universitaria)
+## 5. Etapa III — Deep Learning Geométrico y Espacios Latentes (`M10`–`M12` · `S55`–`S66`)
 
-Una vez consolidada la Fase I (o en paralelo exclusivamente en el **Track Tutor** sin acelerar las clases de prepa), el plan continúa sobre la misma base geométrica:
+#### M10 — Álgebra Tensorial, Diagramas de Penrose y Variedades Matriciales (Sesiones 55–58)
+*Fuentes Tutor:* **Maksymilian Pilch** (*Deep Learning Through the Prism of Tensors*) + contracciones `einsum` (`S08`, `S47`).
 
-### Etapa 3: Deep Learning Geométrico y Espacios Latentes
-* **M10 — Álgebra Tensorial y Diagramas de Penrose:**
-  - *Fuente:* *Deep Learning Through the Prism of Tensors* (Singh & Raman / notas de Pilch), notación diagramática de tensores, `einsum`, descomposiciones Tucker / CP / Tensor-Train, diferenciación en variedades matriciales.
-* **M11 — El Blueprint 5G de Erlangen (*Bronstein, Bruna, Cohen & Veličković*):**
-  - Unificación de arquitecturas por dominio y simetría:
-    1. **Grids** (traslación $\R^d/\Z^d$) $\to$ CNNs.
-    2. **Groups** ($\Dih_n, \SO(2), \SE(3)$) $\to$ *Group-Equivariant CNNs*.
-    3. **Graphs** (grupo simétrico $\Sym_n$) $\to$ GNNs (MPNN) y **Transformers** (atención como paso de mensajes equivariante en grafo completo).
-    4. **Geodesics & Gauges** (variedades curvas y conexiones de Cartan) $\to$ *Geodesic / Gauge CNNs*.
-* **M12 — Geometría Riemanniana de Espacios Latentes:**
-  - Hipótesis de la variedad, Autoencoders / VAEs / Flujos Normalizadores, cálculo del **tensor métrico pullback** $g_z = J_f(z)^T J_f(z)$ del decodificador en PyTorch y geodésicas latentes (extensión directa de `S10`).
+| Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Sesión Guiada (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
+| :---: | :--- | :--- | :--- | :--- |
+| **S55** | **Notación Diagramática de Tensores y Contracciones**<br>*¿Cómo vemos una red neuronal profunda como una máquina de cables que contraen índices?* | Álgebra multilineal diagramática, trazas, producto externo y redes tensoriales. | Traducir productos matriciales, traza y producto interno a diagramas de piernas abiertas/cerradas. `Lab_55`: contracciones multilineales con `np.einsum`. | S08, S47. |
+| **S56** | **Descomposiciones Tensoriales: SVD, CP y Tucker**<br>*¿Cómo comprimimos un tensor gigante de activaciones preservando su geometría dominante?* | SVD matricial y extensiones tensoriales de bajo rango (CP, Tucker, Tensor-Train). | Relacionar la SVD de `S46` con compresión de pesos e invariantes espectrales. `Lab_56`: aproximación de rango bajo sobre datos e imágenes. | S08, S46, S55. |
+| **S57** | **Diferenciación en Variedades Matriciales y Flujo de Gradiente**<br>*¿Cómo optimizamos pesos obligados a vivir en $\SO(n)$ o en la variedad de Stiefel?* | Gradiente riemanniano y retracciones en variedades matriciales ortogonales/unitarias. | Comparar descenso euclidiano vs. proyección tangente sobre el círculo $S^1$ y $\SO(3)$. `Lab_57`: optimización restringida sobre $\SO(2)/\SO(3)$. | S09, S12, S55. |
+| **S58** | **Simetría de Pesos y Capas Lineales Equivariantes**<br>*¿Qué forma matricial debe tener una capa para conmutar con un grupo finito $G$?* | Lema de Schur, promedio de Reynolds y caracterización de capas $G$-equivariantes. | Construir a mano la matriz $4\times 4$ más general que conmuta con rotaciones cíclicas $\Cyc_4$. `Lab_58`: verificación numérica de $L(g\cdot x) = g\cdot L(x)$. | S01, S05, S55. |
 
-### Etapa 4: Neurociencia Computacional
-* **M13 — Geometría de la Excitabilidad Neuronal (*Izhikevich: Dynamical Systems in Neuroscience*, Caps. 1–7):**
-  - Retratos fase $(V, u)$, ceroclinas (*nullclines*), ciclos límite y las 4 bifurcaciones fundamentales de disparo neuronal (Saddle-Node, SNIC, Supercritical/Subcritical Andronov-Hopf), contrastando flujos disipativos con flujos hamiltonianos conservativos de `M06`.
-* **M14 — Codificación, Plasticidad Sináptica y Atractores (*Dayan & Abbott: Theoretical Neuroscience*, Caps. 1–3, 7–9):**
-  - Curvas de sintonía y **métrica de información de Fisher** (puente con `S10` y `S42`), reglas de Hebb y Oja (PCA biológico), plasticidad dependiente de tiempos de disparo (`STDP`), aprendizaje por refuerzo dopaminérgico (`TD-error`) y atractores continuos en anillo $S^1$ / toro $T^2$ (*grid cells*).
-* **Capstone Fase II:** Entrenar una RNN para *path integration* 2D y verificar topológicamente la emergencia de una variedad toroidal $T^2$ en sus estados ocultos.
+#### M11 — El Programa de Erlangen en Deep Learning (`5G`: *Grids, Groups, Graphs, Geodesics, Gauges*) (Sesiones 59–62)
+*Fuentes Tutor:* **Bronstein, Bruna, Cohen & Veličković** (*Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges*).
+
+| Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Sesión Guiada (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
+| :---: | :--- | :--- | :--- | :--- |
+| **S59** | **Programa de Erlangen e Invariancia vs. Equivariancia**<br>*¿Por qué una arquitectura neuronal se define por el grupo de simetrías que respeta?* | Principio unificador de Erlangen, acciones de grupo en señales $X(\Omega)$ y estabilidad a deformaciones. | Distinguir funciones invariantes (clasificación) de mapeos equivariantes (segmentación/campos). `Lab_59`: experimentar fallos de un MLP ante traslaciones y rotaciones. | S01, S09, S58. |
+| **S60** | **Grids ($\R^d/\Z^d$) y Groups ($\Dih_4, \SO(2)$): CNNs y *Group-CNNs***<br>*¿Por qué la convolución estándar respeta traslaciones pero falla al rotar una imagen?* | Convoluciones de grupo $(f \star \psi)(g)$ y elevación de dominio plano a espacio de simetrías. | Construir filtros rotados bajo $\Cyc_4$ y $\Dih_4$ directamente con las matrices de `S01` y `S06`. `Lab_60`: *Group-CNN* mínima en $\Cyc_4$ sobre dígitos rotados. | S01, S06, S59. |
+| **S61** | **Graphs ($\Sym_n$): GNNs, Paso de Mensajes y Transformers**<br>*¿Por qué un Transformer es una GNN sobre un grafo completo con pesos dinámicos?* | Equivariancia bajo permutaciones $\Sym_n$, MPNNs, Laplaciano discreto de grafos y autoatención. | Conectar la matriz de incidencia y el coborde de `S18` con difusión en grafos y atención. `Lab_61`: paso de mensajes equivariante a permutaciones. | S02, S18, S60. |
+| **S62** | **Geodesics & Gauges: Redes Intrínsecas sobre Variedades**<br>*¿Cómo hacemos convoluciones sobre una esfera $S^2$ o malla curva sin un «arriba» global?* | Transporte paralelo discreto, marcos móviles locales (`S19`) y *Gauge Equivariant CNNs*. | Aplicar el cambio de marco local (`S19`) para transportar filtros tangentes sobre una superficie curva. `Lab_62`: convolución geodésica/gauge sobre una malla o esfera. | S19, S21, S61. |
+
+#### M12 — Geometría Riemanniana de Espacios Latentes y Modelos Generativos (Sesiones 63–66)
+*Fuentes Tutor:* **Pilch** + geometría pullback (`S10`, `S42`).
+
+| Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Sesión Guiada (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
+| :---: | :--- | :--- | :--- | :--- |
+| **S63** | **Hipótesis de la Variedad, Autoencoders y VAEs**<br>*¿Por qué los datos reales viven cerca de superficies curvas de baja dimensión dentro de $\R^D$?* | Espacio latente $Z$, codificador/decodificador $f: Z \to \R^D$ y regularización probabilística. | Visualizar inmersiones 2D en 3D (como el toro o la esfera de `S31`) aprendidas por un autoencoder. `Lab_63`: entrenar un autoencoder 2D para datos sobre $S^1$/$T^2$. | S10, S31, S61. |
+| **S64** | **Tensor Métrico Pullback $g_z = J_f(z)^T J_f(z)$ del Decodificador**<br>*¿Por qué caminar en línea recta en el espacio latente deforma distancias reales?* | Pullback riemanniano de la métrica ambiente por el Jacobiano $J_f$ (`S10`) en redes neuronales. | Reutilizar exactamente $g = J^T J$ de `S10` calculando $J_f(z)$ por diferenciación automática. `Lab_64`: visualizar las elipses métricas de `S07`/`S10` en un espacio latente. | S10, S11, S63. |
+| **S65** | **Geodésicas Latentes y Flujos Normalizadores**<br>*¿Cómo interpolamos entre dos conceptos siguiendo la curvatura real de los datos?* | Energía de curva, ecuaciones de Euler-Lagrange en variedades y transporte de densidad por $|\det J|$. | Comparar interpolación lineal euclidiana vs. geodésica que minimiza longitud bajo $g_z$; cambio de volumen con $|\det J|$ (`S10`). `Lab_65`: interpolación geodésica en espacio latente. | S10, S31, S64. |
+| **S66** | **Síntesis de Etapa III y Auditoría Geométrica de Modelos**<br>*¿Cómo unifican las simetrías y las métricas el diseño de arquitecturas modernas?* | Discusión crítica de invariantes, cuellos de botella geométricos y simetrías ocultas. | Seminario invertido de Etapa III con exposición de resultados en `Lab_66`. | Integración S55–S65. |
+
+---
+
+## 6. Etapa IV — Sistemas Dinámicos y Neurociencia Computacional (`M13`–`M14` · `S67`–`S74`)
+
+#### M13 — Geometría de la Excitabilidad Neuronal (Sesiones 67–70)
+*Fuentes Tutor:* **Eugene M. Izhikevich** (*Dynamical Systems in Neuroscience*, Caps. 1–7).
+
+| Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Sesión Guiada (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
+| :---: | :--- | :--- | :--- | :--- |
+| **S67** | **Flujos Disipativos vs. Hamiltonianos: El Plano Fase $(V, u)$**<br>*¿Por qué una neurona posee atractores y ciclos límite donde el espacio fase mecánico los prohibía?* | Contraste entre $\Lie_{X_H}\sympform = 0$ (`S34`) y divergencia no nula $\text{div}\,X \neq 0$, ceroclinas (*nullclines*). | Trazar el retrato fase $(V, u)$ de un modelo neuronal 2D y ubicar puntos de equilibrio por intersección de ceroclinas. `Lab_67`: retrato fase interactivo y ceroclinas. | S11, S33, S34. |
+| **S68** | **Excitabilidad Neuronal y Umbrales como Separatrices**<br>*¿Qué estructura geométrica decide si un estímulo se disipa o dispara un potencial de acción?* | Estabilidad lineal (`Df`), separatrices y geometría de respuesta todo-o-nada / graduada. | Analizar perturbaciones pequeñas frente a impulsos que cruzan la separatriz del retrato fase. `Lab_68`: umbral dinámico y plano de FitzHugh-Nagumo / Izhikevich. | S11, S67. |
+| **S69** | **Bifurcaciones de Disparo I: Saddle-Node y SNIC**<br>*¿Cómo nace de la nada una oscilación neuronal continua al aumentar la corriente de entrada?* | Teoría de bifurcaciones codimensión 1: nodo-silla y SNIC sobre el círculo invariante $S^1$. | Observar la colisión y desaparición de equilibrios generando un ciclo límite periódico. `Lab_69`: barrido de corriente $I$ y curva $f\text{–}I$ continua (Clase I). | S31, S67, S68. |
+| **S70** | **Bifurcaciones de Disparo II: Andronov-Hopf y Resonancia**<br>*¿Por qué algunas neuronas solo disparan a una frecuencia preferida mínima al encenderse?* | Bifurcaciones de Andronov-Hopf supercrítica y subcrítica, histéresis y resonancia subumbral. | Comparar autovalores complejos conjugados cruzando el eje imaginario frente a osciladores lineales. `Lab_70`: mapa de bifurcaciones y disparo en ráfagas (*bursting*). | S06, S68, S69. |
+
+#### M14 — Codificación Neural, Plasticidad Sináptica y Atractores Continuos (Sesiones 71–74)
+*Fuentes Tutor:* **Peter Dayan & L. F. Abbott** (*Theoretical Neuroscience*, Caps. 1–3, 7–9).
+
+| Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Sesión Guiada (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
+| :---: | :--- | :--- | :--- | :--- |
+| **S71** | **Curvas de Sintonía y Métrica de Información de Fisher**<br>*¿Qué distancia estadística mide cuánta información distingue una población neuronal entre dos estímulos?* | Estadística de disparo, verosimilitud e información de Fisher $I(\theta)$ como tensor métrico riemanniano. | Conectar la métrica de Fisher directamente con $g_{ab}$ (`S10`) y Fubini-Study (`S42`). `Lab_71`: estimación de precisión poblacional con curvas de sintonía. | S10, S42, S64. |
+| **S72** | **Plasticidad de Hebb, Regla de Oja y STDP**<br>*¿Cómo extrae una sola sinapsis el autovector principal de los datos que recibe?* | Aprendizaje hebbiano $\dot{w} = \eta\,v u$, estabilización de Oja (PCA biológico) y *Spike-Timing-Dependent Plasticity*. | Demostrar que la regla de Oja converge al primer eje principal de covarianza preservando la norma $\|w\|=1$. `Lab_72`: regla de Oja y matriz de covarianza. | S07, S57, S71. |
+| **S73** | **Aprendizaje por Refuerzo Dopaminérgico y Atractores en $S^1$**<br>*¿Cómo mantiene el cerebro una dirección en memoria activa o predice recompensas futuras?* | Error de predicción temporal (`TD-error`) y redes atractoras continuas sobre el anillo $S^1$ (*head-direction cells*). | Construir una red recurrente con pesos simétricos bajo rotaciones $\SO(2)$ que sostiene un bulto de actividad en $S^1$. `Lab_73`: simulador de atractor en anillo. | S06, S09, S72. |
+| **S74** | **Proyecto Integrador Final: *Grid Cells* y Emergencia del Toro $T^2$**<br>*¿Cómo emerge geométricamente un toro $T^2$ en una red neuronal que navega en el plano?* | Integración de caminos (*path integration*) en 2D y análisis topológico de estados ocultos en variedades toroidales. | Entrenar/simular una RNN de integración de caminos 2D y observar la estructura toroidal $T^2$ (`S31`, `S36`) + **Seminario Final Integrador**. | Integración S01–S73. |

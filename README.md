@@ -8,11 +8,10 @@
 
 ## Filosofía y Especificaciones
 
-Programa de formación en física teórica y geometría moderna construido bajo una arquitectura de **doble capa asimétrica**: un **Track Tutor** basado en monografías primarias (+2 semanas de ventaja) acoplado a un **Track Clase** semanal de 2 horas para nivel preparatoria (4to a 6to semestre). Todo el material sigue un constructivismo implícito (`G -> C -> F`: geometría manipulable, caso finito o computacional, y formalismo invariante como síntesis final).
+Programa abierto y progresivo en física teórica, geometría moderna, computación cuántica, *deep learning* geométrico y neurociencia computacional, estructurado bajo una arquitectura de **doble capa asimétrica**: un **Track Tutor** basado en monografías primarias (+2 semanas de ventaja) acoplado a un **Track Sesión Guiada** de 2 horas semanales regido estrictamente por **dominio conceptual (*mastery-based*)** y sin sujeción a calendarios semestrales. Todo el material sigue un constructivismo implícito (`G -> C -> F`: geometría manipulable, caso finito o computacional, y formalismo invariante como síntesis final).
 
-* **Arquitectura:** Doble capa asimétrica (*Track Tutor* +2 semanas / *Track Clase* semanal de 2 h)
-* **Alcance Fase I:** 54 sesiones (4to a 6to semestre: Teoría Visual de Grupos a Computación Cuántica)
-* **Alcance Fase II:** *Geometric Deep Learning* (Programa de Erlangen) y Neurociencia Computacional
+* **Arquitectura:** Doble capa asimétrica (*Track Tutor* +2 semanas / *Track Sesión* semanal de 2 h por dominio)
+* **Estructura Curricular:** 4 etapas continuas (`M00`–`M14`, `S01`–`S74`), con hitos de cierre autocontenidos desde Mecánica y EM Intrínseco (`Etapa I`) hasta Neurociencia Computacional (`Etapa IV`)
 * **Paleta Editorial:** Papel cálido `#FBF8F1`, tinta `#1A1A1A`, acentos `#E65C00` y `#1B365D` (lectura sin fatiga visual)
 * **Entorno Técnico:** LaTeX (`pdflatex`, Beamer 16:9, `tcolorbox`, TikZ) y Python (`NumPy`, `Matplotlib`, `Jupyter`)
 
@@ -22,7 +21,7 @@ Programa de formación en física teórica y geometría moderna construido bajo 
 
 | Documento | Función | Alcance |
 | :--- | :--- | :--- |
-| [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md) | **El QUÉ y CUÁNDO** | Secuencia completa de 54 sesiones (Fase I: `M00`–`M09`), Fase II (`M10`–`M14`), lecturas por capa y mapeo al repositorio. |
+| [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md) | **El QUÉ y CUÁNDO** | Secuencia continua de las 4 etapas (`M00`–`M14`, `S01`–`S74`), lecturas por capa y mapeo al repositorio. |
 | [`GUIA_ESTILO_Y_FILOSOFIA.md`](GUIA_ESTILO_Y_FILOSOFIA.md) | **El CÓMO** | Pedagogía *Motor Invisible*, cronograma neurocognitivo de 120 minutos, protocolo `Día +1/+3/+5` y estándar `60/25/15`. |
 | [`CONVENCIONES_MATEMATICAS.md`](CONVENCIONES_MATEMATICAS.md) | **El DICCIONARIO** | Composición de grupos, grafos de Cayley, signos de Cartan y Hodge, formas torcidas, simpléctica, Dirac y macros LaTeX. |
 
@@ -32,7 +31,7 @@ Programa de formación en física teórica y geometría moderna construido bajo 
 
 ### Pares de Deducción Activa (Beamer 16:9)
 
-Cada bloque teórico se organiza en pares consecutivos: una **Slide A** de lienzo limpio donde la estudiante deduce y predice en cuaderno antes de ver definiciones, seguida de una **Slide B** con la formalización rigurosa, ecuaciones destacadas y diagramas en TikZ.
+Cada bloque teórico se organiza en pares consecutivos: una **Slide A** de lienzo limpio donde se conjetura y deduce en cuaderno antes de introducir definiciones, seguida de una **Slide B** con la formalización rigurosa, ecuaciones destacadas y diagramas en TikZ.
 
 <table align="center">
   <tr>
@@ -68,29 +67,31 @@ Las lecturas semanales (`course_notes.sty`) unifican intuición física y rigor 
 
 ## Arquitectura Curricular
 
-### Punto de Partida
+### Punto de Partida y Ritmo por Dominio
 
-El programa parte exclusivamente de álgebra elemental, trigonometría, coordenadas en $\mathbb{R}^2/\mathbb{R}^3$ y mecánica newtoniana básica. El cálculo multivariable no se asume como requisito previo: se construye internamente como linealización local bajo zoom ($Df$), junto con la notación indicial, los grupos de simetría, las formas diferenciales, la topología física y la geometría de los espacios de Hilbert.
+El programa parte exclusivamente de álgebra elemental, trigonometría, coordenadas en $\mathbb{R}^2/\mathbb{R}^3$ y mecánica newtoniana básica. El cálculo multivariable no se asume como requisito previo: se construye internamente como linealización local bajo zoom ($Df$), junto con la notación indicial, los grupos de simetría, las formas diferenciales, la topología física y los espacios de Hilbert.
 
-### Fase I — Tronco Central (Sesiones 01–54)
+El avance está regido por **dominio conceptual** y no por calendarios escolares: cada etapa cierra un edificio teórico completo por derecho propio. En particular, la **Etapa I** culmina en el electromagnetismo pre-métrico y la mecánica simpléctica (`S36`), funcionando como primer hito autocontenido antes de pasar a la teoría cuántica (`Etapa II`), el *deep learning* geométrico (`Etapa III`) y la neurociencia computacional (`Etapa IV`).
 
-| Módulo | Semestre | Sesiones | Dominio Temático | Invariantes y Objetos Centrales |
-| :--- | :---: | :---: | :--- | :--- |
-| **M00** | 4to | `S01–S06` | Teoría Visual de Grupos | Grafos de Cayley, $D_n$, $S_n$, cocientes, $\mathbb{C} \hookrightarrow \mathcal{M}_{2\times 2}(\mathbb{R})$ y $U(1) \cong SO(2)$ |
-| **M01** | 4to | `S07–S12` | Espacio Afín, Índices y Cálculo $Df$ | Weyl afín, $\delta_{ij}/\epsilon_{ijk}$, $SO(3)$, métrica $g = J^TJ$ y zoom lineal $Df$ |
-| **M02** | 4to | `S13–S18` | Formas en $\mathbb{R}^n$ y Derivada Exterior | Láminas de 1-formas, cuña $\wedge$, derivada exterior $d$, $d^2=0$, de Rham y grafos |
-| **M03** | 5to | `S19–S22` | Hodge, Marcos Móviles y Stokes | Contracción $\iota_X$, co-marcos, estrella de Hodge $\star$, Stokes en celdas y bilingüismo |
-| **M04** | 5to | `S23–S26` | Geometría Compleja y Residuos | Esfera de Riemann $\widehat{\mathbb{C}}$, *amplitwist*, Cauchy vía Stokes, Pólya y residuos |
-| **M05** | 5to | `S27–S30` | Electromagnetismo Pre-Métrico | Formas torcidas, leyes topológicas $dF=0$, $d\tilde{G}=\tilde{J}$ y relación $\tilde{G}=\star F$ |
-| **M06** | 5to | `S31–S36` | Variedades y Mecánica Simpléctica | Fibrados $TQ$ y $T^*Q$, forma $\omega = -d\theta$, Poisson, Liouville y toros de Arnold |
-| **M07** | 6to | `S37–S42` | Cuaterniones, $SU(2)$ y Esfera de Bloch | Doble cubrimiento $SU(2) \to SO(3)$, $\mathbb{C}P^1 \cong S^2$, densidad $\rho$ y Fubini-Study |
-| **M08** | 6to | `S43–S46` | Dinámica Kähler, Berry y Entrelazamiento | Flujo simpléctico en $\mathbb{C}P^n$, holonomía de Berry, Aharonov-Bohm, Schmidt y CHSH |
-| **M09** | 6to | `S47–S54` | Computación Cuántica y Errores | Circuitos $\{H, T, \mathrm{CNOT}\}$, Grover en $SO(2)$, QFT/Shor, Kraus y estabilizadores |
+### Mapa Modular Completo (Etapas I–IV)
 
-### Fase II — Extensión Avanzada (Track Tutor / Nivel Universitario)
-
-* **Etapa 3 · Deep Learning Geométrico (`M10–M12`):** Álgebra tensorial y diagramas de Penrose, unificación de arquitecturas bajo el Programa de Erlangen (*Grids, Groups, Graphs, Geodesics & Gauges*) y métrica pullback $g_z = J_f^T J_f$ en espacios latentes.
-* **Etapa 4 · Neurociencia Computacional (`M13–M14`):** Retratos fase y bifurcaciones de excitabilidad neuronal, métrica de información de Fisher, plasticidad sináptica (`Hebb`, `STDP`) y variedades toroidales $T^2$ en atractores continuos.
+| Etapa | Módulo | Sesiones | Dominio Temático | Invariantes y Objetos Centrales |
+| :---: | :---: | :---: | :--- | :--- |
+| **I** | **M00** | `S01–S06` | Teoría Visual de Grupos | Grafos de Cayley, $D_n$, $S_n$, cocientes, $\mathbb{C} \hookrightarrow \mathcal{M}_{2\times 2}(\mathbb{R})$ y $U(1) \cong SO(2)$ |
+| **I** | **M01** | `S07–S12` | Espacio Afín, Índices y Cálculo $Df$ | Weyl afín, $\delta_{ij}/\epsilon_{ijk}$, $SO(3)$, métrica $g = J^TJ$ y zoom lineal $Df$ |
+| **I** | **M02** | `S13–S18` | Formas en $\mathbb{R}^n$ y Derivada Exterior | Láminas de 1-formas, cuña $\wedge$, derivada exterior $d$, $d^2=0$, de Rham y grafos |
+| **I** | **M03** | `S19–S22` | Hodge, Marcos Móviles y Stokes | Contracción $\iota_X$, co-marcos, estrella de Hodge $\star$, Stokes en celdas y bilingüismo |
+| **I** | **M04** | `S23–S26` | Geometría Compleja y Residuos | Esfera de Riemann $\widehat{\mathbb{C}}$, *amplitwist*, Cauchy vía Stokes, Pólya y residuos |
+| **I** | **M05** | `S27–S30` | Electromagnetismo Pre-Métrico | Formas torcidas, leyes topológicas $dF=0$, $d\tilde{G}=\tilde{J}$ y relación $\tilde{G}=\star F$ |
+| **I** | **M06** | `S31–S36` | Variedades y Mecánica Simpléctica | Fibrados $TQ$ y $T^*Q$, forma $\omega = -d\theta$, Poisson, Liouville y toros de Arnold |
+| **II** | **M07** | `S37–S42` | Cuaterniones, $SU(2)$ y Esfera de Bloch | Doble cubrimiento $SU(2) \to SO(3)$, $\mathbb{C}P^1 \cong S^2$, densidad $\rho$ y Fubini-Study |
+| **II** | **M08** | `S43–S46` | Dinámica Kähler, Berry y Entrelazamiento | Flujo simpléctico en $\mathbb{C}P^n$, holonomía de Berry, Aharonov-Bohm, Schmidt y CHSH |
+| **II** | **M09** | `S47–S54` | Computación Cuántica y Errores | Circuitos $\{H, T, \mathrm{CNOT}\}$, Grover en $SO(2)$, QFT/Shor, Kraus y estabilizadores |
+| **III** | **M10** | `S55–S58` | Álgebra Tensorial y Variedades Matriciales | Diagramas de Penrose, `einsum`, SVD/Tucker, gradientes en $\SO(n)$ y equivariancia |
+| **III** | **M11** | `S59–S62` | Programa de Erlangen (`5G`) | *Grids, Groups, Graphs, Geodesics & Gauges*, *G-CNNs*, GNNs y Transformers |
+| **III** | **M12** | `S63–S66` | Espacios Latentes y Modelos Generativos | Variedad de datos, VAEs/Flujos, métrica pullback $g_z = J_f^T J_f$ y geodésicas latentes |
+| **IV** | **M13** | `S67–S70` | Excitabilidad Neuronal y Bifurcaciones | Retratos fase $(V, u)$, ceroclinas, separatrices y bifurcaciones Saddle-Node / SNIC / Hopf |
+| **IV** | **M14** | `S71–S74` | Codificación, Plasticidad y Atractores | Métrica de Fisher, reglas de Hebb/Oja, `STDP`, `TD-error` y toros $T^2$ en *grid cells* |
 
 ---
 
@@ -142,7 +143,7 @@ La estructura de directorios en `Modulo_00` a `Modulo_04` alberga el desarrollo 
 
 ```text
 Geometry_and_Physics/
-├── ROADMAP_MAESTRO.md                # Currículo integral de 54 sesiones + Fase II
+├── ROADMAP_MAESTRO.md                # Currículo continuo en 4 etapas (M00-M14)
 ├── GUIA_ESTILO_Y_FILOSOFIA.md        # Pedagogía, neurocognición y estándar editorial
 ├── CONVENCIONES_MATEMATICAS.md       # Signos, notación y macros LaTeX canónicas
 ├── assets/                           # Banner principal y capturas del sistema editorial

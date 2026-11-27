@@ -91,11 +91,11 @@ ds^2 = \delta_{ij} (J^i{}_a du^a)(J^j{}_b du^b) = (\delta_{ij} J^i{}_a J^j{}_b) 
 \begin{theorembox}{Definición Formal: Tensor Métrico Riemanniano $g_{ab}$}
 El objeto bilineal simétrico que gobierna el cálculo de distancias y productos internos en las coordenadas $u^a$ es el \textbf{Tensor Métrico}:
 \[
-\boxed{g_{ab} \equiv \vec{\varepsilon}_a \cdot \vec{\varepsilon}_b = \delta_{ij} J^i{}_a J^j{}_b = (J^T J)_{ab}}
+\eqbox{g_{ab} \equiv \vec{\varepsilon}_a \cdot \vec{\varepsilon}_b = \delta_{ij} J^i{}_a J^j{}_b = (J^T J)_{ab}}
 \]
 La distancia euclidiana al cuadrado (o elemento de línea) se expresa mediante la forma cuadrática fundamental:
 \[
-\boxed{ds^2 = g_{ab}\,du^a du^b}
+\eqbox{ds^2 = g_{ab}\,du^a du^b}
 \]
 \end{theorembox}
 
@@ -125,21 +125,21 @@ El tensor métrico se obtiene multiplicando $J^T J$:
 \]
 Por lo tanto, el elemento de línea es:
 \[
-\boxed{ds^2 = dr^2 + r^2 d\theta^2}
+\eqbox{ds^2 = dr^2 + r^2 d\theta^2}
 \]
 Los vectores tangentes tienen normas $\|\vec{\varepsilon}_r\| = 1$ y $\|\vec{\varepsilon}_\theta\| = r$. Los vectores unitarios normalizados son $\hat{e}_r = \vec{\varepsilon}_r$ y $\hat{e}_\theta = \frac{1}{r}\vec{\varepsilon}_\theta$.
 
 \manualsubsection{2. Coordenadas Cilíndricas en $\R^3$ $(\rho, \phi, z)$}
 Con $x = \rho\cos\phi$, $y = \rho\sin\phi$ y $z = z$:
 \[
-(g_{ab}) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \rho^2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \quad \implies \quad \boxed{ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2}
+(g_{ab}) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \rho^2 & 0 \\ 0 & 0 & 1 \end{pmatrix} \quad \implies \quad \eqbox{ds^2 = d\rho^2 + \rho^2 d\phi^2 + dz^2}
 \]
 
 \manualsubsection{3. Coordenadas Esféricas en $\R^3$ $(r, \theta, \phi)$}
 Con $x = r\sin\theta\cos\phi$, $y = r\sin\theta\sin\phi$, $z = r\cos\theta$:
 Los factores de escala son $h_r = 1$, $h_\theta = r$, $h_\phi = r\sin\theta$, lo que conduce a:
 \[
-(g_{ab}) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^2 & 0 \\ 0 & 0 & r^2\sin^2\theta \end{pmatrix} \quad \implies \quad \boxed{ds^2 = dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2}
+(g_{ab}) = \begin{pmatrix} 1 & 0 & 0 \\ 0 & r^2 & 0 \\ 0 & 0 & r^2\sin^2\theta \end{pmatrix} \quad \implies \quad \eqbox{ds^2 = dr^2 + r^2 d\theta^2 + r^2\sin^2\theta\,d\phi^2}
 \]
 
 % =====================================================================
@@ -156,7 +156,7 @@ Usando la relación métrica $g = J^T J$:
 \]
 Por lo tanto:
 \[
-\boxed{dV = \sqrt{\det(g)}\,du^1 \dots du^n}
+\eqbox{dV = \sqrt{\det(g)}\,du^1 \dots du^n}
 \]
 Para coordenadas esféricas, $\det(g) = (1)(r^2)(r^2\sin^2\theta) = r^4\sin^2\theta$, de modo que $\sqrt{\det(g)} = r^2\sin\theta$, recuperando el factor clásico $dV = r^2\sin\theta\,dr\,d\theta\,d\phi$.
 

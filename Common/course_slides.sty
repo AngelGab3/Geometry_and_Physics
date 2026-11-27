@@ -3,6 +3,11 @@
 \RequirePackage{tikz}
 \usetikzlibrary{arrows.meta,angles,quotes,calc,babel,positioning}
 \RequirePackage{xcolor}
+\RequirePackage[most]{tcolorbox}
+
+% Course title parameterization
+\newcommand{\coursetitle}{Geometría y Física I}
+\newcommand{\setcoursetitle}[1]{\renewcommand{\coursetitle}{#1}}
 
 % Palette
 \definecolor{blackmain}{HTML}{1A1A1A}
@@ -31,15 +36,55 @@
 \setbeamercolor{institute}{fg=graymuted}
 \setbeamercolor{date}{fg=graymuted}
 
-% Custom Block Colors
-\setbeamercolor{block title}{bg=orangeacc,fg=white}
-\setbeamercolor{block body}{bg=orangebg,fg=blackmain}
+% Custom Block Styles (sleek left-accented tcolorbox callouts)
+\setbeamertemplate{block begin}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=orangebg,colframe=orangeacc,
+    boxrule=0pt,leftrule=2.4pt,arc=1.2mm,
+    left=6.5pt,right=6.5pt,top=3pt,bottom=3pt,
+    before skip=2.5pt,after skip=2.5pt
+  ]%
+  \ifx\insertblocktitle\@empty\else
+    {\raggedright\bfseries\footnotesize\color{orangeacc!90!black}\insertblocktitle\par\vspace{1.5pt}}%
+  \fi
+  \color{blackmain}%
+}
+\setbeamertemplate{block end}{\end{tcolorbox}}
 
-\setbeamercolor{block title example}{bg=navyaccent,fg=white}
-\setbeamercolor{block body example}{bg=white,fg=blackmain}
+\setbeamertemplate{block example begin}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=creambg!55!white,colframe=navyaccent,
+    boxrule=0pt,leftrule=2.4pt,arc=1.2mm,
+    left=6.5pt,right=6.5pt,top=3pt,bottom=3pt,
+    before skip=2.5pt,after skip=2.5pt
+  ]%
+  \ifx\insertblocktitle\@empty\else
+    {\raggedright\bfseries\footnotesize\color{navyaccent}\insertblocktitle\par\vspace{1.5pt}}%
+  \fi
+  \color{blackmain}%
+}
+\setbeamertemplate{block example end}{\end{tcolorbox}}
 
-\setbeamercolor{block title alerted}{bg=pureblack,fg=white}
-\setbeamercolor{block body alerted}{bg=white,fg=blackmain}
+\setbeamertemplate{block alerted begin}{%
+  \begin{tcolorbox}[
+    enhanced,
+    colback=orangebg!70!white,colframe=pureblack,
+    boxrule=0pt,leftrule=2.4pt,arc=1.2mm,
+    left=6.5pt,right=6.5pt,top=3pt,bottom=3pt,
+    before skip=2.5pt,after skip=2.5pt
+  ]%
+  \ifx\insertblocktitle\@empty\else
+    {\raggedright\bfseries\footnotesize\color{pureblack}\insertblocktitle\par\vspace{1.5pt}}%
+  \fi
+  \color{blackmain}%
+}
+\setbeamertemplate{block alerted end}{\end{tcolorbox}}
+
+\newcommand{\slidefig}[2]{%
+  {\centering #1\par\vspace{3pt}{\scriptsize\color{graymuted}#2\par}}%
+}
 
 \setbeamerfont{frametitle}{series=\bfseries,size=\Large}
 \setbeamerfont{title}{series=\bfseries,size=\LARGE}
@@ -59,7 +104,7 @@
   \leavevmode%
   \hbox{%
   \begin{beamercolorbox}[wd=.4\paperwidth,ht=2.5ex,dp=1.1ex,left]{footline}%
-    \hspace*{3ex}\textcolor{graymuted}{\scriptsize Geometría y Física I}
+    \hspace*{3ex}\textcolor{graymuted}{\scriptsize \coursetitle}
   \end{beamercolorbox}%
   \begin{beamercolorbox}[wd=.3\paperwidth,ht=2.5ex,dp=1.1ex,center]{footline}%
     \textcolor{orangeacc}{\scriptsize\insertshorttitle}

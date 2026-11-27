@@ -23,3 +23,9 @@ Mathematical_Methods_1/
 *.synctex.gz
 *.toc
 *.vrb
+
+# Python / Jupyter Lab artifacts
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/

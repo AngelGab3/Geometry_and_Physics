@@ -1,9 +1,12 @@
-# Geometría y Física I: Mecánica Clásica y Formas de Cartan
+# Geometría y Física: Del Álgebra Visual de Grupos a la Computación Cuántica
 
-**Nivel:** Licenciatura en Física e Ingeniería (Undergraduate)  
-**Duración:** 1 Semestre (16 Semanas / 16 Unidades de Aprendizaje)  
-**Audiencia:** Estudiantes de física e ingeniería que han cursado el cálculo diferencial e integral tradicional de una y dos variables, y buscan una transición sólida, intuitiva, constructivista y visual hacia la física teórica, la mecánica analítica y la geometría moderna.  
-**Pedagogía («La Necesidad Crea la Herramienta»):** Constructivista, inductiva, visual y acumulativa. Cada semana parte de un problema físico o de ingeniería concreto donde las herramientas ingenuas entran en crisis, motivando al estudiante a construir por sí mismo la herramienta geométrica (desde vectores, rectas, planos e índices en $\mathbb{R}^3$, hasta las mallas de Cartan, las variedades diferenciables y la geometría simpléctica de Arnold, José & Saletan).
+**Programa Integral en Doble Capa:** Formación rigurosa en física teórica y geometría moderna para el tutor, acoplada a un currículo semanal constructivista y neurocognitivo (54 sesiones de 2 horas, 4to a 6to semestre de preparatoria) que conduce desde simetrías visuales hasta formas de Cartan, electromagnetismo pre-métrico, mecánica simpléctica y computación cuántica.  
+**Pedagogía («El Motor Invisible»):** Constructivista, visual y acumulativa. Cada sesión parte de una predicción o problema donde la herramienta ingenua entra en crisis, obligando a construir el objeto geométrico antes de comprimirlo en formalismo.
+
+### 🧭 Documentación Normativa del Repositorio
+* [**`ROADMAP_MAESTRO.md`**](ROADMAP_MAESTRO.md) — **El QUÉ y CUÁNDO:** Secuencia completa de **54 sesiones** (Fase I: Etapas 1–2) y hoja de ruta avanzada (Fase II: *Geometric Deep Learning* y *Neurociencia Computacional*), con lecturas por capa y mapeo a los cursos de referencia.
+* [**`GUIA_ESTILO_Y_FILOSOFIA.md`**](GUIA_ESTILO_Y_FILOSOFIA.md) — **El CÓMO:** Filosofía pedagógica, cronograma neurocognitivo de 120 minutos, protocolo asíncrono `Día +1/+3/+5` y estándar editorial de `Slides`, `Lecturas`, `Tareas` (`60/25/15`) y `Labs`.
+* [**`CONVENCIONES_MATEMATICAS.md`**](CONVENCIONES_MATEMATICAS.md) — **El DICCIONARIO:** Convenciones canónicas de signos, composición de grupos, formas torcidas, mecánica simpléctica, notación de Dirac y macros LaTeX.
 
 ---
 
@@ -94,19 +97,22 @@ flowchart TD
 
 ## 🛠️ Estructura del Repositorio y Compilación
 
-Cada carpeta de semana contiene el tríptico constructivista estándar:
-* `Lectura_XX.tex` y `Lectura_XX.pdf`: Notas de estudio con diseño editorial en `tcolorbox` y abundantes diagramas geométricos en TikZ.
-* `Slides_XX.tex` y `Slides_XX.pdf`: Diapositivas Beamer 16:9 interactivas en modalidad taller (*Actividad $\to$ Discusión*).
-* `Tarea_XX.tex` y `Tarea_XX.pdf`: Problemas constructivistas divididos en (A) Construcción Visual y Geométrica, (B) Construcción Algebraica y (C) Aplicaciones en Física e Ingeniería.
+Cada carpeta de sesión (mantenida siempre a **2 niveles de profundidad** respecto a la raíz) contiene el cuarteto constructivista estándar:
+* `Lectura_XX.tex` y `Lectura_XX.pdf`: Notas de estudio en `tcolorbox` con diagramas geométricos en TikZ.
+* `Slides_XX.tex` y `Slides_XX.pdf`: Diapositivas Beamer 16:9 interactivas por pares *Experimento en Cuaderno $\to$ Resolución Estructural*.
+* `Tarea_XX.tex` y `Tarea_XX.pdf`: Problemas en `problembox` con marcador de confianza y distribución `60% / 25% Intercalado / 15% Computacional`.
+* `Lab_XX.ipynb`: Micro-laboratorio semi-resuelto en Python/Jupyter usando la identidad visual de `Common/lab_style.py`.
 
-Para compilar cualquier documento:
+Para compilar cualquier documento (siempre en doble pasada):
 ```bash
 cd Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos/
-pdflatex Lectura_01.tex
-pdflatex Slides_01.tex
-pdflatex Tarea_01.tex
+pdflatex Lectura_01.tex && pdflatex Lectura_01.tex
+pdflatex Slides_01.tex && pdflatex Slides_01.tex
+pdflatex Tarea_01.tex && pdflatex Tarea_01.tex
 ```
-Los archivos de configuración compartidos residen en [`Common/`](Common/):
-* `Common/course_notes.sty`: Estilos tipográficos y cajas para notas y tareas.
-* `Common/course_slides.sty`: Plantilla Beamer 16:9 widescreen.
-* `Common/course_macros.sty`: Macros estandarizadas para cálculo de Cartan y física ($\extd, \iprod, \Lie, \hodge, \flatm, \sharpm, \poisson{\cdot}{\cdot}$).
+Los archivos compartidos y esqueletos canónicos residen en [`Common/`](Common/):
+* `Common/course_notes.sty`: Estilos tipográficos y cajas (`infobox`, `intuitionbox`, `examplebox`, `theorembox`, `problembox`).
+* `Common/course_slides.sty`: Plantilla Beamer 16:9 con bloques `tcolorbox` minimalistas y `\slidefig`.
+* `Common/course_macros.sty`: Macros unificadas para grupos, Cartan, simpléctica, formas torcidas, Dirac y `\eqbox`.
+* `Common/lab_style.py`: Tema editorial `#FBF8F1 / #E65C00 / #1B365D` y helpers geométricos para `matplotlib`.
+* `Common/templates/`: Esqueletos maestros `Template_Slides.tex`, `Template_Lectura.tex`, `Template_Tarea.tex` y `Template_Lab.ipynb`.

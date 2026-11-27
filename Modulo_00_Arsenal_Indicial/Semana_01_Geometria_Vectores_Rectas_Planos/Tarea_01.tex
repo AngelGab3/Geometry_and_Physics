@@ -16,7 +16,7 @@
 % =============================================================================
 \manualsection{Parte A: Construcción Geométrica, Espacio Afín y Proyecciones}
 
-\begin{infobox}{Problema 1: Puntos vs. Vectores e Invariancia por Traslación}
+\begin{problembox}{Problema 1: Puntos vs. Vectores e Invariancia por Traslación}
 Se colocan tres sensores en los vértices de una estructura triangular en el espacio. Medidas desde un origen de referencia $O = (0,0,0)$, las posiciones de los vértices son:
 \[
     A = (2, 1, 3)\,\text{m}, \qquad B = (5, 5, 3)\,\text{m}, \qquad C = (1, 4, 7)\,\text{m}.
@@ -26,9 +26,9 @@ Se colocan tres sensores en los vértices de una estructura triangular en el esp
     \item Un segundo observador fija su origen de coordenadas en el punto $O' = (10, -4, 2)\,\text{m}$, por lo que las nuevas coordenadas de cada punto son $P' = P - O'$. Calcula las nuevas coordenadas $A', B', C'$ y demuestra que los vectores de desplazamiento $\overrightarrow{A'B'}$ y $\overrightarrow{A'C'}$ permanecen \textbf{exactamente iguales}. ¿Por qué el conjunto de puntos del espacio es un \emph{espacio afín} y no un espacio vectorial canónico mientras no se elija un origen privilegiado?
     \item Demuestra que la combinación baricéntrica $G = \frac{1}{3}A + \frac{1}{3}B + \frac{1}{3}C$ (centroide del triángulo $\triangle ABC$) sí define el mismo punto geométrico sin importar dónde se elija el origen $O$. (\emph{Pista:} Escribe $O'G = \frac{1}{3}(A-O') + \frac{1}{3}(B-O') + \frac{1}{3}(C-O')$ y usa que $\frac{1}{3}+\frac{1}{3}+\frac{1}{3}=1$).
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
-\begin{infobox}{Problema 2: La Sombra de una Fuerza sobre un Riel Inclinado}
+\begin{problembox}{Problema 2: La Sombra de una Fuerza sobre un Riel Inclinado}
 Un bloque de inspección es empujado sobre un riel recto que apunta en la dirección del vector $\vec{v} = \langle 3, 4, 0 \rangle$ mediante una fuerza externa $\vec{F} = \langle 10, 5, 6 \rangle\,\text{N}$, como se muestra en la figura:
 
 \begin{center}
@@ -57,12 +57,12 @@ Un bloque de inspección es empujado sobre un riel recto que apunta en la direcc
     \item Verifica explícitamente que $\langle \vec{F}_\parallel, \vec{F}_\perp \rangle = 0$ y que $\|\vec{F}\|^2 = \|\vec{F}_\parallel\|^2 + \|\vec{F}_\perp\|^2$ (Teorema de Pitágoras a partir de la bilinealidad y simetría del producto interno).
     \item Si el bloque avanza una distancia de $10\,\text{m}$ a lo largo del riel en el sentido de $\vec{v}$, ¿cuánto trabajo mecánico $W = \vec{F}\cdot\Delta\vec{r}$ realiza la fuerza $\vec{F}$? Demuestra que $\vec{F}_\perp$ no realiza ningún trabajo.
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
 % =============================================================================
 \manualsection{Parte B: Subespacios Vectoriales, Bases y Dualidad Recta-Plano}
 
-\begin{infobox}{Problema 3: Subespacios Vectoriales, las Dos Caras del Plano y Familias de Láminas}
+\begin{problembox}{Problema 3: Subespacios Vectoriales, las Dos Caras del Plano y Familias de Láminas}
 Considera el plano $\Pi \subset \R^3$ generado paramétricamente desde el punto $P_0 = (1, -1, 2)$ por los dos vectores directores $\vec{v}_1 = \langle 2, 1, -1 \rangle$ y $\vec{v}_2 = \langle 1, 3, 2 \rangle$:
 \[
     \vec{r}(u,v) = \vec{p}_0 + u\vec{v}_1 + v\vec{v}_2, \qquad (u,v) \in \R^2.
@@ -72,9 +72,9 @@ Considera el plano $\Pi \subset \R^3$ generado paramétricamente desde el punto 
     \item Construye un vector normal $\vec{n} = \vec{v}_1 \times \vec{v}_2$ y escribe la \textbf{ecuación normal (cartesiana)} del plano afín $\Pi = \vec{p}_0 + W$ en la forma $n_1 x + n_2 y + n_3 z = d$. ¿Es $\Pi$ un subespacio vectorial de $\R^3$? ¿Cuál es la ecuación cartesiana del subespacio vectorial paralelo $W$ que sí pasa por el origen $\vec{0}$?
     \item \textbf{Planos Paralelos y Conteo de Cruces:} Considera la familia de planos paralelos dada por el funcional lineal $\alpha(x,y,z) = n_1 x + n_2 y + n_3 z = c$ para todo $c \in \Z$. Si una partícula se desplaza siguiendo el vector $\vec{w} = \langle 1, 2, -1 \rangle$, ¿cuántas láminas enteras $\Delta c = \vec{n}\cdot\vec{w}$ perfora su movimiento? ¿Qué ocurre si el desplazamiento $\vec{w}$ pertenece al subespacio $W = \text{span}\{\vec{v}_1, \vec{v}_2\}$?
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
-\begin{infobox}{Problema 4: La Identidad del Paralelogramo, Polarización y Métricas Anisótropas}
+\begin{problembox}{Problema 4: La Identidad del Paralelogramo, Polarización y Métricas Anisótropas}
 En clase formalizamos cómo todo producto interno en un espacio vectorial real $V$ induce de manera natural la noción métrica de longitud mediante $\|\vec{u}\| = \sqrt{\langle \vec{u}, \vec{u} \rangle}$.
 \begin{enumerate}[label=(\alph*)]
     \item \textbf{La Ley del Paralelogramo:} A partir de la bilinealidad y simetría del producto interno, demuestra que para cualesquiera dos vectores $\vec{u}, \vec{v} \in V$ se cumple rigurosamente:
@@ -93,12 +93,12 @@ En clase formalizamos cómo todo producto interno en un espacio vectorial real $
     \]
     Verifica que $\langle \cdot, \cdot \rangle_*$ satisface los tres axiomas de producto interno. Escribe la ecuación cartesiana de la «circunferencia unitaria» $\|\vec{x}\|_* = 1$ y explica por qué esta regla describe un medio físico anisótropo donde las deformaciones en el eje vertical $x_2$ experimentan una rigidez cuatro veces mayor que en el eje horizontal $x_1$.
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
 % =============================================================================
 \manualsection{Parte C: Aplicaciones Físicas y Geométricas}
 
-\begin{infobox}{Problema 5: Intersección de un Rayo con una Superficie Plana y Reflexión Óptica}
+\begin{problembox}{Problema 5: Intersección de un Rayo con una Superficie Plana y Reflexión Óptica}
 Una superficie reflectora plana $\Pi$ está descrita por la ecuación $2x - y + 2z = 12$ (con coordenadas en metros). Desde una fuente situada en $E = (1, 3, 8)\,\text{m}$ se emite un haz de luz en la dirección del vector $\vec{d} = \langle 1, -1, -2 \rangle$.
 
 \begin{center}
@@ -132,9 +132,9 @@ Una superficie reflectora plana $\Pi$ está descrita por la ecuación $2x - y + 
     \]
     y calcula el vector director $\vec{d}_{\text{ref}}$ del rayo reflejado.
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
-\begin{infobox}{Problema 6: Recta de Intersección entre Dos Planos}
+\begin{problembox}{Problema 6: Recta de Intersección entre Dos Planos}
 Dos planos $\Pi_1$ y $\Pi_2$ en $\R^3$ están descritos por las ecuaciones cartesianas:
 \[
     \Pi_1:\; x + 2y - z = 3, \qquad \Pi_2:\; 2x - y + 3z = 1.
@@ -144,6 +144,6 @@ Dos planos $\Pi_1$ y $\Pi_2$ en $\R^3$ están descritos por las ecuaciones carte
     \item Utiliza el producto cruz $\vec{v} = \vec{n}_1 \times \vec{n}_2$ para obtener directamente el vector director de la recta de intersección $\mathcal{L} = \Pi_1 \cap \Pi_2$.
     \item Encuentra un punto $P_0 \in \mathcal{L}$ (por ejemplo, fijando $z = 0$) y escribe la ecuación paramétrica completa $\vec{r}(t) = \vec{p}_0 + t\vec{v}$ de la recta de intersección.
 \end{enumerate}
-\end{infobox}
+\end{problembox}
 
 \end{document}

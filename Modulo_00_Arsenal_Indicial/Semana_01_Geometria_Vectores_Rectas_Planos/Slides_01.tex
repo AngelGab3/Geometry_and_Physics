@@ -100,7 +100,7 @@
         \coordinate (O) at (-0.7, -0.6);
 
         % Chasles triangle
-        \draw[-{Stealth}, line width=1.5pt, color=orangeacc] (P) -- (Q) node[midway, below=2pt, font=\scriptsize\bfseries] {$\vec{u} = Q - P$};
+        \draw[-{Stealth}, line width=1.5pt, color=orangeacc] (P) -- (Q) node[pos=0.52, above=2pt, font=\scriptsize\bfseries] {$\vec{u} = Q - P$};
         \draw[-{Stealth}, line width=1.5pt, color=navyaccent] (Q) -- (R) node[midway, right=2pt, font=\scriptsize\bfseries] {$\vec{v} = R - Q$};
         \draw[-{Stealth}, line width=1.7pt, color=blackmain] (P) -- (R) node[midway, above left=1pt, font=\scriptsize\bfseries] {$R - P = \vec{u}+\vec{v}$};
 
@@ -111,7 +111,7 @@
 
         % Dashed origin
         \draw[dashed, color=graymuted, -{Stealth}] (O) -- (P) node[pos=0.5, left=1pt, font=\tiny] {$\vec{r}_P$};
-        \draw[dashed, color=graymuted, -{Stealth}] (O) -- (Q) node[pos=0.5, right=1pt, font=\tiny] {$\vec{r}_Q$};
+        \draw[dashed, color=graymuted, -{Stealth}] (O) -- (Q) node[pos=0.55, below right=1pt, font=\tiny] {$\vec{r}_Q$};
         \fill[graymuted] (O) circle (1.8pt) node[below left=1pt, font=\tiny\bfseries] {$O$};
       \end{tikzpicture}
       \vspace{0.05cm}
@@ -194,7 +194,7 @@
       \]
       Los términos cuadráticos se cancelan y emerge el \textbf{producto punto}:
       \[
-      \boxed{\vec{u}\cdot\vec{v} \equiv \sum_{i=1}^3 u_i v_i = \|\vec{u}\|\|\vec{v}\|\cos\theta}
+      \eqbox{\vec{u}\cdot\vec{v} \equiv \sum_{i=1}^3 u_i v_i = \|\vec{u}\|\|\vec{v}\|\cos\theta}
       \]
     \end{column}
     \begin{column}{0.44\textwidth}
@@ -288,7 +288,7 @@
       \footnotesize
       \textbf{Norma Inducida por el Producto Interno:}
       \[
-      \boxed{\|\vec{u}\| \equiv \sqrt{\langle \vec{u}, \vec{u} \rangle}}
+      \eqbox{\|\vec{u}\| \equiv \sqrt{\langle \vec{u}, \vec{u} \rangle}}
       \]
       Todo producto interno define intrínsecamente la distancia entre puntos: $d(P, Q) = \|Q - P\|$.
     \end{column}
@@ -296,7 +296,7 @@
       \footnotesize
       \textbf{Definición Intrínseca del Ángulo:}
       \[
-      \boxed{\cos\theta \equiv \frac{\langle \vec{u}, \vec{v} \rangle}{\|\vec{u}\|\|\vec{v}\|}, \quad \theta \in [0, \pi]}
+      \eqbox{\cos\theta \equiv \frac{\langle \vec{u}, \vec{v} \rangle}{\|\vec{u}\|\|\vec{v}\|}, \quad \theta \in [0, \pi]}
       \]
       \textbf{Pregunta crucial:} ¿Cómo garantizamos que este cociente siempre viva en $[-1, 1]$?
     \end{column}
@@ -313,7 +313,7 @@
         \footnotesize
         Para cualesquiera vectores $\vec{u}, \vec{v}$ en un espacio con producto interno:
         \[
-        \boxed{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\|\|\vec{v}\|}
+        \eqbox{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\|\|\vec{v}\|}
         \]
         La igualdad se alcanza si y solo si $\vec{u}$ y $\vec{v}$ son linealmente dependientes ($\vec{u} = c\vec{v}$).
       \end{block}
@@ -382,7 +382,7 @@
     \]
     \item \textbf{Conclusión y Cota Superior:}
     \[
-    4\langle \vec{u}, \vec{v} \rangle^2 \le 4\|\vec{u}\|^2 \|\vec{v}\|^2 \implies \boxed{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\|\|\vec{v}\|} \qquad \blacksquare
+    4\langle \vec{u}, \vec{v} \rangle^2 \le 4\|\vec{u}\|^2 \|\vec{v}\|^2 \implies \eqbox{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\|\|\vec{v}\|} \qquad \blacksquare
     \]
   \end{enumerate}
   \vspace{0.05cm}
@@ -399,7 +399,7 @@
         \footnotesize
         Para cualesquiera vectores $\vec{u}, \vec{v}$ en un espacio con producto interno y norma inducida:
         \[
-        \boxed{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|}
+        \eqbox{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|}
         \]
         La igualdad se alcanza si y solo si $\vec{u} = c\vec{v}$ con $c \ge 0$ (vectores colineales en el mismo sentido).
       \end{block}
@@ -470,7 +470,7 @@
     \item \textbf{Extracción de la Raíz Cuadrada:}
     Como ambas cantidades son no negativas, la función raíz cuadrada es monótona creciente:
     \[
-    \boxed{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|} \qquad \blacksquare
+    \eqbox{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|} \qquad \blacksquare
     \]
   \end{enumerate}
 \end{frame}
@@ -499,11 +499,11 @@
       \begin{itemize}
         \item \textbf{Proyección Ortogonal sobre $\vec{v}$:}
         \[
-        \boxed{\text{proy}_{\vec{v}}(\vec{u}) = \left(\frac{\vec{u}\cdot\vec{v}}{\|\vec{v}\|^2}\right)\vec{v}}
+        \eqbox{\text{proy}_{\vec{v}}(\vec{u}) = \left(\frac{\vec{u}\cdot\vec{v}}{\|\vec{v}\|^2}\right)\vec{v}}
         \]
         \item \textbf{Componente Perpendicular (Normal):}
         \[
-        \boxed{\vec{u}_\perp = \vec{u} - \text{proy}_{\vec{v}}(\vec{u}), \qquad \vec{u}_\perp \cdot \vec{v} = 0}
+        \eqbox{\vec{u}_\perp = \vec{u} - \text{proy}_{\vec{v}}(\vec{u}), \qquad \vec{u}_\perp \cdot \vec{v} = 0}
         \]
         \item \textbf{Ortogonalidad Pitagórica:}
         \[
@@ -562,7 +562,7 @@
       \begin{itemize}
         \item \textbf{Ecuación Vectorial de la Recta:}
         \[
-        \boxed{\vec{r}(t) = \vec{p}_0 + t\vec{v}, \qquad t \in \R, \quad \vec{v} \neq \vec{0}}
+        \eqbox{\vec{r}(t) = \vec{p}_0 + t\vec{v}, \qquad t \in \R, \quad \vec{v} \neq \vec{0}}
         \]
         \item \textbf{Subespacio Vectorial 1D vs. Recta Afín:}
         \begin{itemize}
@@ -634,7 +634,7 @@
         \]
         \item \textbf{Antisimetría (Orientación / Mano Derecha):}
         \[
-        \boxed{\vec{u}\times\vec{v} = -\vec{v}\times\vec{u} \implies \vec{u}\times\vec{u} = \vec{0}}
+        \eqbox{\vec{u}\times\vec{v} = -\vec{v}\times\vec{u} \implies \vec{u}\times\vec{u} = \vec{0}}
         \]
         \item \textbf{Propiedad Clave:} El signo codifica la orientación relativa del par ordenado $(\vec{u}, \vec{v})$.
       \end{itemize}
@@ -682,16 +682,14 @@
 % SLIDE 21: DEDUCCIÓN GUIADA - PLANO
 % ---------------------------------------------------------------------
 \begin{frame}{Geometría del Plano: Descripción Paramétrica e Implícita}
-  \begin{block}{Parametrización Bidimensional vs. Ecuación Normal}
-    \footnotesize
-    Queremos describir una superficie plana $\Pi$ que pasa por $P_0 = (1,0,2)$ y es generada por los vectores $\vec{v}_1 = (1, 1, 0)$ y $\vec{v}_2 = (0, 1, 1)$.
-    \begin{enumerate}
-      \itemsep2pt
-      \item[(a)] \textbf{Descripción Interna (Paramétrica e Independencia Lineal):} Usamos dos coordenadas $(u,v) \in \R^2$ para movernos sobre el plano: $\vec{r}(u,v) = \vec{p}_0 + u\vec{v}_1 + v\vec{v}_2$. ¿Qué ocurriría geométricamente si $\vec{v}_2$ fuera múltiplo escalar de $\vec{v}_1$?
-      \item[(b)] \textbf{Descripción Externa (Ecuación Normal):} Podemos caracterizar el mismo plano mediante una sola ecuación que restrinja la dirección perpendicular. Calcula $\vec{n} = \vec{v}_1 \times \vec{v}_2$ y escribe $\vec{n}\cdot(\vec{r} - \vec{p}_0) = 0$ en la forma $n_1 x + n_2 y + n_3 z = d$.
-      \item[(c)] \textbf{Familia de Planos Paralelos:} ¿Qué representa geométricamente variar $d$ en $x - y + z = d$ para $d = 0, 1, 2, 3, \dots$? Si una partícula experimenta el desplazamiento $\vec{w} = (2, -1, 3)$, ¿cuántos planos de esta familia atraviesa?
-    \end{enumerate}
-  \end{block}
+  \vspace{0.05cm}
+  Queremos describir una superficie plana $\Pi$ que pasa por $P_0 = (1,0,2)$ y es generada por los vectores $\vec{v}_1 = (1, 1, 0)$ y $\vec{v}_2 = (0, 1, 1)$. Realiza en tu cuaderno:
+  \vspace{0.2cm}
+  \begin{enumerate}\itemsep10pt
+    \item[(a)] \textbf{Descripción Interna (Paramétrica e Independencia Lineal):} Usamos dos coordenadas $(u,v) \in \R^2$ para movernos sobre el plano: $\vec{r}(u,v) = \vec{p}_0 + u\vec{v}_1 + v\vec{v}_2$. ¿Qué ocurriría geométricamente si $\vec{v}_2$ fuera múltiplo escalar de $\vec{v}_1$?
+    \item[(b)] \textbf{Descripción Externa (Ecuación Normal):} Podemos caracterizar el mismo plano mediante una sola ecuación que restrinja la dirección perpendicular. Calcula $\vec{n} = \vec{v}_1 \times \vec{v}_2$ y escribe $\vec{n}\cdot(\vec{r} - \vec{p}_0) = 0$ en la forma $n_1 x + n_2 y + n_3 z = d$.
+    \item[(c)] \textbf{Familia de Planos Paralelos:} ¿Qué representa geométricamente variar $d$ en $x - y + z = d$ para $d = 0, 1, 2, 3, \dots$? Si una partícula experimenta el desplazamiento $\vec{w} = (2, -1, 3)$, ¿cuántos planos de esta familia atraviesa?
+  \end{enumerate}
 \end{frame}
 
 % ---------------------------------------------------------------------
@@ -763,12 +761,12 @@
         \item \textbf{Distancia de un Punto $Q$ a un Plano $\Pi$:}
         Proyección de $\vec{q}-\vec{p}_0$ sobre la normal unitaria $\hat{n}$:
         \[
-        \boxed{D(Q,\Pi) = \frac{|\vec{n}\cdot(\vec{q}-\vec{p}_0)|}{\|\vec{n}\|} = \frac{|n_1 x_Q + n_2 y_Q + n_3 z_Q - d|}{\sqrt{n_1^2 + n_2^2 + n_3^2}}}
+        \eqbox{D(Q,\Pi) = \frac{|\vec{n}\cdot(\vec{q}-\vec{p}_0)|}{\|\vec{n}\|} = \frac{|n_1 x_Q + n_2 y_Q + n_3 z_Q - d|}{\sqrt{n_1^2 + n_2^2 + n_3^2}}}
         \]
         \item \textbf{Intersección de Dos Planos ($\Pi_1 \cap \Pi_2 = \mathcal{L}$):}
         Como $\vec{v} \perp \vec{n}_1$ y $\vec{v} \perp \vec{n}_2$:
         \[
-        \boxed{\vec{v} = \vec{n}_1 \times \vec{n}_2}
+        \eqbox{\vec{v} = \vec{n}_1 \times \vec{n}_2}
         \]
       \end{itemize}
     \end{column}

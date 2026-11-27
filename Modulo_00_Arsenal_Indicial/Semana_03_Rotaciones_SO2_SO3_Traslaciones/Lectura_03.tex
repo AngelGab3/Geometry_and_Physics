@@ -30,7 +30,7 @@ Usando la propiedad de la matriz transpuesta en el producto interno ($\langle A\
 \]
 Como esta igualdad debe cumplirse de manera idéntica para todos los vectores posibles $\vec{u}$ y $\vec{v}$, la matriz entre paréntesis debe ser idénticamente nula:
 \[
-\boxed{R^T R = I} \quad \Longleftrightarrow \quad R^{-1} = R^T.
+\eqbox{R^T R = I} \quad \Longleftrightarrow \quad R^{-1} = R^T.
 \]
 \end{intuitionbox}
 
@@ -125,7 +125,7 @@ R(\theta)\hat{e}_1 = \cos\theta\,\hat{e}_1 + \sin\theta\,\hat{e}_2, \qquad R(\th
 \]
 Colocando los vectores resultantes como columnas de la matriz:
 \[
-\boxed{R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}}
+\eqbox{R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}}
 \]
 En dos dimensiones, las rotaciones siempre conmutan: $R(\theta_1)R(\theta_2) = R(\theta_2)R(\theta_1) = R(\theta_1+\theta_2)$. Por tanto, $SO(2)$ es un grupo abeliano.
 
@@ -233,7 +233,7 @@ Descomponemos $\vec{v}$ en su parte paralela al eje y su parte perpendicular al 
 \end{enumerate}
 Sumando ambas contribuciones $R\vec{v} = R\vec{v}_\parallel + R\vec{v}_\perp$, obtenemos la \textbf{Fórmula de Rotación de Rodrigues}:
 \[
-\boxed{R(\hat{n}, \theta)\vec{v} = \vec{v}\cos\theta + (\hat{n} \times \vec{v})\sin\theta + \hat{n}(\hat{n} \cdot \vec{v})(1 - \cos\theta)}
+\eqbox{R(\hat{n}, \theta)\vec{v} = \vec{v}\cos\theta + (\hat{n} \times \vec{v})\sin\theta + \hat{n}(\hat{n} \cdot \vec{v})(1 - \cos\theta)}
 \]
 \end{theorembox}
 
@@ -244,7 +244,7 @@ K = \begin{pmatrix} 0 & -n_3 & n_2 \\ n_3 & 0 & -n_1 \\ -n_2 & n_1 & 0 \end{pmat
 \]
 Observando que $K^2 \vec{v} = \hat{n} \times (\hat{n} \times \vec{v}) = \hat{n}(\hat{n}\cdot\vec{v}) - \vec{v}$, la fórmula de Rodrigues se escribe de manera puramente matricial como:
 \[
-\boxed{R(\hat{n}, \theta) = I + (\sin\theta) K + (1 - \cos\theta) K^2}
+\eqbox{R(\hat{n}, \theta) = I + (\sin\theta) K + (1 - \cos\theta) K^2}
 \]
 
 % =====================================================================
@@ -310,7 +310,7 @@ Exigiendo la condición de ortogonalidad $R^T R = I$:
 \]
 Por lo tanto, la matriz generadora $\Omega$ debe ser \textbf{antisimétrica}:
 \[
-\boxed{\Omega^T = -\Omega} \quad \Longleftrightarrow \quad \Omega_{ij} = -\Omega_{ji}.
+\eqbox{\Omega^T = -\Omega} \quad \Longleftrightarrow \quad \Omega_{ij} = -\Omega_{ji}.
 \]
 El espacio vectorial de matrices antisimétricas de $3 \times 3$ tiene dimensión 3. Todo elemento se descompone en términos de 3 parámetros $(\omega_1, \omega_2, \omega_3)$:
 \[
@@ -323,7 +323,7 @@ Al multiplicar por un vector de posición $\vec{r} = (x, y, z)^T$:
 \]
 La velocidad instantánea de un punto en un sólido rígido en rotación pura es:
 \[
-\boxed{\dot{\vec{r}} = \vec{\omega} \times \vec{r}}
+\eqbox{\dot{\vec{r}} = \vec{\omega} \times \vec{r}}
 \]
 
 % =====================================================================

@@ -54,7 +54,7 @@
         \]
         \item \textbf{Inversa como Transpuesta:}
         \[
-        \boxed{R^T R = I \quad \Longleftrightarrow \quad R^{-1} = R^T}
+        \eqbox{R^T R = I \quad \Longleftrightarrow \quad R^{-1} = R^T}
         \]
         \item \textbf{Ortonormalidad de Columnas:}
         Si $R = [\vec{c}_1 \mid \vec{c}_2 \mid \cdots \mid \vec{c}_n]$, la condición equivale a $\vec{c}_i \cdot \vec{c}_j = \delta_{ij}$. Las columnas forman una base ortonormal de $\R^n$.
@@ -74,6 +74,7 @@
         \node[font=\tiny\bfseries, color=navyaccent] at (-0.2, 1.05) {$\theta$};
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.15cm}
       {\scriptsize Preservación de la ortonormalidad: $\vec{c}_i \cdot \vec{c}_j = \delta_{ij}$.}
     \end{column}
@@ -115,7 +116,7 @@
     \]
     Tomando $\vec{u} = (R^T R - I)\vec{v}$, la no-degeneración de la norma euclidiana implica:
     \[
-    \|(R^T R - I)\vec{v}\|^2 = 0 \implies (R^T R - I)\vec{v} = \vec{0}, \quad \forall \vec{v} \in \R^n \implies \boxed{R^T R = I}.
+    \|(R^T R - I)\vec{v}\|^2 = 0 \implies (R^T R - I)\vec{v} = \vec{0}, \quad \forall \vec{v} \in \R^n \implies \eqbox{R^T R = I}.
     \]
     \item \textbf{Suficiencia ($\impliedby$):}
     Si $R^T R = I$, entonces:
@@ -157,7 +158,7 @@
         \end{enumerate}
         \item \textbf{El Grupo Ortogonal $O(n)$:}
         \[
-        \boxed{O(n) \equiv \{R \in \mathcal{M}_{n\times n}(\R) \mid R^T R = I\}}
+        \eqbox{O(n) \equiv \{R \in \mathcal{M}_{n\times n}(\R) \mid R^T R = I\}}
         \]
         \item \textbf{Verificación de Cerradura e Inverso:}
         \[
@@ -194,7 +195,7 @@
       \begin{itemize}\itemsep2pt
         \item \textbf{Definición de $SO(n)$:}
         \[
-        \boxed{SO(n) \equiv \{R \in O(n) \mid \det R = +1\}}
+        \eqbox{SO(n) \equiv \{R \in O(n) \mid \det R = +1\}}
         \]
         Es un subgrupo conexo de $O(n)$: el producto de matrices con $\det = +1$ tiene $\det = +1$, y $\det(R^{-1}) = +1$.
         \item \textbf{Conservación de la Orientación y $\epsilon_{ijk}$:}
@@ -218,6 +219,7 @@
         \draw[-{Stealth[length=2.2mm]}, color=navyaccent, dashed, line width=1.5pt] (O) -- (-0.5, 1.8) node[above left, font=\tiny\bfseries] {$S\vec{v}$};
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.1cm}
       {\scriptsize Reflexión especular: $\det S = -1$ invierte el sentido de giro.}
     \end{column}
@@ -231,7 +233,7 @@
   \begin{columns}[c]
     \begin{column}{0.56\textwidth}
       \footnotesize
-      \begin{itemize}\itemsep2pt
+      \begin{itemize}\itemsep0pt
         \item \textbf{Construcción Geométrica Columna a Columna:}
         Girando la base ortonormal $\{\hat{e}_1, \hat{e}_2\}$ un ángulo $\theta$ en sentido antihorario:
         \[
@@ -240,7 +242,7 @@
         \]
         La matriz adopta la forma canónica:
         \[
-        \boxed{R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}}
+        \eqbox{R(\theta) = \begin{pmatrix} \cos\theta & -\sin\theta \\ \sin\theta & \cos\theta \end{pmatrix}}
         \]
         \item \textbf{Determinante y Ortogonalidad:}
         $R(\theta)^T R(\theta) = I$, $\det R(\theta) = \cos^2\theta + \sin^2\theta = 1$.
@@ -253,7 +255,7 @@
     \end{column}
     \begin{column}{0.41\textwidth}
       \centering
-      \begin{tikzpicture}[scale=1.1]
+      \begin{tikzpicture}[scale=1.02]
         \coordinate (O) at (0,0);
         \draw[-{Stealth}, color=graymuted, line width=0.8pt] (-0.3,0) -- (2.3,0) node[right, font=\tiny] {$x$};
         \draw[-{Stealth}, color=graymuted, line width=0.8pt] (0,-0.3) -- (0,2.3) node[above, font=\tiny] {$y$};
@@ -262,7 +264,8 @@
         \draw[color=orangeacc, thick, ->] (0.8, 0.64) arc (38:21:0.8);
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
-      \vspace{0.1cm}
+      \par
+      \vspace{0.04cm}
       {\scriptsize Isomorfismo geométrico: $SO(2) \cong U(1) \cong S^1$.}
     \end{column}
   \end{columns}
@@ -330,6 +333,7 @@
         \draw[fill=navyaccent!15, draw=navyaccent, line width=1pt] (3.3, -1.8) rectangle (5.0, -0.5);
         \node[font=\tiny\bfseries, color=blackmain] at (4.15, -1.15) {$R_z(\frac{\pi}{2}) R_x(\frac{\pi}{2})$};
       \end{tikzpicture}
+      \par
       \vspace{0.15cm}
       {\scriptsize La no-conmutatividad física de los giros en tres dimensiones.}
     \end{column}
@@ -370,6 +374,7 @@
         \draw[color=orangeacc, thick, ->] (0.7, 1.18) arc (-15:105:0.7 and 0.22);
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.1cm}
       {\scriptsize Autovalor unitario $\lambda = 1$: eje de rotación $\hat{n}$.}
     \end{column}
@@ -415,7 +420,7 @@
     \]
     \item \textbf{Conclusión:}
     \[
-    \det(R - I) = -\det(R - I) \implies 2\det(R - I) = 0 \implies \boxed{\det(R - I) = 0} \qquad \blacksquare
+    \det(R - I) = -\det(R - I) \implies 2\det(R - I) = 0 \implies \eqbox{\det(R - I) = 0} \qquad \blacksquare
     \]
   \end{enumerate}
   \vspace{0.05cm}
@@ -475,6 +480,7 @@
         \draw[-{Stealth[length=2mm]}, line width=1.3pt, color=navyaccent] (Vpar) -- (V) node[midway, below, font=\tiny\bfseries] {$\vec{v}_\perp$};
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.1cm}
       {\scriptsize Base de rotación en el plano normal: $\{\vec{v}_\perp, \hat{n}\times\vec{v}\}$.}
     \end{column}
@@ -502,7 +508,7 @@
   \footnotesize
   \textbf{Teorema:} La acción de una rotación de ángulo $\theta$ alrededor del eje unitario $\hat{n}$ sobre cualquier vector $\vec{v} \in \R^3$ está dada por:
   \[
-  \boxed{R(\hat{n}, \theta)\vec{v} = \vec{v}\cos\theta + (\hat{n}\times\vec{v})\sin\theta + \hat{n}(\hat{n}\cdot\vec{v})(1 - \cos\theta)}
+  \eqbox{R(\hat{n}, \theta)\vec{v} = \vec{v}\cos\theta + (\hat{n}\times\vec{v})\sin\theta + \hat{n}(\hat{n}\cdot\vec{v})(1 - \cos\theta)}
   \]
 
   \textbf{Demostración:}
@@ -547,7 +553,7 @@
         \]
         En términos matriciales puros:
         \[
-        K^2 = \hat{n}\hat{n}^T - I \implies \boxed{\hat{n}\hat{n}^T = I + K^2}
+        K^2 = \hat{n}\hat{n}^T - I \implies \eqbox{\hat{n}\hat{n}^T = I + K^2}
         \]
         \item \textbf{Cierre Cíclico de Potencias:}
         Multiplicando por $K$: $K^3 = K(\hat{n}\hat{n}^T - I) = \vec{0} - K = -K$.
@@ -580,12 +586,12 @@
   \footnotesize
   \textbf{Teorema:} La matriz de rotación $R(\hat{n}, \theta)$ admite la forma matricial cerrada:
   \[
-  \boxed{R(\hat{n}, \theta) = I + (\sin\theta)K + (1 - \cos\theta)K^2}
+  \eqbox{R(\hat{n}, \theta) = I + (\sin\theta)K + (1 - \cos\theta)K^2}
   \]
-  y su traza depende exclusivamente del ángulo de rotación: $\boxed{\mathrm{tr}(R) = 1 + 2\cos\theta}$.
+  y su traza depende exclusivamente del ángulo de rotación: $\eqbox{\mathrm{tr}(R) = 1 + 2\cos\theta}$.
 
   \textbf{Demostración:}
-  \begin{enumerate}\itemsep3pt
+  \begin{enumerate}\itemsep1pt
     \item Aplicando la fórmula vectorial a un vector cualquiera $\vec{v}$:
     \[
     R\vec{v} = \vec{v}\cos\theta + (\sin\theta)K\vec{v} + (1 - \cos\theta)(I + K^2)\vec{v} = \big[I + (\sin\theta)K + (1 - \cos\theta)K^2\big]\vec{v}.
@@ -626,7 +632,7 @@
         \item \textbf{Transformación de Componentes Pasivas:}
         Dado que $\vec{v} = v^i \hat{e}_i = v'^j \hat{e}'_j$, las componentes se transforman de forma inversa:
         \[
-        \boxed{[v'] = R^{-1}[v] = R^T [v]}
+        \eqbox{[v'] = R^{-1}[v] = R^T [v]}
         \]
         Rotar activamente un vector un ángulo $\theta$ es indistinguible de rotar los ejes un ángulo $-\theta$.
       \end{itemize}
@@ -644,6 +650,7 @@
         \node[font=\tiny\bfseries, color=navyaccent] at (1.5, 0.18) {$+\theta$};
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.15cm}
       {\scriptsize Transformación pasiva: $[v'] = R^T [v]$.}
     \end{column}
@@ -685,7 +692,7 @@
         \item \textbf{Antisimetría del Generador Infinitesimal:}
         El coeficiente de $dt$ debe anularse idénticamente:
         \[
-        \boxed{\Omega^T = -\Omega \iff \Omega_{ij} = -\Omega_{ji}}
+        \eqbox{\Omega^T = -\Omega \iff \Omega_{ij} = -\Omega_{ji}}
         \]
         El álgebra de las rotaciones continuas está gobernada por matrices antisimétricas.
       \end{itemize}
@@ -720,7 +727,7 @@
         \item \textbf{Campo de Velocidades Instantáneas:}
         La derivada temporal de la posición de una partícula $\vec{r}(t) = R(t)\vec{r}_0$ es:
         \[
-        \dot{\vec{r}} = \dot{R}\vec{r}_0 = \Omega\vec{r} \iff \boxed{\dot{\vec{r}} = \vec{\omega} \times \vec{r}}
+        \dot{\vec{r}} = \dot{R}\vec{r}_0 = \Omega\vec{r} \iff \eqbox{\dot{\vec{r}} = \vec{\omega} \times \vec{r}}
         \]
         \item \textbf{Ortogonalidad Cinematográfica:}
         Usando la antisimetría demostrada en la Semana 02:
@@ -740,6 +747,7 @@
         \draw[color=orangeacc, thick, ->] (0.7, 1.6) arc (0:220:0.7 and 0.25);
         \fill[blackmain] (O) circle (2pt);
       \end{tikzpicture}
+      \par
       \vspace{0.1cm}
       {\scriptsize Campo tangencial: $\dot{\vec{r}} \perp \vec{r}$ y $\dot{\vec{r}} \perp \vec{\omega}$.}
     \end{column}

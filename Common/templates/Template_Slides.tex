@@ -1,0 +1,105 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+% En carpetas Modulo_XX/Sesion_YY/ cambiar ../ por ../../Common/
+\usepackage{../course_slides}
+\usepackage{../course_macros}
+\usepackage[spanish,provide=*]{babel}
+
+% Opcional para Etapa 2+:
+% \setcoursetitle{Geometría y Física II}
+
+\title[Sesión YY: Título Corto]{Título Completo de la Sesión}
+\subtitle{Subtítulo Temático Conceptual}
+\author{Geometría y Física: Programa Integrado}
+\institute{}
+\date{}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+% ---------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ---------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 2: RECUPERACIÓN EN FRÍO (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Título Disciplinar de Apertura}
+  \vspace{0.1cm}
+  \footnotesize
+  Recuperación en frío (sin apuntes; anota tu confianza $1\text{--}3$ antes de verificar):
+  \vspace{0.25cm}
+  \begin{enumerate}\itemsep14pt
+    \item Pregunta de la sesión anterior sobre una definición o paso clave.
+    \item Pregunta intercalada de hace $3\text{--}4$ semanas.
+    \item Traducción bidireccional dibujo $\leftrightarrow$ ecuación.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A: EXPERIMENTO EN CUADERNO (CANVAS LIMPIO, MICRO-ANDAMIAJE)
+% ---------------------------------------------------------------------
+\begin{frame}{Título Disciplinar del Experimento}
+  \vspace{0.05cm}
+  \footnotesize
+  Planteamiento concreto o contraejemplo inicial. Realiza en tu cuaderno:
+  \vspace{0.2cm}
+  \begin{enumerate}\itemsep8pt
+    \item[(a)] \textbf{Caso Concreto:} Cálculo explícito con números o matrices $2\times 2$.
+    \item[(b)] \textbf{Fallo o Contraejemplo:} ¿Dónde falla la intuición ingenua?
+    \item[(c)] \textbf{Conjetura:} Formula la regla general o invariante observado.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE B: RESOLUCIÓN Y TEORÍA CON TIKZ
+% ---------------------------------------------------------------------
+\begin{frame}{Título Disciplinar de la Síntesis}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Definición o Resultado Estructural}
+        \scriptsize
+        Enunciado formal tras haber visto el fenómeno:
+        \[
+        \eqbox{A^\dagger A = I \iff \det A = \pm 1}
+        \]
+      \end{block}
+      \vspace{0.1cm}
+      \scriptsize
+      \begin{itemize}\itemsep4pt
+        \item \textbf{Interpretación Geométrica:} Qué permanece invariante.
+        \item \textbf{Caso Límite / Obstrucción:} Qué sucede al romper una hipótesis.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.9]
+          \draw[-{Stealth}, color=graymuted] (-0.3,0) -- (3.0,0) node[right, font=\tiny] {$x$};
+          \draw[-{Stealth}, color=graymuted] (0,-0.3) -- (0,2.5) node[above, font=\tiny] {$y$};
+          \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.5pt] (0,0) -- (2.2,1.6) node[above right, font=\scriptsize\bfseries] {$\vec{v}$};
+          \fill[blackmain] (0,0) circle (2pt);
+        \end{tikzpicture}%
+      }{Descripción geométrica concisa bajo el diagrama.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% ÚLTIMA SLIDE: AUDITORÍA MENTAL DE CIERRE (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Síntesis Estructural de la Sesión}
+  \vspace{0.15cm}
+  \footnotesize
+  Auditoría y reconstrucción de los pasos clave construidos hoy:
+  \vspace{0.25cm}
+  \begin{enumerate}\itemsep14pt
+    \item ¿Cuál fue el experimento o fallo que obligó a introducir la nueva estructura?
+    \item ¿Qué invariante geométrico demostramos y qué hipótesis fue indispensable?
+    \item ¿Qué pregunta queda abierta cuando relajamos esa hipótesis?
+  \end{enumerate}
+\end{frame}
+
+\end{document}

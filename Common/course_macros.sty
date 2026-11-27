@@ -37,8 +37,59 @@
 % Physical forms
 \newcommand{\canform}{\theta}                  % Liouville 1-form
 \newcommand{\sympform}{\omega}                 % Symplectic 2-form
-\newcommand{\poincarecartan}{\omega_H}        % Poincare-Cartan form
+\newcommand{\poincarecartan}{\omega_H}         % Poincare-Cartan form
 
-% Visual highlights
+% Visual highlights & editorial equation box
 \newcommand{\term}[1]{\textbf{\color{orangeacc}#1}}
 \newcommand{\termb}[1]{\textbf{\color{blackmain}#1}}
+\providecommand{\eqbox}[1]{%
+  {\setlength{\fboxsep}{4.2pt}\setlength{\fboxrule}{0.75pt}%
+   \fcolorbox{orangeacc!80!black}{orangebg}{$\displaystyle #1$}}%
+}
+
+% Extended sets, algebras & projective spaces
+\providecommand{\Quat}{\mathbb{H}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\F}{\mathbb{F}}
+\providecommand{\CP}{\mathbb{C}\mathrm{P}}
+\providecommand{\RP}{\mathbb{R}\mathrm{P}}
+\providecommand{\RiemannSphere}{\widehat{\mathbb{C}}}
+
+% Groups, Lie groups & linear operators
+\providecommand{\GL}{\mathrm{GL}}
+\providecommand{\SL}{\mathrm{SL}}
+\providecommand{\Orth}{\mathrm{O}}
+\providecommand{\SO}{\mathrm{SO}}
+\providecommand{\U}{\mathrm{U}}
+\providecommand{\SU}{\mathrm{SU}}
+\providecommand{\SE}{\mathrm{SE}}
+\providecommand{\Sp}{\mathrm{Sp}}
+\providecommand{\Cyc}{C}
+\providecommand{\Dih}{D}
+\providecommand{\Sym}{S}
+\providecommand{\Alt}{A}
+\providecommand{\Aut}{\operatorname{Aut}}
+\providecommand{\Hom}{\operatorname{Hom}}
+\providecommand{\Img}{\operatorname{Im}}
+\providecommand{\sgn}{\operatorname{sgn}}
+\providecommand{\Tr}{\operatorname{Tr}}
+\providecommand{\Span}{\operatorname{span}}
+\providecommand{\diag}{\operatorname{diag}}
+\providecommand{\Ad}{\operatorname{Ad}}
+\providecommand{\id}{\operatorname{id}}
+
+% Pre-metric electromagnetism (twisted / odd forms)
+\providecommand{\twform}[1]{\tilde{#1}}
+
+% Quantum mechanics & quantum information (Dirac & Pauli)
+\providecommand{\Hilb}{\mathcal{H}}
+\providecommand{\ket}[1]{\lvert #1 \rangle}
+\providecommand{\bra}[1]{\langle #1 \rvert}
+\providecommand{\braket}[2]{\langle #1 \mid #2 \rangle}
+\providecommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+\providecommand{\mel}[3]{\langle #1 \rvert #2 \lvert #3 \rangle}
+\providecommand{\expval}[1]{\langle #1 \rangle}
+\providecommand{\ox}{\otimes}
+\providecommand{\pauliX}{\sigma_x}
+\providecommand{\pauliY}{\sigma_y}
+\providecommand{\pauliZ}{\sigma_z}

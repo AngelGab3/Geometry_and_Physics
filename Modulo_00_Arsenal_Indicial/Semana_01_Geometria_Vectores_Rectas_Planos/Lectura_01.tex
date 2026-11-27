@@ -324,7 +324,7 @@ Esta definición tiene sentido geométrico garantizado porque el cociente siempr
 \begin{theorembox}{Teorema Fundamental: La Desigualdad de Cauchy-Schwarz}
 Sea $V$ un espacio vectorial real dotado de un producto interno $\langle \cdot, \cdot \rangle$ y su norma inducida $\|\vec{u}\| = \sqrt{\langle \vec{u}, \vec{u} \rangle}$. Para cualesquiera vectores $\vec{u}, \vec{v} \in V$:
 \[
-\boxed{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\| \|\vec{v}\|}
+\eqbox{|\langle \vec{u}, \vec{v} \rangle| \le \|\vec{u}\| \|\vec{v}\|}
 \]
 La igualdad $|\langle \vec{u}, \vec{v} \rangle| = \|\vec{u}\|\|\vec{v}\|$ se verifica si y solo si $\vec{u}$ y $\vec{v}$ son linealmente dependientes.
 
@@ -361,9 +361,9 @@ La igualdad $|\langle \vec{u}, \vec{v} \rangle| = \|\vec{u}\|\|\vec{v}\|$ se ver
 \end{theorembox}
 
 \begin{center}
-\begin{tikzpicture}[scale=0.95]
+\begin{tikzpicture}[scale=0.92]
     % Panel Izquierdo: Cauchy-Schwarz
-    \begin{scope}[xshift=-4.2cm]
+    \begin{scope}[xshift=-4.6cm]
         \coordinate (O) at (0,0);
         \coordinate (V) at (4.0,0);
         \coordinate (U) at (2.6, 2.0);
@@ -375,11 +375,11 @@ La igualdad $|\langle \vec{u}, \vec{v} \rangle| = \|\vec{u}\|\|\vec{v}\|$ se ver
         \draw[dashed, color=navyaccent, thick] (P) -- (U);
 
         \draw[color=navyaccent, thin] (2.35,0) -- (2.35,0.25) -- (2.6,0.25);
-        \node[font=\footnotesize\bfseries] at (2.0, -1.0) {(a) Cauchy-Schwarz: cateto $\le$ hipotenusa};
+        \node[font=\footnotesize\bfseries, align=center, text width=5.8cm] at (2.0, -1.15) {(a) Cauchy-Schwarz: cateto $\le$ hipotenusa};
     \end{scope}
 
     % Panel Derecho: Desigualdad Triangular
-    \begin{scope}[xshift=3.5cm]
+    \begin{scope}[xshift=3.8cm]
         \coordinate (O) at (0,0);
         \coordinate (U) at (2.5, 0.4);
         \coordinate (S) at (3.5, 2.2);
@@ -390,7 +390,7 @@ La igualdad $|\langle \vec{u}, \vec{v} \rangle| = \|\vec{u}\|\|\vec{v}\|$ se ver
 
         \fill[blackmain] (O) circle (2pt) node[below left=1pt, font=\scriptsize] {Inicio};
         \fill[blackmain] (S) circle (2pt) node[above right=1pt, font=\scriptsize] {Fin};
-        \node[font=\footnotesize\bfseries] at (1.8, -1.0) {(b) Desigualdad triangular: camino directo $\le$ rodeo};
+        \node[font=\footnotesize\bfseries, align=center, text width=5.8cm] at (1.8, -1.15) {(b) Desigualdad triangular: camino directo $\le$ rodeo};
     \end{scope}
 \end{tikzpicture}
 \end{center}
@@ -398,7 +398,7 @@ La igualdad $|\langle \vec{u}, \vec{v} \rangle| = \|\vec{u}\|\|\vec{v}\|$ se ver
 \begin{theorembox}{Teorema: La Desigualdad Triangular}
 En todo espacio vectorial con producto interno $(V, \langle \cdot, \cdot \rangle)$, la norma inducida satisface la \textbf{desigualdad triangular}:
 \[
-\boxed{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|}
+\eqbox{\|\vec{u} + \vec{v}\| \le \|\vec{u}\| + \|\vec{v}\|}
 \]
 La igualdad se alcanza si y solo si $\vec{u} = c\vec{v}$ con $c \ge 0$ (o $\vec{v} = \vec{0}$).
 

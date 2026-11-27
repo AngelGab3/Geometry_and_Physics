@@ -25,11 +25,18 @@
 \definecolor{pureblack}{HTML}{0D0D0D}
 \definecolor{navyaccent}{HTML}{1B365D}
 
-% ============ HEADERS AND FOOTERS ============
+% ============ COURSE TITLE & HEADERS/FOOTERS ============
+\newcommand{\coursetitle}{Geometría y Física I}
+\newcommand{\coursetitlecaps}{GEOMETRÍA Y FÍSICA I}
+\newcommand{\setcoursetitle}[2]{%
+  \renewcommand{\coursetitle}{#1}%
+  \renewcommand{\coursetitlecaps}{#2}%
+}
+
 \setlength{\headheight}{25pt}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\textcolor{blackmain}{\small\textbf{Geometría y Física I}}}
+\fancyhead[L]{\textcolor{blackmain}{\small\textbf{\coursetitle}}}
 \fancyhead[R]{\textcolor{orangeacc}{\small\textbf{\nouppercase{\rightmark}}}}
 \fancyfoot[C]{\textcolor{graymuted}{\thepage}}
 \renewcommand{\headrulewidth}{0.8pt}
@@ -46,7 +53,7 @@
   \thispagestyle{plain}%
   \begin{center}
     \vspace*{-0.3cm}%
-    {\footnotesize\textsf{\textbf{\color{orangeacc} GEOMETRÍA Y FÍSICA I} \enspace\textperiodcentered\enspace \textcolor{graymuted}{#1 \enspace\textperiodcentered\enspace #2}}}\\[0.22cm]
+    {\footnotesize\textsf{\textbf{\color{orangeacc} \coursetitlecaps} \enspace\textperiodcentered\enspace \textcolor{graymuted}{#1 \enspace\textperiodcentered\enspace #2}}}\\[0.22cm]
     {\LARGE\bfseries\color{blackmain} #3}\\[0.15cm]
     {\large\color{graymuted} #4}\\[0.3cm]
     {\color{orangeacc}\rule{\linewidth}{0.8pt}}
@@ -58,7 +65,7 @@
   \thispagestyle{plain}%
   \begin{center}
     \vspace*{-0.3cm}%
-    {\footnotesize\textsf{\textbf{\color{orangeacc} GEOMETRÍA Y FÍSICA I} \enspace\textperiodcentered\enspace \textcolor{graymuted}{#1 \enspace\textperiodcentered\enspace #2}}}\\[0.22cm]
+    {\footnotesize\textsf{\textbf{\color{orangeacc} \coursetitlecaps} \enspace\textperiodcentered\enspace \textcolor{graymuted}{#1 \enspace\textperiodcentered\enspace #2}}}\\[0.22cm]
     {\LARGE\bfseries\color{blackmain} #3}\\[0.3cm]
     {\color{orangeacc}\rule{\linewidth}{0.8pt}}
   \end{center}
@@ -70,7 +77,7 @@
 
 % ============ TITLES ============
 \newcommand{\manualsection}[2][]{%
-  \Needspace{10\baselineskip}%
+  \Needspace{14\baselineskip}%
   \vspace{0.4cm}
   \par\noindent{\Large\bfseries\color{blackmain} #2}\par\nobreak
   \noindent{\color{orangeacc}\rule{\linewidth}{1.4pt}}\par\nobreak
@@ -84,7 +91,7 @@
 }
 
 \newcommand{\manualsubsection}[1]{%
-  \Needspace{5\baselineskip}%
+  \Needspace{7\baselineskip}%
   \par\vspace{0.25cm}\noindent{\bfseries\color{orangeacc}\large #1}\par\nobreak
   \vspace{0.15cm}
 }
@@ -96,7 +103,7 @@
   boxrule=1pt,arc=2mm,
   left=9pt,right=9pt,top=6pt,bottom=6pt,
   before skip=8pt,after skip=8pt,
-  before upper={\textbf{\color{#1!95!black}\large #2}\par\nobreak
+  before upper={{\raggedright\textbf{\color{#1!95!black}\large #2}\par}\nobreak
     {\color{#1!50}\rule{\linewidth}{0.6pt}}\par\nobreak\smallskip}
 }
 
@@ -106,7 +113,7 @@
   boxrule=1pt,arc=2mm,
   left=9pt,right=9pt,top=6pt,bottom=6pt,
   before skip=8pt,after skip=8pt,
-  before upper={\textbf{\color{navyaccent}\large #1}\par\nobreak
+  before upper={{\raggedright\textbf{\color{navyaccent}\large #1}\par}\nobreak
     {\color{navyaccent!40}\rule{\linewidth}{0.6pt}}\par\nobreak\smallskip}
 }
 
@@ -116,7 +123,7 @@
   boxrule=1pt,arc=2mm,
   left=9pt,right=9pt,top=6pt,bottom=6pt,
   before skip=8pt,after skip=8pt,
-  before upper={\textbf{\color{orangeacc!95!black}\large #1}\par\nobreak
+  before upper={{\raggedright\textbf{\color{orangeacc!95!black}\large #1}\par}\nobreak
     {\color{orangeacc!40}\rule{\linewidth}{0.6pt}}\par\nobreak\smallskip}
 }
 
@@ -126,8 +133,20 @@
   boxrule=1.1pt,arc=2mm,
   left=9pt,right=9pt,top=6pt,bottom=6pt,
   before skip=8pt,after skip=8pt,
-  before upper={\textbf{\color{pureblack}\large #1}\par\nobreak
+  before upper={{\raggedright\textbf{\color{pureblack}\large #1}\par}\nobreak
     {\color{orangeacc}\rule{\linewidth}{0.8pt}}\par\nobreak\smallskip}
+}
+
+\newtcolorbox{problembox}[2][orangeacc]{
+  enhanced,breakable,pad at break*=2mm,
+  colback=creambg,colframe=#1!85!black,
+  boxrule=0.85pt,leftrule=2.6pt,arc=1.8mm,
+  left=9pt,right=9pt,top=6pt,bottom=6pt,
+  before skip=9pt,after skip=9pt,
+  before upper={%
+    \noindent\parbox[t]{0.72\linewidth}{\raggedright\textbf{\color{#1!95!black}\normalsize #2}}%
+    \hfill{\scriptsize\sffamily\color{graymuted}Confianza:\;$[\,1\cdot 2\cdot 3\,]$}\par\nobreak
+    \vspace{2pt}{\color{#1!45}\rule{\linewidth}{0.5pt}}\par\nobreak\smallskip}
 }
 
 \renewcommand{\familydefault}{\rmdefault}

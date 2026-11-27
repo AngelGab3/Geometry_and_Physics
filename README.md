@@ -1,118 +1,184 @@
-# Geometría y Física: Del Álgebra Visual de Grupos a la Computación Cuántica
+# Geometría y Física
 
-**Programa Integral en Doble Capa:** Formación rigurosa en física teórica y geometría moderna para el tutor, acoplada a un currículo semanal constructivista y neurocognitivo (54 sesiones de 2 horas, 4to a 6to semestre de preparatoria) que conduce desde simetrías visuales hasta formas de Cartan, electromagnetismo pre-métrico, mecánica simpléctica y computación cuántica.  
-**Pedagogía («El Motor Invisible»):** Constructivista, visual y acumulativa. Cada sesión parte de una predicción o problema donde la herramienta ingenua entra en crisis, obligando a construir el objeto geométrico antes de comprimirlo en formalismo.
+<div align="center">
+  <img src="assets/hero_banner.png" alt="Geometría y Física — De Simetrías Visuales a Computación Cuántica" width="100%">
+  <br>
+  <p><i>"Comprender la geometría antes del cálculo; escribir el formalismo como compresión de una imagen ya dominada."</i></p>
+</div>
 
-### 🧭 Documentación Normativa del Repositorio
-* [**`ROADMAP_MAESTRO.md`**](ROADMAP_MAESTRO.md) — **El QUÉ y CUÁNDO:** Secuencia completa de **54 sesiones** (Fase I: Etapas 1–2) y hoja de ruta avanzada (Fase II: *Geometric Deep Learning* y *Neurociencia Computacional*), con lecturas por capa y mapeo a los cursos de referencia.
-* [**`GUIA_ESTILO_Y_FILOSOFIA.md`**](GUIA_ESTILO_Y_FILOSOFIA.md) — **El CÓMO:** Filosofía pedagógica, cronograma neurocognitivo de 120 minutos, protocolo asíncrono `Día +1/+3/+5` y estándar editorial de `Slides`, `Lecturas`, `Tareas` (`60/25/15`) y `Labs`.
-* [**`CONVENCIONES_MATEMATICAS.md`**](CONVENCIONES_MATEMATICAS.md) — **El DICCIONARIO:** Convenciones canónicas de signos, composición de grupos, formas torcidas, mecánica simpléctica, notación de Dirac y macros LaTeX.
+## Filosofía y Especificaciones
 
----
+Programa de formación en física teórica y geometría moderna construido bajo una arquitectura de **doble capa asimétrica**: un **Track Tutor** basado en monografías primarias (+2 semanas de ventaja) acoplado a un **Track Clase** semanal de 2 horas para nivel preparatoria (4to a 6to semestre). Todo el material sigue un constructivismo implícito (`G -> C -> F`: geometría manipulable, caso finito o computacional, y formalismo invariante como síntesis final).
 
-## 🎯 Prerrequisitos del Curso
-
-Este curso fue diseñado cuidadosamente para **no asumir conocimientos avanzados previos** de cálculo vectorial avanzado, álgebra tensorial abstracta, topología general formal ni mecánica analítica lagrangiana/hamiltoniana.
-
-### Lo que SÍ se requiere (Mínimos necesarios)
-1. **Cálculo Diferencial e Integral en 1 variable:**
-   * Derivadas ordinarias, regla de la cadena y linealidad.
-   * Teorema Fundamental del Cálculo en $\mathbb{R}$ e integración básica (sustitución y por partes).
-2. **Cálculo Diferencial e Integral en 2 y 3 variables (nivel básico):**
-   * Derivadas parciales $\frac{\partial f}{\partial x}$, $\frac{\partial f}{\partial y}$.
-   * Teorema de Schwarz de simetría de derivadas cruzadas: $\frac{\partial^2 f}{\partial x \partial y} = \frac{\partial^2 f}{\partial y \partial x}$.
-   * Regla de la cadena multivariable elemental: $\frac{d}{dt} f(x(t), y(t)) = \frac{\partial f}{\partial x}\dot{x} + \frac{\partial f}{\partial y}\dot{y}$.
-   * Integrales dobles simples en coordenadas cartesianas y cambio elemental a coordenadas polares en $\mathbb{R}^2$.
-3. **Álgebra y Trigonometría Elemental:**
-   * Coordenadas cartesianas en $\mathbb{R}^2$ y $\mathbb{R}^3$, Teorema de Pitágoras y Ley de Cosenos.
-   * Sistemas de ecuaciones lineales de $2\times 2$ y $3\times 3$, y noción básica de matrices.
-4. **Física General Elemental (Mecánica Newtoniana):**
-   * Leyes de Newton ($\vec{F} = m\vec{a}$), trabajo mecánico elemental, energía cinética $T = \frac{1}{2}mv^2$ y energía potencial $V(\vec{r})$.
+* **Arquitectura:** Doble capa asimétrica (*Track Tutor* +2 semanas / *Track Clase* semanal de 2 h)
+* **Alcance Fase I:** 54 sesiones (4to a 6to semestre: Teoría Visual de Grupos a Computación Cuántica)
+* **Alcance Fase II:** *Geometric Deep Learning* (Programa de Erlangen) y Neurociencia Computacional
+* **Paleta Editorial:** Papel cálido `#FBF8F1`, tinta `#1A1A1A`, acentos `#E65C00` y `#1B365D` (lectura sin fatiga visual)
+* **Entorno Técnico:** LaTeX (`pdflatex`, Beamer 16:9, `tcolorbox`, TikZ) y Python (`NumPy`, `Matplotlib`, `Jupyter`)
 
 ---
 
-### Lo que NO se requiere (Se construye desde cero en el curso)
-* ❌ **NO se requiere Geometría Analítica Vectorial previa:** La Semana 01 construye desde cero la diferencia entre puntos y vectores, la suma por paralelogramo, el producto punto como proyección de sombras, el producto cruz como área orientada, y la dualidad paramétrica vs. normal de rectas y planos en $\mathbb{R}^3$.
-* ❌ **NO se requiere Álgebra Tensorial ni Grupos de Lie previos:** El Módulo 0 construye paso a paso la notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$, el grupo de rotaciones $SO(2)$ y $SO(3)$ (incluyendo rotaciones infinitesimales y diferencias con las traslaciones), matrices Jacobianas y el tensor métrico $g_{ij}$.
-* ❌ **NO se requiere Topología General abstracta:** Conceptos como conexidad, compacidad, orientabilidad y cohomología de de Rham se introducen de manera visual y *just-in-time* cuando la física lo exige (agujeros de Aharonov-Bohm, celdas en Stokes y toros de Arnold).
-* ❌ **NO se requiere Mecánica Lagrangiana ni Hamiltoniana formal previa:** El formalismo se construye de forma natural a partir de la geometría de los espacios de configuración $Q$, el fibrado tangente $TQ$ y el fibrado cotangente $T^*Q$.
+## Documentación Rectora
+
+| Documento | Función | Alcance |
+| :--- | :--- | :--- |
+| [`ROADMAP_MAESTRO.md`](ROADMAP_MAESTRO.md) | **El QUÉ y CUÁNDO** | Secuencia completa de 54 sesiones (Fase I: `M00`–`M09`), Fase II (`M10`–`M14`), lecturas por capa y mapeo al repositorio. |
+| [`GUIA_ESTILO_Y_FILOSOFIA.md`](GUIA_ESTILO_Y_FILOSOFIA.md) | **El CÓMO** | Pedagogía *Motor Invisible*, cronograma neurocognitivo de 120 minutos, protocolo `Día +1/+3/+5` y estándar `60/25/15`. |
+| [`CONVENCIONES_MATEMATICAS.md`](CONVENCIONES_MATEMATICAS.md) | **El DICCIONARIO** | Composición de grupos, grafos de Cayley, signos de Cartan y Hodge, formas torcidas, simpléctica, Dirac y macros LaTeX. |
 
 ---
 
-## 🏛️ Los Pilares Bibliográficos
+## Galería y Sistema Editorial
 
-| Obra de Referencia | Rol Pedagógico en el Programa |
-| :--- | :--- |
-| **David Bachman** (*A Geometric Approach to Differential Forms*) | **El concepto de integrando:** Coordenadas como funciones, 1-formas como medidores de proyección de sombras, 2-formas como determinantes y el Teorema de Stokes como cancelación telescópica interna de celdas. |
-| **Jon Pierre Fortney** (*A Visual Introduction to Differential Forms*) | **La imaginería visual concreta:** El modelo de láminas cortadas (*lines-to-be-pierced*), panales de cajitas para 2-formas, tubos de flujo en 3D y la visualización directa de la estrella de Hodge. |
-| **Tristan Needham** (*Visual Differential Geometry and Forms*) | **La intuición física primordial:** El trabajo en campos conservativos sin métrica, el mapa topográfico de curvas de nivel y el arrastre por flujos. |
-| **Mikio Nakahara** (*Geometry, Topology and Physics*) | **La topología motivada por la física:** Por qué fallan los potenciales globales, efecto Aharonov-Bohm, cuantización de vórtices, dualidad cadenas-formas ($\langle \partial c, \omega \rangle = \langle c, d\omega \rangle$) y variedades sin cuerdas singulares (Wu-Yang). |
-| **Barrett O'Neill** (*Elementos de Geometría Diferencial*) | **El cálculo de Cartan en $\mathbb{R}^3$:** Marcos móviles ortonormales $\{e_i\}$, 1-formas de conexión de Cartan $\omega_{ij}$ y las ecuaciones estructurales aplicadas a la dinámica no inercial. |
-| **Jorge V. José & Eugene J. Saletan** (*Classical Dynamics*) | **La mecánica analítica contemporánea:** El espacio de configuraciones $Q$, velocidades en el fibrado tangente $TQ$, momentos como covectores en $T^*Q$, y transformaciones canónicas como difeomorfismos simplécticos ($\Phi^*\omega = \omega$). |
-| **V.I. Arnold** (*Mathematical Methods of Classical Mechanics*) | **La cumbre geométrica:** El invariante integral de Poincaré-Cartan $\oint (p\,dq - H\,dt)$, las trayectorias como líneas de vórtice de $d\omega_H$, hidrodinámica incompresible del espacio de fases y toros invariantes. |
-| **John Baez & Javier P. Muniain** (*Gauge Fields, Knots and Gravity*) | **El puente al futuro:** Unificación de Maxwell en dos líneas ($dF=0, d{\star}F=J$) y preparación para Teorías de Norma y Fases de Berry. |
+### Pares de Deducción Activa (Beamer 16:9)
+
+Cada bloque teórico se organiza en pares consecutivos: una **Slide A** de lienzo limpio donde la estudiante deduce y predice en cuaderno antes de ver definiciones, seguida de una **Slide B** con la formalización rigurosa, ecuaciones destacadas y diagramas en TikZ.
+
+<table align="center">
+  <tr>
+    <th width="50%">Slide A · Deducción en Cuaderno</th>
+    <th width="50%">Slide B · Formalización Estructural</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/slide01_deduccion.png" alt="Slide 01 Deducción en Cuaderno"></td>
+    <td width="50%"><img src="assets/slide01_resolucion.png" alt="Slide 01 Formalización Estructural"></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/slide04_deduccion.png" alt="Slide 04 Deducción en Cuaderno"></td>
+    <td width="50%"><img src="assets/slide04_resolucion.png" alt="Slide 04 Formalización Estructural"></td>
+  </tr>
+</table>
+
+### Notas de Estudio y Problemas Calibrados
+
+Las lecturas semanales (`course_notes.sty`) unifican intuición física y rigor analítico sobre papel cálido, mientras que las tareas (`problembox`) integran un marcador metacognitivo de confianza (`Confianza: [1 · 2 · 3]`) bajo distribución `60% tema actual / 25% intercalado / 15% cómputo`.
+
+<table align="center">
+  <tr>
+    <th width="50%">Lectura · Notas y Diagramas TikZ</th>
+    <th width="50%">Tarea · Problemas con Calibración</th>
+  </tr>
+  <tr>
+    <td width="50%"><img src="assets/lectura01_foliaciones.png" alt="Lectura 01 Foliaciones"></td>
+    <td width="50%"><img src="assets/tarea01_calibrada.png" alt="Tarea 01 Calibrada"></td>
+  </tr>
+</table>
 
 ---
 
-## 🗺️ Mapa Curricular del Semestre (16 Semanas)
+## Arquitectura Curricular
 
-```mermaid
-flowchart TD
-    M0["MÓDULO 0: Geometría Euclidiana, Índices, Rotaciones y Tensores (Sem 01-04)<br><i>Vectores, rectas y planos, Einstein/Levi-Civita, SO(2)/SO(3), traslaciones, Jacobianas y métrica g_ij</i>"]
-    M1["MÓDULO 1: La Geometría Visual de las Formas en R^n (Sem 05-07)<br><i>Bachman, Fortney, Needham (espacio tangente, láminas de 1-formas y producto cuña ∧)</i>"]
-    M2["MÓDULO 2: El Cálculo Exterior de Cartan y Topología I (Sem 08-10)<br><i>Derivada exterior d, nilpotencia d²=0, Nakahara (agujeros y Aharonov-Bohm), O'Neill</i>"]
-    M3["MÓDULO 3: Integración, Stokes y Variedades Físicas (Sem 11-13)<br><i>Hodge ⋆, Stokes en celdas (Bachman), cartas locales y fibrado tangente TQ</i>"]
-    M4["MÓDULO 4: Mecánica Clásica Simpléctica (Sem 14-16)<br><i>Cotangente T*Q, Liouville θ, 2-forma ω, Hamilton, Poisson y toros de Arnold</i>"]
+### Punto de Partida
 
-    M0 --> M1
-    M1 --> M2
-    M2 --> M3
-    M3 --> M4
+El programa parte exclusivamente de álgebra elemental, trigonometría, coordenadas en $\mathbb{R}^2/\mathbb{R}^3$ y mecánica newtoniana básica. El cálculo multivariable no se asume como requisito previo: se construye internamente como linealización local bajo zoom ($Df$), junto con la notación indicial, los grupos de simetría, las formas diferenciales, la topología física y la geometría de los espacios de Hilbert.
+
+### Fase I — Tronco Central (Sesiones 01–54)
+
+| Módulo | Semestre | Sesiones | Dominio Temático | Invariantes y Objetos Centrales |
+| :--- | :---: | :---: | :--- | :--- |
+| **M00** | 4to | `S01–S06` | Teoría Visual de Grupos | Grafos de Cayley, $D_n$, $S_n$, cocientes, $\mathbb{C} \hookrightarrow \mathcal{M}_{2\times 2}(\mathbb{R})$ y $U(1) \cong SO(2)$ |
+| **M01** | 4to | `S07–S12` | Espacio Afín, Índices y Cálculo $Df$ | Weyl afín, $\delta_{ij}/\epsilon_{ijk}$, $SO(3)$, métrica $g = J^TJ$ y zoom lineal $Df$ |
+| **M02** | 4to | `S13–S18` | Formas en $\mathbb{R}^n$ y Derivada Exterior | Láminas de 1-formas, cuña $\wedge$, derivada exterior $d$, $d^2=0$, de Rham y grafos |
+| **M03** | 5to | `S19–S22` | Hodge, Marcos Móviles y Stokes | Contracción $\iota_X$, co-marcos, estrella de Hodge $\star$, Stokes en celdas y bilingüismo |
+| **M04** | 5to | `S23–S26` | Geometría Compleja y Residuos | Esfera de Riemann $\widehat{\mathbb{C}}$, *amplitwist*, Cauchy vía Stokes, Pólya y residuos |
+| **M05** | 5to | `S27–S30` | Electromagnetismo Pre-Métrico | Formas torcidas, leyes topológicas $dF=0$, $d\tilde{G}=\tilde{J}$ y relación $\tilde{G}=\star F$ |
+| **M06** | 5to | `S31–S36` | Variedades y Mecánica Simpléctica | Fibrados $TQ$ y $T^*Q$, forma $\omega = -d\theta$, Poisson, Liouville y toros de Arnold |
+| **M07** | 6to | `S37–S42` | Cuaterniones, $SU(2)$ y Esfera de Bloch | Doble cubrimiento $SU(2) \to SO(3)$, $\mathbb{C}P^1 \cong S^2$, densidad $\rho$ y Fubini-Study |
+| **M08** | 6to | `S43–S46` | Dinámica Kähler, Berry y Entrelazamiento | Flujo simpléctico en $\mathbb{C}P^n$, holonomía de Berry, Aharonov-Bohm, Schmidt y CHSH |
+| **M09** | 6to | `S47–S54` | Computación Cuántica y Errores | Circuitos $\{H, T, \mathrm{CNOT}\}$, Grover en $SO(2)$, QFT/Shor, Kraus y estabilizadores |
+
+### Fase II — Extensión Avanzada (Track Tutor / Nivel Universitario)
+
+* **Etapa 3 · Deep Learning Geométrico (`M10–M12`):** Álgebra tensorial y diagramas de Penrose, unificación de arquitecturas bajo el Programa de Erlangen (*Grids, Groups, Graphs, Geodesics & Gauges*) y métrica pullback $g_z = J_f^T J_f$ en espacios latentes.
+* **Etapa 4 · Neurociencia Computacional (`M13–M14`):** Retratos fase y bifurcaciones de excitabilidad neuronal, métrica de información de Fisher, plasticidad sináptica (`Hebb`, `STDP`) y variedades toroidales $T^2$ en atractores continuos.
+
+---
+
+## Estado Actual de Módulos en el Repositorio
+
+La estructura de directorios en `Modulo_00` a `Modulo_04` alberga el desarrollo de los bloques de cálculo geométrico, formas diferenciales y mecánica simpléctica (`S07–S22` y `S31–S36` en el `ROADMAP_MAESTRO.md`), manteniendo exactamente 2 niveles de profundidad para los estilos compartidos en `Common/`:
+
+| Módulo | Semana | Posición Roadmap | Tema Central | Carpeta | Estado |
+| :--- | :---: | :---: | :--- | :--- | :---: |
+| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `01` | `S07` | Geometría de Vectores, Proyecciones, Rectas y Planos | [`Semana_01`](Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos) | Publicado |
+| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `02` | `S08` | Notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$ y Determinantes | [`Semana_02`](Modulo_00_Arsenal_Indicial/Semana_02_Einstein_Kronecker_LeviCivita) | Publicado |
+| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `03` | `S09` | El Grupo de Rotaciones $SO(2)$, $SO(3)$ y Traslaciones | [`Semana_03`](Modulo_00_Arsenal_Indicial/Semana_03_Rotaciones_SO2_SO3_Traslaciones) | Publicado |
+| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `04` | `S10` | Matrices Jacobianas, Coordenadas Curvas y Métrica $g_{ij}$ | [`Semana_04`](Modulo_00_Arsenal_Indicial/Semana_04_Jacobianas_Curvilineas_Metrica) | Publicado |
+| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `05` | `S13` | Puntos, Coordenadas y Vectores como Derivaciones | [`Semana_05`](Modulo_01_Geometria_Visual_Rn/Semana_05_Puntos_Coordenadas_Vectores) | Publicado |
+| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `06` | `S14` | Covectores, 1-Formas como Láminas e Isomorfismos Musicales | [`Semana_06`](Modulo_01_Geometria_Visual_Rn/Semana_06_Covectores_1Formas_Laminas) | En preparación |
+| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `07` | `S15` | Álgebra Exterior: El Producto Cuña ($\wedge$) y Áreas Orientadas | [`Semana_07`](Modulo_01_Geometria_Visual_Rn/Semana_07_Wedge_Areas_Orientadas) | En preparación |
+| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `08` | `S16` | Derivada Exterior $d$: Densidad de Circulación | [`Semana_08`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_08_Derivada_Exterior_Circulacion) | En preparación |
+| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `09` | `S17` | Nilpotencia $d^2=0$, Lema de Poincaré y Topología I | [`Semana_09`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_09_Nilpotencia_Poincare_Topologia) | En preparación |
+| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `10` | `S19` | Contracción Interior ($\iota_X$) y Marcos Móviles | [`Semana_10`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_10_Contraccion_Marcos_Moviles) | En preparación |
+| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `11` | `S20` | Integración de Formas y Estrella de Hodge ($\star$) | [`Semana_11`](Modulo_03_Integracion_Stokes_Variedades/Semana_11_Hodge_Integracion_Formas) | En preparación |
+| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `12` | `S21` | Teorema Generalizado de Stokes y Topología II | [`Semana_12`](Modulo_03_Integracion_Stokes_Variedades/Semana_12_Stokes_Celdas_Topologia_II) | En preparación |
+| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `13` | `S31` | Espacios de Configuración ($Q$) y Fibrado Tangente $TQ$ | [`Semana_13`](Modulo_03_Integracion_Stokes_Variedades/Semana_13_Espacios_Configuracion_TQ) | En preparación |
+| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `14` | `S32` | Cotangente $T^*Q$, Forma de Liouville $\theta$ y Simpléctica $\omega$ | [`Semana_14`](Modulo_04_Mecanica_Simplectica/Semana_14_Cotangente_Liouville_FormaSimplectica) | En preparación |
+| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `15` | `S33–S34` | Dinámica Hamiltoniana, Corchetes de Poisson y Teorema de Liouville | [`Semana_15`](Modulo_04_Mecanica_Simplectica/Semana_15_Hamilton_Poisson_Liouville) | En preparación |
+| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `16` | `S35–S36` | Poincaré-Cartan, Toros Invariantes de Arnold y Fases Geométricas | [`Semana_16`](Modulo_04_Mecanica_Simplectica/Semana_16_PoincareCartan_Toros_Futuro) | En preparación |
+
+---
+
+## Bibliografía Estructural
+
+| Etapa | Obra de Referencia | Función en el Programa |
+| :--- | :--- | :--- |
+| **1 · Grupos y Compleja** | **Nathan Carter**, *Visual Group Theory* | Grafos de Cayley, subgrupos normales, cocientes e isomorfismos visuales. |
+| **1 · Grupos y Compleja** | **Tristan Needham**, *Visual Complex Analysis* | *Amplitwist*, esfera de Riemann, campos de Pólya y Cauchy por geometría de flujo. |
+| **1 · Formas y Cálculo** | **Jon Pierre Fortney**, *A Visual Introduction to Differential Forms* | Pilas de láminas, panales de 2-formas, tubos de flujo y estrella de Hodge. |
+| **1 · Formas y Cálculo** | **David Bachman**, *A Geometric Approach to Differential Forms* | 1-formas como medidores de proyección y Stokes por cancelación en celdas. |
+| **1 · Clásica y EM** | **Kai S. Lam**, *Fundamental Principles of Classical Mechanics* | Variedades de configuración, flujos, conexiones y geometría simpléctica. |
+| **1 · Clásica y EM** | **William L. Burke**; **F. W. Hehl & Y. N. Obukhov** | Electromagnetismo pre-métrico mediante formas ordinarias y torcidas ($dF=0$, $dG=J$). |
+| **2 · Cuántica** | **Kai S. Lam**, *Non-Relativistic Quantum Theory* | Espacios de Hilbert, grupos $SU(2)/SU(n)$ y fases geométricas de Berry y Aharonov-Bohm. |
+| **2 · Cuántica** | **Ingemar Bengtsson & Karol Życzkowski**, *Geometry of Quantum States* | Espacios proyectivos $\mathbb{C}P^n$, esfera de Bloch, Fubini-Study, Bures y entrelazamiento. |
+| **2 · Computación** | **Michael Nielsen & Isaac Chuang**, *Quantum Computation and Quantum Information* | Circuitos universales, algoritmos cuánticos, canales ruidosos y corrección de errores. |
+| **3 · Deep Learning** | **Bronstein, Bruna, Cohen & Veličković**, *Geometric Deep Learning* | Unificación de arquitecturas (CNNs, GNNs, Transformers) desde el Programa de Erlangen. |
+| **3 · Deep Learning** | **Maksymilian Pilch**, *Deep Learning Through the Prism of Tensors* | Álgebra tensorial y geometría de espacios latentes en modelos generativos. |
+| **4 · Neurociencia** | **Eugene M. Izhikevich**; **P. Dayan & L. F. Abbott** | Retratos fase y bifurcaciones neuronales, codificación, plasticidad sináptica y atractores. |
+
+---
+
+## Estructura del Repositorio y Uso
+
+```text
+Geometry_and_Physics/
+├── ROADMAP_MAESTRO.md                # Currículo integral de 54 sesiones + Fase II
+├── GUIA_ESTILO_Y_FILOSOFIA.md        # Pedagogía, neurocognición y estándar editorial
+├── CONVENCIONES_MATEMATICAS.md       # Signos, notación y macros LaTeX canónicas
+├── assets/                           # Banner principal y capturas del sistema editorial
+├── Common/                           # Estilos compartidos, lab_style.py y plantillas
+│   ├── course_macros.sty
+│   ├── course_notes.sty
+│   ├── course_slides.sty
+│   ├── lab_style.py
+│   └── templates/
+└── Modulo_00 .. Modulo_04/           # Carpetas semanales (Lectura, Slides, Tarea, Lab)
 ```
 
----
+### Componentes en `Common/`
 
-## 📅 Tabla de Navegación del Semestre
+| Archivo | Función |
+| :--- | :--- |
+| [`Common/course_notes.sty`](Common/course_notes.sty) | Tipografía y entornos `infobox`, `intuitionbox`, `examplebox`, `theorembox` y `problembox`. |
+| [`Common/course_slides.sty`](Common/course_slides.sty) | Plantilla Beamer 16:9 con bloques `tcolorbox` minimalistas y helper `\slidefig`. |
+| [`Common/course_macros.sty`](Common/course_macros.sty) | Macros para grupos, Cartan, simpléctica, formas torcidas, Dirac y `\eqbox`. |
+| [`Common/lab_style.py`](Common/lab_style.py) | Tema editorial `#FBF8F1 / #E65C00 / #1B365D` y utilidades geométricas en `matplotlib`. |
+| [`Common/templates/`](Common/templates) | Esqueletos `Template_Slides.tex`, `Template_Lectura.tex`, `Template_Tarea.tex` y `Template_Lab.ipynb`. |
 
-| Módulo | Semana | Tema Central | Pregunta Física / Geométrica Motivadora | Carpeta | Estado |
-| :--- | :---: | :--- | :--- | :--- | :---: |
-| [**MÓDULO 0**](Modulo_00_Arsenal_Indicial/README.md) | **01** | Geometría de Vectores, Proyecciones, Rectas y Planos | ¿Cómo distinguimos puntos de flechas y por qué un plano tiene dos caras duales (paramétrica vs. normal)? | [`Semana_01`](Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos) | ✅ |
-| [**MÓDULO 0**](Modulo_00_Arsenal_Indicial/README.md) | **02** | Notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$ y Determinantes | ¿Cómo simplificar identidades vectoriales y volúmenes en 3D sin llenar páginas de componentes? | [`Semana_02`](Modulo_00_Arsenal_Indicial/Semana_02_Einstein_Kronecker_LeviCivita) | ✅ |
-| [**MÓDULO 0**](Modulo_00_Arsenal_Indicial/README.md) | **03** | El Grupo de Rotaciones $SO(2), SO(3)$ y Traslaciones | ¿Por qué $R^TR=I$, $\det R=+1$ y los giros 3D no conmutan? ¿En qué difiere rotar de trasladar? | [`Semana_03`](Modulo_00_Arsenal_Indicial/Semana_03_Rotaciones_SO2_SO3_Traslaciones) | ⏳ |
-| [**MÓDULO 0**](Modulo_00_Arsenal_Indicial/README.md) | **04** | Matrices Jacobianas, Coordenadas Curvas y Métrica $g_{ij}$ | ¿Por qué aparecen factores de escala como $r$ o $r^2\sin\theta$ al medir distancias y áreas en coordenadas curvas? | [`Semana_04`](Modulo_00_Arsenal_Indicial/Semana_04_Jacobianas_Curvilineas_Metrica) | ⏳ |
-| [**MÓDULO 1**](Modulo_01_Geometria_Visual_Rn/README.md) | **05** | Puntos, Coordenadas y Vectores como Derivaciones | ¿Qué diferencia física hay entre una ubicación y una velocidad sobre una superficie curva? | [`Semana_05`](Modulo_01_Geometria_Visual_Rn/Semana_05_Puntos_Coordenadas_Vectores) | ✅ |
-| [**MÓDULO 1**](Modulo_01_Geometria_Visual_Rn/README.md) | **06** | Covectores, 1-Formas como Láminas e Isomorfismos | ¿Por qué el trabajo $P\,dV$ o $df(\vec{v})$ cuenta láminas perforadas sin usar ángulos? | [`Semana_06`](Modulo_01_Geometria_Visual_Rn/Semana_06_Covectores_1Formas_Laminas) | ⏳ |
-| [**MÓDULO 1**](Modulo_01_Geometria_Visual_Rn/README.md) | **07** | Álgebra Exterior: El Producto Cuña ($\wedge$) | ¿Cómo medimos áreas y volúmenes orientados en cualquier dimensión sin regla de la mano derecha? | [`Semana_07`](Modulo_01_Geometria_Visual_Rn/Semana_07_Wedge_Areas_Orientadas) | ⏳ |
-| [**MÓDULO 2**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | **08** | Derivada Exterior $d$: Densidad de Circulación | ¿Qué mide un pequeño molinete sumergido en un fluido o campo de fuerzas? | [`Semana_08`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_08_Derivada_Exterior_Circulacion) | ⏳ |
-| [**MÓDULO 2**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | **09** | Nilpotencia $d^2=0$, Poincaré y Topología I | Si $\vec{\nabla}\times\vec{F}=0$, ¿por qué un agujero en el espacio destruye la existencia del potencial global? | [`Semana_09`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_09_Nilpotencia_Poincare_Topologia) | ⏳ |
-| [**MÓDULO 2**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | **10** | Contracción Interior ($\iota_X$) y Marcos Móviles | ¿Cómo describe la física un observador en una plataforma o aeronave que acelera y gira? | [`Semana_10`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_10_Contraccion_Marcos_Moviles) | ⏳ |
-| [**MÓDULO 3**](Modulo_03_Integracion_Stokes_Variedades/README.md) | **11** | Integración de Formas y Estrella de Hodge ($\star$) | ¿Cómo integramos flujos sobre superficies sin depender de parametrizaciones ni normales unitarias? | [`Semana_11`](Modulo_03_Integracion_Stokes_Variedades/Semana_11_Hodge_Integracion_Formas) | ⏳ |
-| [**MÓDULO 3**](Modulo_03_Integracion_Stokes_Variedades/README.md) | **12** | Teorema Generalizado de Stokes y Topología II | ¿Por qué la suma de remolinos microscópicos internos equivale exactamente a la circulación en el borde? | [`Semana_12`](Modulo_03_Integracion_Stokes_Variedades/Semana_12_Stokes_Celdas_Topologia_II) | ⏳ |
-| [**MÓDULO 3**](Modulo_03_Integracion_Stokes_Variedades/README.md) | **13** | Espacios de Configuración ($Q$) y Fibrado Tangente $TQ$ | Si un brazo robótico o péndulo doble se mueve, ¿en qué variedad geométrica vive su estado? | [`Semana_13`](Modulo_03_Integracion_Stokes_Variedades/Semana_13_Espacios_Configuracion_TQ) | ⏳ |
-| [**MÓDULO 4**](Modulo_04_Mecanica_Simplectica/README.md) | **14** | Cotangente $T^*Q$, Forma de Liouville $\theta$ y Simpléctica $\omega$ | ¿Por qué el momento canónico $p$ es una 1-forma y qué estructura geométrica gobierna el espacio de fases? | [`Semana_14`](Modulo_04_Mecanica_Simplectica/Semana_14_Cotangente_Liouville_FormaSimplectica) | ⏳ |
-| [**MÓDULO 4**](Modulo_04_Mecanica_Simplectica/README.md) | **15** | Dinámica Hamiltoniana, Corchetes de Poisson y Liouville | ¿Por qué el flujo hamiltoniano es incompresible en el espacio de fases ($\mathcal{L}_{X_H}\omega = 0$)? | [`Semana_15`](Modulo_04_Mecanica_Simplectica/Semana_15_Hamilton_Poisson_Liouville) | ⏳ |
-| [**MÓDULO 4**](Modulo_04_Mecanica_Simplectica/README.md) | **16** | Poincaré-Cartan, Toros Invariantes de Arnold y Futuro | ¿Por qué los sistemas integrables se enrollan en toros $T^n$ y cómo conecta esto con Maxwell y Gauge? | [`Semana_16`](Modulo_04_Mecanica_Simplectica/Semana_16_PoincareCartan_Toros_Futuro) | ⏳ |
+### Compilación y Ejecución Local
 
----
+Cada documento LaTeX debe compilarse en **doble pasada** desde su carpeta semanal para resolver referencias cruzadas y encabezados Beamer:
 
-## 🛠️ Estructura del Repositorio y Compilación
-
-Cada carpeta de sesión (mantenida siempre a **2 niveles de profundidad** respecto a la raíz) contiene el cuarteto constructivista estándar:
-* `Lectura_XX.tex` y `Lectura_XX.pdf`: Notas de estudio en `tcolorbox` con diagramas geométricos en TikZ.
-* `Slides_XX.tex` y `Slides_XX.pdf`: Diapositivas Beamer 16:9 interactivas por pares *Experimento en Cuaderno $\to$ Resolución Estructural*.
-* `Tarea_XX.tex` y `Tarea_XX.pdf`: Problemas en `problembox` con marcador de confianza y distribución `60% / 25% Intercalado / 15% Computacional`.
-* `Lab_XX.ipynb`: Micro-laboratorio semi-resuelto en Python/Jupyter usando la identidad visual de `Common/lab_style.py`.
-
-Para compilar cualquier documento (siempre en doble pasada):
 ```bash
-cd Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos/
+# 1. Clonar el repositorio
+git clone https://github.com/AngelGab3/Geometry_and_Physics.git
+
+# 2. Compilar lectura, diapositivas y tarea de una sesión
+cd Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos
 pdflatex Lectura_01.tex && pdflatex Lectura_01.tex
 pdflatex Slides_01.tex && pdflatex Slides_01.tex
 pdflatex Tarea_01.tex && pdflatex Tarea_01.tex
+
+# 3. Abrir o ejecutar los laboratorios semi-resueltos
+jupyter lab Common/templates/Template_Lab.ipynb
 ```
-Los archivos compartidos y esqueletos canónicos residen en [`Common/`](Common/):
-* `Common/course_notes.sty`: Estilos tipográficos y cajas (`infobox`, `intuitionbox`, `examplebox`, `theorembox`, `problembox`).
-* `Common/course_slides.sty`: Plantilla Beamer 16:9 con bloques `tcolorbox` minimalistas y `\slidefig`.
-* `Common/course_macros.sty`: Macros unificadas para grupos, Cartan, simpléctica, formas torcidas, Dirac y `\eqbox`.
-* `Common/lab_style.py`: Tema editorial `#FBF8F1 / #E65C00 / #1B365D` y helpers geométricos para `matplotlib`.
-* `Common/templates/`: Esqueletos maestros `Template_Slides.tex`, `Template_Lectura.tex`, `Template_Tarea.tex` y `Template_Lab.ipynb`.

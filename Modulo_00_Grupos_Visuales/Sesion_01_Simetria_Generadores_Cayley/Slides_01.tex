@@ -1,0 +1,808 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{../../Common/course_slides}
+\usepackage{../../Common/course_macros}
+\usepackage[spanish,provide=*]{babel}
+
+\title[Sesión 01: Simetría y Grafos de Cayley]{Simetría, Generadores y Grafos de Cayley}
+\subtitle{Acciones Reversibles, Polígonos Regulares y Mapas Algebraicos de $\Dih_3$ y $\Dih_4$}
+\author{Geometría y Física I}
+\institute{}
+\date{}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+% ---------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ---------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 2: APERTURA EN FRÍO (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Transformaciones en el Plano y Rigidez Geométrica}
+  \vspace{0.1cm}
+  \footnotesize
+  Responde en tu cuaderno sin apuntes (anota tu nivel de confianza $1\text{--}3$ antes de verificar):
+  \vspace{0.25cm}
+  \begin{enumerate}\itemsep12pt
+    \item Escribe la matriz $2\times 2$ de la transformación lineal $F(x, y) = (x, -y)$ y calcula $F^2$ y $\det F$. ¿Qué hace geométricamente sobre el plano?
+    \item Calcula el efecto de la matriz $R(90^\circ) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}$ sobre los vectores base $\hat{e}_1 = (1, 0)^T$ y $\hat{e}_2 = (0, 1)^T$. ¿Qué sentido tiene el giro?
+    \item Dibuja un rectángulo no cuadrado centrado en el origen con sus vértices numerados $1, 2, 3, 4$. ¿Qué movimientos rígidos lo devuelven exactamente a su misma silueta?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 3 (A): EXPERIMENTO EN CUADERNO - INVARIANCIA Y QUIRALIDAD
+% ---------------------------------------------------------------------
+\begin{frame}{Invariancia Geométrica frente a Quiralidad en el Plano}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera tres objetos centrados en el origen: un triángulo equilátero, un rotor de $3$ aspas curvadas en sentido antihorario y una hoja triangular sujeta a la dilatación $T(\vec{v}) = 2\vec{v}$. Trabaja en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Giro de $120^\circ$:} ¿Cuáles de los dos objetos de tres puntas ocupan exactamente el mismo lugar geométrico tras rotarlos $120^\circ$?
+    \item[(b)] \textbf{Reflexión horizontal:} Aplica el reflejo $(x, y) \mapsto (x, -y)$ a ambos. ¿Cuál conserva su silueta y cuál cambia la curvatura de sus brazos?
+    \item[(c)] \textbf{Fallo de reversibilidad:} Si proyectamos cada vértice $(x, y) \mapsto (x, 0)$ sobre el eje horizontal, ¿podemos recuperar la figura original desde la proyección?
+    \item[(d)] \textbf{Conjetura:} ¿Qué condiciones mínimas debe cumplir una colección de movimientos para describir fielmente la simetría de un objeto?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 4 (B): RESOLUCIÓN - REGLAS DE UN SISTEMA DE SIMETRÍAS
+% ---------------------------------------------------------------------
+\begin{frame}{Las Cuatro Reglas de un Sistema de Simetrías}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Condiciones Operativas de la Simetría}
+        \scriptsize
+        Una colección $\mathcal{A}$ de transformaciones sobre configuraciones válidas forma un sistema cerrado de simetrías cuando cumple:
+        \begin{enumerate}\itemsep1.5pt
+          \item \textbf{Lista fija:} Repertorio admisible que preserva distancias y silueta.
+          \item \textbf{Determinismo:} Mismo estado inicial y misma acción $\implies$ mismo estado final.
+          \item \textbf{Reversibilidad:} Toda acción $g$ posee inversa $g^{-1}$ ($g \cdot g^{-1} = e$, acción nula).
+          \item \textbf{Cerradura:} Toda secuencia consecutiva de acciones válidas es una acción válida.
+        \end{enumerate}
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \textbf{Contraste clave:} El rotor quiral solo admite giros ($3$ acciones), mientras que el triángulo equilátero admite giros y reflexiones ($6$ acciones).
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          % Rotor arriba
+          \begin{scope}[yshift=1.45cm]
+            \draw[dashed, color=graymuted!65] (-1.4,0) -- (1.4,0);
+            \foreach \ang in {0, 120, 240} {
+              \begin{scope}[rotate=\ang]
+                \draw[line width=1.6pt, color=navyaccent, line cap=round]
+                  (0,0) -- (0.55,0) .. controls (0.85,0.04) and (1.0,0.28) .. (0.9,0.58);
+                \fill[navyaccent] (0.9,0.58) circle (1.6pt);
+              \end{scope}
+            }
+            \node[right, font=\scriptsize\bfseries, color=navyaccent] at (1.5, 0) {Rotor ($\Cyc_3$)};
+          \end{scope}
+          % Triangulo abajo
+          \begin{scope}[yshift=-1.15cm]
+            \coordinate (V1) at (0.95, 0);
+            \coordinate (V2) at (-0.475, 0.823);
+            \coordinate (V3) at (-0.475, -0.823);
+            \fill[orangeacc!12] (V1)--(V2)--(V3)--cycle;
+            \draw[dashed, color=navyaccent, line width=0.9pt] (-1.2,0) -- (1.3,0);
+            \draw[line width=1.3pt, color=blackmain] (V1)--(V2)--(V3)--cycle;
+            \fill (V1) circle (1.7pt) node[above right=0pt, font=\tiny\bfseries] {$1$};
+            \fill (V2) circle (1.7pt) node[above left=0pt, font=\tiny\bfseries] {$2$};
+            \fill (V3) circle (1.7pt) node[below left=0pt, font=\tiny\bfseries] {$3$};
+            \draw[-{Stealth[length=1.9mm]}, color=orangeacc, line width=1pt] (0.35,0.65) arc (62:118:0.75);
+            \node[right, font=\scriptsize\bfseries, color=orangeacc] at (1.5, 0) {Triángulo ($\Dih_3$)};
+          \end{scope}
+        \end{tikzpicture}%
+      }{La reflexión preserva al triángulo, pero invierte el sentido del rotor.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 5 (A): EXPERIMENTO - RECTÁNGULO NO CUADRADO
+% ---------------------------------------------------------------------
+\begin{frame}{Exploración de Estados de una Placa Rectangular}
+  \vspace{0.05cm}
+  \footnotesize
+  Dibuja una placa rectangular horizontal con esquinas numeradas: $1$ (sup. izq.), $2$ (sup. der.), $3$ (inf. izq.) y $4$ (inf. der.). Define dos movimientos: volteo horizontal $h$ (eje vertical) y volteo vertical $v$ (eje horizontal). Realiza en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Órdenes individuales:} Aplica $h$ dos veces y $v$ dos veces. ¿Qué estados intermedios obtienes y qué resulta de $h^2$ y $v^2$?
+    \item[(b)] \textbf{Giro prohibido:} ¿Por qué una rotación de $90^\circ$ no es una simetría del rectángulo si sus lados miden $2 \times 1$?
+    \item[(c)] \textbf{Combinaciones:} Rastrea las esquinas tras aplicar primero $v$ y luego $h$ ($hv$), y compáralo con aplicar primero $h$ y luego $v$ ($vh$). ¿Coinciden?
+    \item[(d)] \textbf{Mapa de estados:} Dibuja los $4$ estados alcanzables y únelos con flechas según si los conecta $h$ o $v$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 6 (B): RESOLUCIÓN - MAPA DE V4
+% ---------------------------------------------------------------------
+\begin{frame}{Del Objeto Físico al Mapa Abstracto de Cuatro Estados}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{El Grupo de Klein $V_4 = \{e, h, v, hv\}$}
+        \scriptsize
+        Todas las simetrías del rectángulo quedan capturadas por $4$ estados y $2$ relaciones de involución más conmutatividad:
+        \[
+          \eqbox{h^2 = e, \qquad v^2 = e, \qquad h v = v h}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep3pt
+        \item \textbf{Acción compuesta:} $hv$ equivale geométricamente a una rotación plana de $180^\circ$ dentro del plano.
+        \item \textbf{Abstracción estructural:} Si sustituimos cada rectángulo por un punto y cada movimiento por un color de arista, obtenemos un mapa que sirve igual para dos interruptores independientes.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.9]
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=24pt, inner sep=1pt, font=\footnotesize\bfseries] (e) at (-1.3, 1.1) {$e$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=24pt, inner sep=1pt, font=\footnotesize\bfseries] (h) at (1.3, 1.1) {$h$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=24pt, inner sep=1pt, font=\footnotesize\bfseries] (v) at (-1.3, -1.1) {$v$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=24pt, inner sep=1pt, font=\footnotesize\bfseries] (hv) at (1.3, -1.1) {$hv$};
+
+          \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, color=orangeacc, line width=1.4pt] (e) -- (h) node[midway, above=2pt, font=\scriptsize\bfseries] {$h$};
+          \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, color=orangeacc, line width=1.4pt] (v) -- (hv) node[midway, below=2pt, font=\scriptsize\bfseries] {$h$};
+          \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, color=navyaccent, line width=1.4pt] (e) -- (v) node[midway, left=2pt, font=\scriptsize\bfseries] {$v$};
+          \draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}, color=navyaccent, line width=1.4pt] (h) -- (hv) node[midway, right=2pt, font=\scriptsize\bfseries] {$v$};
+        \end{tikzpicture}%
+      }{Mapa abstracto de $V_4$: el cuadrado cerrado refleja $hv = vh$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 7 (A): EXPERIMENTO - ROTACIONES DEL TRIÁNGULO
+% ---------------------------------------------------------------------
+\begin{frame}{Rotaciones Matriciales que Preservan el Triángulo Equilátero}
+  \vspace{0.05cm}
+  \footnotesize
+  Coloca los vértices del triángulo equilátero en $V_1 = (1, 0)^T$, $V_2 = (-\frac{1}{2}, \frac{\sqrt{3}}{2})^T$ y $V_3 = (-\frac{1}{2}, -\frac{\sqrt{3}}{2})^T$. Usa $R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}$. En tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Filtro angular:} Evalúa $R(60^\circ) V_1$ y $R(120^\circ) V_1$. ¿Por qué $\alpha = 60^\circ$ no pertenece a las simetrías del triángulo?
+    \item[(b)] \textbf{Giro elemental $r$:} Escribe explícitamente la matriz $R = R(120^\circ)$ y verifica hacia dónde envía $V_1, V_2$ y $V_3$.
+    \item[(c)] \textbf{Potencias sucesivas:} Calcula $R^2$ y $R^3$ mediante multiplicación matricial.
+    \item[(d)] \textbf{Reversibilidad:} ¿Qué potencia positiva de $r$ coincide exactamente con la rotación inversa $r^{-1} = R(-120^\circ)$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 8 (B): RESOLUCIÓN - CICLO DE ROTACIONES C3
+% ---------------------------------------------------------------------
+\begin{frame}{El Ciclo Cerrado de Rotaciones del Triángulo ($\Cyc_3$)}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Subsistema Rotacional $\Cyc_3 = \{e, r, r^2\}$}
+        \scriptsize
+        La matriz de rotación de $120^\circ$ antihorario genera un ciclo cerrado de orden $3$:
+        \[
+          R = \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[3pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix}, \qquad
+          \eqbox{r^3 = e \implies r^{-1} = r^2}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep3pt
+        \item \textbf{Acción sobre vértices:} $r$ permuta cíclicamente $1 \to 2 \to 3 \to 1$, y $r^2$ realiza el giro de $240^\circ$ ($1 \to 3 \to 2 \to 1$).
+        \item \textbf{Preservación de orientación:} $\det R = \cos^2 120^\circ + \sin^2 120^\circ = +1$; la cara visible del triángulo nunca se voltea.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.88]
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=22pt, inner sep=1pt, font=\footnotesize\bfseries] (e) at (90:1.45) {$e$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=22pt, inner sep=1pt, font=\footnotesize\bfseries] (r1) at (210:1.45) {$r$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=22pt, inner sep=1pt, font=\footnotesize\bfseries] (r2) at (330:1.45) {$r^2$};
+
+          \draw[-{Stealth[length=2.3mm]}, color=orangeacc, line width=1.5pt] (e) to[bend right=20] node[above left=1pt, font=\scriptsize\bfseries] {$r$} (r1);
+          \draw[-{Stealth[length=2.3mm]}, color=orangeacc, line width=1.5pt] (r1) to[bend right=20] node[below=2pt, font=\scriptsize\bfseries] {$r$} (r2);
+          \draw[-{Stealth[length=2.3mm]}, color=orangeacc, line width=1.5pt] (r2) to[bend right=20] node[above right=1pt, font=\scriptsize\bfseries] {$r$} (e);
+        \end{tikzpicture}%
+      }{Ciclo dirigido de orden $3$: seguir tres flechas regresa a $e$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 9 (A): EXPERIMENTO - ORDEN DE EJECUCIÓN f r VS r f
+% ---------------------------------------------------------------------
+\begin{frame}{Orden de Ejecución entre Giro y Reflexión en $\R^2$}
+  \vspace{0.05cm}
+  \footnotesize
+  Añadamos la reflexión respecto al eje horizontal $F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ ($f$ fija a $V_1$ e intercambia $V_2 \leftrightarrow V_3$). Usando matrices y el triángulo numerado en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Primero $r$, luego $f$:} Dibuja la cadena de vértices para $V_1, V_2, V_3$ al aplicar $r$ y después $f$, y calcula el producto matricial $F R$.
+    \item[(b)] \textbf{Primero $f$, luego $r$:} Dibuja la cadena al aplicar $f$ y después $r$, y calcula $R F$. ¿Obtuviste la misma matriz?
+    \item[(c)] \textbf{Identificación:} Calcula también $F R^2$ y compárala con $R F$. ¿Qué vértice queda fijo en cada caso?
+    \item[(d)] \textbf{Conjetura:} Escribe la ecuación algebraica que permite intercambiar el orden de $r$ y $f$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 10 (B): RESOLUCIÓN - DERECHA A IZQUIERDA Y NO CONMUTATIVIDAD
+% ---------------------------------------------------------------------
+\begin{frame}{Composición Derecha-a-Izquierda y No Conmutatividad}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Convención Derecha-a-Izquierda}
+        \scriptsize
+        Para acciones sobre vectores columna $\vec{v} \in \R^2$,
+        \[
+          (gh)\cdot \vec{v} = g(h(\vec{v})) \implies (M_g M_h)\vec{v} = M_g(M_h \vec{v}).
+        \]
+        En \termb{$f r$} se ejecuta \textbf{primero $r$} y después $f$:
+        \[
+          \eqbox{r f = f r^2 \neq f r}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep3pt
+        \item $F R = \begin{pmatrix} -1/2 & -\sqrt{3}/2 \\ -\sqrt{3}/2 & 1/2 \end{pmatrix}$ fija al vértice $2$ (permuta $1 \leftrightarrow 3$).
+        \item $R F = \begin{pmatrix} -1/2 & \sqrt{3}/2 \\ \sqrt{3}/2 & 1/2 \end{pmatrix} = F R^2$ fija al vértice $3$ (permuta $1 \leftrightarrow 2$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.72]
+          % Arriba: e -> r -> fr
+          \node[font=\scriptsize\bfseries, anchor=east] at (-0.85, 1.15) {$fr$:};
+          \begin{scope}[shift={(0,1.15)}]
+            \draw[thick] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$1$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$2$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$3$};
+          \end{scope}
+          \draw[-{Stealth[length=1.7mm]}, orangeacc, thick] (0.85,1.15) -- (1.45,1.15) node[midway, above, font=\tiny\bfseries] {$r$};
+          \begin{scope}[shift={(2.15,1.15)}]
+            \draw[thick] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$3$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$1$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$2$};
+          \end{scope}
+          \draw[-{Stealth[length=1.7mm]}, navyaccent, thick] (3.0,1.15) -- (3.6,1.15) node[midway, above, font=\tiny\bfseries] {$f$};
+          \begin{scope}[shift={(4.3,1.15)}]
+            \fill[navyaccent!10] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \draw[thick, navyaccent] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$3$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$2$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$1$};
+            \node[below=14pt, font=\tiny\bfseries, navyaccent] at (0,0) {fija $2$};
+          \end{scope}
+
+          % Abajo: e -> f -> rf
+          \node[font=\scriptsize\bfseries, anchor=east] at (-0.85, -1.15) {$rf$:};
+          \begin{scope}[shift={(0,-1.15)}]
+            \draw[thick] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$1$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$2$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$3$};
+          \end{scope}
+          \draw[-{Stealth[length=1.7mm]}, navyaccent, thick] (0.85,-1.15) -- (1.45,-1.15) node[midway, above, font=\tiny\bfseries] {$f$};
+          \begin{scope}[shift={(2.15,-1.15)}]
+            \draw[thick] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$1$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$3$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$2$};
+          \end{scope}
+          \draw[-{Stealth[length=1.7mm]}, orangeacc, thick] (3.0,-1.15) -- (3.6,-1.15) node[midway, above, font=\tiny\bfseries] {$r$};
+          \begin{scope}[shift={(4.3,-1.15)}]
+            \fill[orangeacc!10] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \draw[thick, orangeacc] (0.48,0)--(-0.24,0.415)--(-0.24,-0.415)--cycle;
+            \node[right, font=\tiny\bfseries] at (0.44,0) {$2$};
+            \node[above left, font=\tiny\bfseries] at (-0.21,0.38) {$1$};
+            \node[below left, font=\tiny\bfseries] at (-0.21,-0.38) {$3$};
+            \node[below=14pt, font=\tiny\bfseries, orangeacc] at (0,0) {fija $3$};
+          \end{scope}
+        \end{tikzpicture}%
+      }{Estados finales tras ejecutar $fr$ ($r$ primero) frente a $rf$ ($f$ primero).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 11 (A): EXPERIMENTO - FALLO EN REFLEXIONES E INVERSOS
+% ---------------------------------------------------------------------
+\begin{frame}{Cerradura y Reversibilidad en el Conjunto de Reflexiones}
+  \vspace{0.05cm}
+  \footnotesize
+  El conjunto completo de simetrías del triángulo equilátero tiene $6$ elementos: $\Dih_3 = \{e, r, r^2, f, fr, fr^2\}$. Considera dos subconjuntos: $\mathcal{R} = \{f, fr, fr^2\}$ y $\mathcal{H} = \{e, f\}$. Responde en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Presencia del neutro:} ¿Pertenece la acción nula $e$ al conjunto $\mathcal{R}$ de las tres reflexiones?
+    \item[(b)] \textbf{Composición de dos espejos:} Calcula $f \cdot (fr)$ y $\det(F \cdot FR)$. ¿Pertenece el resultado a $\mathcal{R}$?
+    \item[(c)] \textbf{Subconjunto mixto:} Comprueba si $\mathcal{H} = \{e, f\}$ cumple cerradura, neutro e inversos.
+    \item[(d)] \textbf{Inversión de palabras:} Si primero aplicas $r$ y luego $f$ (producto $fr$), ¿en qué orden aplicas las inversas $f^{-1}$ y $r^{-1}$ para regresar exactamente al estado inicial?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 12 (B): RESOLUCIÓN - AXIOMÁTICA DE GRUPO Y LEY DE INVERSIÓN
+% ---------------------------------------------------------------------
+\begin{frame}{Axiomática Formal de Grupo y Ley de Inversión}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Definición Formal de Grupo $(G, \cdot)$}
+        \scriptsize
+        Conjunto no vacío $G$ con operación asociativa $(gh)k = g(hk)$ que cumple:
+        \begin{enumerate}\itemsep1pt
+          \item \textbf{Cerradura:} $g, h \in G \implies gh \in G$.
+          \item \textbf{Neutro único $e$:} $eg = ge = g$.
+          \item \textbf{Inverso único $g^{-1}$:} $g g^{-1} = g^{-1} g = e$.
+        \end{enumerate}
+      \end{block}
+      \vspace{0.06cm}
+      \begin{block}{Ley de Inversión de Productos}
+        \scriptsize
+        \[
+          \eqbox{(gh)^{-1} = h^{-1} g^{-1}}
+        \]
+        Así, $(fr)^{-1} = r^{-1} f^{-1} = r^2 f = fr$ (toda reflexión es su propia inversa).
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \scriptsize
+      \textbf{Por qué $\mathcal{R} = \{f, fr, fr^2\}$ falla como grupo:}\\[4pt]
+      \begin{itemize}\itemsep5pt
+        \item \textbf{Sin neutro:} $e$ tiene $\det(+1)$, ausente en $\mathcal{R}$.
+        \item \textbf{Sin cerradura:} dos reflexiones ($\det = -1$) producen una rotación ($\det = +1$):
+        \[
+          f \cdot (fr) = f^2 r = r \notin \mathcal{R}.
+        \]
+        \item \textbf{Consecuencia gráfica:} ningún grafo cerrado de puras reflexiones puede existir sin incluir giros en los nodos.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 13 (A): EXPERIMENTO - GENERACIÓN Y RANGO MÍNIMO
+% ---------------------------------------------------------------------
+\begin{frame}{Cantidad Mínima de Movimientos para Engendrar un Grupo}
+  \vspace{0.05cm}
+  \footnotesize
+  Para describir $\Dih_3$ bastaron dos elementos $\{r, f\}$. ¿Podríamos ahorrar aún más y generar todo $\Dih_3$ con un único elemento $a \in \Dih_3$? Explora en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Forma de las palabras:} Si $G$ estuviera generado por un solo elemento $a$, ¿cómo se escribiría cualquier elemento arbitrario $x \in G$ usando potencias de $a$ y $a^{-1}$?
+    \item[(b)] \textbf{Producto de dos elementos:} Toma $x = a^m$ e $y = a^k$ ($m, k \in \Z$). Calcula $xy$ y $yx$. ¿Qué propiedad obliga esto sobre $G$?
+    \item[(c)] \textbf{Contradicción en $\Dih_3$:} Usa el resultado anterior junto con $fr \neq rf$ para decidir si $\Dih_3$ puede tener un único generador.
+    \item[(d)] \textbf{Dos espejos:} ¿Generan todo $\Dih_3$ las dos reflexiones $\{f, fr\}$ sin incluir a $r$ en la lista inicial?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 14 (B): RESOLUCIÓN - GENERADORES Y RANGO
+% ---------------------------------------------------------------------
+\begin{frame}{Conjuntos Generadores y Rango de un Grupo}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Subconjunto Generador y Rango}
+        \scriptsize
+        $\langle S \rangle$ es el conjunto de todas las palabras finitas en $S \cup S^{-1}$. El \term{rango} de $G$ es el menor tamaño de un conjunto $S$ tal que $\langle S \rangle = G$.
+      \end{block}
+      \vspace{0.06cm}
+      \begin{block}{Teorema: Rango $1$ $\implies$ Grupo Abeliano}
+        \scriptsize
+        Si $G = \langle a \rangle$, para cualesquiera $x = a^m$, $y = a^k$:
+        \[
+          \eqbox{x y = a^m a^k = a^{m+k} = a^k a^m = y x.}
+        \]
+        Como $\Dih_3$ es no abeliano ($fr \neq rf$), $\operatorname{rango}(\Dih_3) = 2 < |\Dih_3| = 6$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \scriptsize
+      \textbf{Generación alternativa por dos espejos:}\\[4pt]
+      Con $f_1 = f$ y $f_2 = fr$, usando $r f = f r^2 \iff f r = r^2 f$:
+      \[
+        f_2 f_1 = (f r) f = f (r f) = f (f r^2) = r^2 = r^{-1},
+      \]
+      y $f_1 f_2 = f(fr) = r$. Así $\{f, fr\}$ genera exactamente todas las rotaciones y reflexiones de $\Dih_3$.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 15 (A): EXPERIMENTO - CONSTRUCCIÓN DEL GRAFO DE CAYLEY DE D3
+% ---------------------------------------------------------------------
+\begin{frame}{Construcción Manual del Mapa de Caminos de $\Dih_3$}
+  \vspace{0.05cm}
+  \footnotesize
+  Traza en tu cuaderno un mapa de los $6$ nodos de $\Dih_3 = \{e, r, r^2, f, fr, fr^2\}$ usando flechas naranjas (o sólidas) para la acción izquierda $x \mapsto r \cdot x$ y aristas azules (o punteadas) bidireccionales para $x \mapsto f \cdot x$:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Anillo exterior:} Dibuja el ciclo $e \xrightarrow{r} r \xrightarrow{r} r^2 \xrightarrow{r} e$ en sentido antihorario.
+    \item[(b)] \textbf{Ramas radiales:} Desde cada nodo exterior, coloca en un anillo interior su imagen bajo $x \mapsto f \cdot x$: $f$, $fr$ y $fr^2$.
+    \item[(c)] \textbf{Flechas interiores:} Calcula explícitamente $r \cdot f$, $r \cdot (fr^2)$ y $r \cdot (fr)$ usando $r f = f r^2$.
+    \item[(d)] \textbf{Verificación visual:} ¿En qué sentido gira el ciclo $r$ en el anillo interior respecto al anillo exterior?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 16 (B): RESOLUCIÓN - GRAFO DE CAYLEY DE D3
+% ---------------------------------------------------------------------
+\begin{frame}{El Grafo Dirigido de Cayley $\operatorname{Cay}(\Dih_3, \{r, f\})$}
+  \begin{columns}[c]
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Regla de Cartografía (Acción Izquierda)}
+        \scriptsize
+        Cada flecha de color $g$ desde el nodo $x$ apunta a $g \cdot x$:
+        \[
+          x \xrightarrow{\;\;g\;\;} g \cdot x.
+        \]
+        Así, desde $e$: seguir $r$ y luego $f$ lleva a $f \cdot (r \cdot e) = f r$.
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep3pt
+        \item \textbf{Anillo interior horario:}
+        $r \cdot f = fr^2$, $r \cdot (fr^2) = (rf)r^2 = fr^4 = fr$, $r \cdot (fr) = f$.
+        \item \textbf{Lectura física:} Voltear por $f$ invierte la cara del triángulo; un giro antihorario al frente se observa horario desde el reverso.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.45\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.86]
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (e) at (90:1.92) {$e$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (r) at (210:1.92) {$r$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (r2) at (330:1.92) {$r^2$};
+
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (f) at (90:0.62) {$f$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (fr) at (210:0.62) {$fr$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=21pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2) at (330:0.62) {$fr^2$};
+
+          \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (e) to[bend right=18] node[above left=0pt, font=\scriptsize\bfseries] {$r$} (r);
+          \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r) to[bend right=18] node[below=2pt, font=\scriptsize\bfseries] {$r$} (r2);
+          \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r2) to[bend right=18] node[above right=0pt, font=\scriptsize\bfseries] {$r$} (e);
+
+          \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.3pt] (e) -- (f) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+          \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.3pt] (r) -- (fr) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+          \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.3pt] (r2) -- (fr2) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+
+          \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (f) -- (fr2);
+          \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (fr2) -- (fr);
+          \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (fr) -- (f);
+        \end{tikzpicture}%
+      }{$\operatorname{Cay}(\Dih_3, \{r, f\})$: exterior antihorario, interior horario.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 17 (A): EXPERIMENTO - RIGIDEZ Y SIMETRÍAS DEL CUADRADO D4
+% ---------------------------------------------------------------------
+\begin{frame}{Cota de Rigidez y Ejes de Simetría del Cuadrado}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera el cuadrado con vértices $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$ y $V_4=(1,-1)$. Existen $4! = 24$ reordenamientos posibles de $\{1, 2, 3, 4\}$. Analiza en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Conteo rígido:} Si $V_1$ se envía a cualquiera de los $4$ vértices, ¿a cuántos vértices distintos puede ir su vecino $V_2$ sin romper la distancia de lado? ¿Cuántas simetrías rígidas hay en total?
+    \item[(b)] \textbf{Permutación prohibida:} Verifica por distancias que intercambiar $1 \leftrightarrow 2$ dejando fijos $3$ y $4$ no es una isometría del cuadrado.
+    \item[(c)] \textbf{Ejes de reflexión:} Dibuja el cuadrado e identifica sus $4$ ejes de reflexión. Con $r = R(90^\circ)$ y $f = \diag(1, -1)$, calcula las matrices $FR$, $FR^2$ y $FR^3$.
+    \item[(d)] \textbf{Ecuación de los ejes:} Qué recta queda fija punto a punto bajo cada matriz $F R^k$ ($k=0, 1, 2, 3$)?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 18 (B): RESOLUCIÓN - ESTRUCTURA DE D4
+% ---------------------------------------------------------------------
+\begin{frame}{Estructura Completa del Grupo Diédrico $\Dih_4$}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{El Grupo $\Dih_4$ (Orden $|\Dih_4| = 8 < 4! = 24$)}
+        \scriptsize
+        Integrado por $4$ rotaciones ($\det=+1$) y $4$ reflexiones ($\det=-1$):
+        \[
+          \Dih_4 = \{\underbrace{e,\; r,\; r^2,\; r^3}_{\text{rotaciones}},\; \underbrace{f,\; fr,\; fr^2,\; fr^3}_{\text{reflexiones}}\}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item $f = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$ fija $y = 0$ (eje horizontal).
+        \item $fr = \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$ fija $y = -x$ (diagonal $V_2 V_4$).
+        \item $fr^2 = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$ fija $x = 0$ (eje vertical).
+        \item $fr^3 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$ fija $y = x$ (diagonal $V_1 V_3$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          \coordinate (V1) at (1.25, 1.25);
+          \coordinate (V2) at (-1.25, 1.25);
+          \coordinate (V3) at (-1.25, -1.25);
+          \coordinate (V4) at (1.25, -1.25);
+          \fill[orangeacc!10] (V1)--(V2)--(V3)--(V4)--cycle;
+          \draw[dashed, navyaccent, thick] (-1.8,0)--(1.8,0) node[right, font=\tiny\bfseries] {$f$};
+          \draw[dashed, navyaccent, thick] (0,-1.75)--(0,1.75) node[above, font=\tiny\bfseries] {$fr^2$};
+          \draw[dashed, navyaccent!80!black, thick] (-1.65,-1.65)--(1.65,1.65) node[above right, font=\tiny\bfseries] {$fr^3$};
+          \draw[dashed, navyaccent!80!black, thick] (1.65,-1.65)--(-1.65,1.65) node[above left, font=\tiny\bfseries] {$fr$};
+          \draw[line width=1.4pt] (V1)--(V2)--(V3)--(V4)--cycle;
+          \fill (V1) circle (2pt) node[right=2pt, font=\scriptsize\bfseries] {$1$};
+          \fill (V2) circle (2pt) node[left=2pt, font=\scriptsize\bfseries] {$2$};
+          \fill (V3) circle (2pt) node[left=2pt, font=\scriptsize\bfseries] {$3$};
+          \fill (V4) circle (2pt) node[right=2pt, font=\scriptsize\bfseries] {$4$};
+          \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.2pt] (0.58,0.2) arc (19:71:0.62);
+          \node[orangeacc, font=\scriptsize\bfseries] at (0.58,0.58) {$r$};
+        \end{tikzpicture}%
+      }{Los cuatro ejes de reflexión y el giro $r = 90^\circ$ en $\Dih_4$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 19 (A): EXPERIMENTO - COMPRESIÓN DE PALABRAS EN D4
+% ---------------------------------------------------------------------
+\begin{frame}{Compresión de Secuencias Largas a Forma Canónica}
+  \vspace{0.05cm}
+  \footnotesize
+  En $\Dih_4$, el giro $r$ de $90^\circ$ y el volteo $f$ satisfacen $r^4 = e$, $f^2 = e$ y la relación de cruce $r f = f r^3$ (equivalente a $f r = r^3 f$). Resuelve en tu cuaderno sin multiplicar matrices:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Cruce general:} Despeja cómo reescribir $r^2 f$ y $r^3 f$ moviendo $f$ a la izquierda.
+    \item[(b)] \textbf{Palabra larga:} Considera la secuencia de $7$ pasos $w = r^2 f r^3 f r$. Empuja la $f$ más a la derecha hacia la izquierda usando $f r = r^3 f$.
+    \item[(c)] \textbf{Colapso de potencias:} Agrupa las potencias contiguas de $r$ y reduce módulo $4$, eliminando pares $f^2 = e$.
+    \item[(d)] \textbf{Conjetura universal:} ¿Todo producto arbitrario de $r$ y $f$ en un polígono regular de $n$ lados puede reducirse siempre a $f^a r^b$ con $a \in \{0, 1\}$ y $0 \le b < n$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 20 (B): RESOLUCIÓN - PRESENTACIONES DE Dn
+% ---------------------------------------------------------------------
+\begin{frame}{Presentaciones por Generadores y Relaciones}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Presentación Universal del Grupo Diédrico $\Dih_n$}
+        \scriptsize
+        Para todo $n \ge 3$, $\Dih_n$ (de orden $2n$) queda completamente determinado por sus generadores $\{r, f\}$ y tres relaciones:
+        \[
+          \eqbox{\Dih_n = \langle r, f \mid r^n = e,\;\; f^2 = e,\;\; r f = f r^{n-1} \rangle}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \textbf{Reducción paso a paso de $w = r^2 f r^3 f r \in \Dih_4$:}
+      \begin{align*}
+        w &= r^2 f r^3 (r^3 f) = r^2 f r^6 f = r^2 f r^2 f \\
+          &= r^2 (r^2 f) f = r^4 f^2 = e.
+      \end{align*}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \scriptsize
+      \textbf{Forma normal única $f^a r^b$:}\\[4pt]
+      \begin{itemize}\itemsep4pt
+        \item Como $r^k f = f r^{n-k}$, cualquier aparición de $r$ a la izquierda de $f$ puede «atravesar» la $f$ invirtiendo su exponente.
+        \item Al reunir todas las $f$ a la izquierda, se reducen con $f^2 = e$ a $a \in \{0, 1\}$.
+        \item Al reunir todas las $r$ a la derecha, se reducen con $r^n = e$ a $b \in \{0, \dots, n-1\}$.
+        \item Resultado: exactamente $2 \times n = 2n$ elementos distintos.
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 21 (A): EXPERIMENTO - CAYLEY DE D4 Y DOS ESPEJOS
+% ---------------------------------------------------------------------
+\begin{frame}{Cartografía de $\Dih_4$ y Generación mediante Dos Espejos}
+  \vspace{0.05cm}
+  \footnotesize
+  Exploremos dos mapas distintos para el mismo grupo $\Dih_4$ de orden $8$. Trabaja en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Dos cuadrados:} Traza el cuadrado exterior $e \to r \to r^2 \to r^3 \to e$, conecta radialmente por $f$ los nodos $f, fr, fr^2, fr^3$ y determina en qué sentido cierra el cuadrado interior bajo $x \mapsto r \cdot x$.
+    \item[(b)] \textbf{Generación pura por espejos:} Toma $f_1 = f$ (eje $y=0$) y $f_2 = fr$ (diagonal $y=-x$, a $45^\circ$). Calcula $f_1 f_2$ y $f_2 f_1$.
+    \item[(c)] \textbf{Relación entre $f_1$ y $f_2$:} ¿Cuántas veces debes alternar $f_2 f_1$ para volver a $e$?
+    \item[(d)] \textbf{Segundo mapa:} Traza el grafo de los $8$ nodos conectado exclusivamente con aristas bidireccionales de $f_1$ y $f_2$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 22 (B): RESOLUCIÓN - DOS GRAFOS DE CAYLEY PARA D4
+% ---------------------------------------------------------------------
+\begin{frame}{Dos Grafos de Cayley para la Misma Estructura $\Dih_4$}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (e) at (1.5, 1.5) {$e$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (r1) at (-1.5, 1.5) {$r$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (r2) at (-1.5, -1.5) {$r^2$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (r3) at (1.5, -1.5) {$r^3$};
+
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (f) at (0.68, 0.68) {$f$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (fr1) at (-0.68, 0.68) {$fr$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2) at (-0.68, -0.68) {$fr^2$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (fr3) at (0.68, -0.68) {$fr^3$};
+
+          \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.35pt] (e)--(r1);
+          \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.35pt] (r1)--(r2);
+          \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.35pt] (r2)--(r3);
+          \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.35pt] (r3)--(e);
+
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.15pt] (e)--(f);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.15pt] (r1)--(fr1);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.15pt] (r2)--(fr2);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.15pt] (r3)--(fr3);
+
+          \draw[-{Stealth[length=1.9mm]}, orangeacc, line width=1.2pt] (f)--(fr3);
+          \draw[-{Stealth[length=1.9mm]}, orangeacc, line width=1.2pt] (fr3)--(fr2);
+          \draw[-{Stealth[length=1.9mm]}, orangeacc, line width=1.2pt] (fr2)--(fr1);
+          \draw[-{Stealth[length=1.9mm]}, orangeacc, line width=1.2pt] (fr1)--(f);
+        \end{tikzpicture}%
+      }{$\operatorname{Cay}(\Dih_4, \{r, f\})$: exterior antihorario, interior horario.}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p0) at (90:1.65) {$e$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p1) at (45:1.65) {$f_1$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p2) at (0:1.65) {$r^3$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p3) at (-45:1.65) {$fr^3$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p4) at (-90:1.65) {$r^2$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p5) at (-135:1.65) {$fr^2$};
+          \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p6) at (180:1.65) {$r$};
+          \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (p7) at (135:1.65) {$f_2$};
+
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.3pt] (p0)--(p1);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.3pt] (p2)--(p3);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.3pt] (p4)--(p5);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, navyaccent, line width=1.3pt] (p6)--(p7);
+
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, orangeacc, line width=1.3pt] (p0)--(p7);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, orangeacc, line width=1.3pt] (p1)--(p2);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, orangeacc, line width=1.3pt] (p3)--(p4);
+          \draw[{Stealth[length=1.7mm]}-{Stealth[length=1.7mm]}, orangeacc, line width=1.3pt] (p5)--(p6);
+        \end{tikzpicture}%
+      }{$\operatorname{Cay}(\Dih_4, \{f_1, f_2\})$ con $f_1=f$ (azul) y $f_2=fr$ (naranja).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 23 (A): EXPERIMENTO - LAZOS CERRADOS Y CONMUTATIVIDAD
+% ---------------------------------------------------------------------
+\begin{frame}{Lectura Geométrica de Lazos y Conmutatividad en un Grafo}
+  \vspace{0.05cm}
+  \footnotesize
+  Compara los diagramas de $V_4$ (rectángulo) y $\Dih_4$ (cuadrado). Supón que borramos temporalmente los nombres de todos los nodos y solo observamos los colores y flechas. Analiza en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Caminos cerrados:} Si partes de un nodo $x$ cualquiera, sigues la secuencia $r \to f \to r \to f$ en $\operatorname{Cay}(\Dih_4, \{r, f\})$ y regresas al mismo nodo $x$, ¿qué ecuación algebraica acabas de descubrir?
+    \item[(b)] \textbf{Colisiones prohibidas:} ¿Puede ocurrir que desde dos nodos distintos salgan flechas naranjas apuntando al \emph{mismo} nodo destino? Justifica usando la ley de cancelación.
+    \item[(c)] \textbf{Detector de conmutatividad:} ¿Qué forma geométrica en un grafo de Cayley indica visualmente que dos generadores $a$ y $b$ conmutan ($ab = ba$)?
+    \item[(d)] \textbf{Simetría del propio mapa:} ¿Existe alguna diferencia estructural entre el entorno del nodo $e$ y el de cualquier otro nodo del grafo?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 24 (B): RESOLUCIÓN - DICCIONARIO TOPOLOGÍA-ÁLGEBRA
+% ---------------------------------------------------------------------
+\begin{frame}{Diccionario Visual entre Topología del Grafo y Álgebra}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Invariantes Gráficos de Todo Grafo de Cayley}
+        \scriptsize
+        \begin{enumerate}\itemsep2pt
+          \item \textbf{Unicidad de entrada/salida:} Por cancelación ($g x_1 = g x_2 \implies x_1 = x_2$), cada nodo recibe y emite exactamente $1$ flecha de cada color.
+          \item \textbf{Lazos cerrados $\leftrightarrow$ relaciones:} Un ciclo cerrado formado por la palabra $w$ equivale a $\eqbox{w = e}$.
+          \item \textbf{Paralelogramo vs. ciclo largo:} Si $ab = ba$, el lazo $a b a^{-1} b^{-1} = e$ cierra un cuadrilátero conmutativo; si $ab \neq ba$, el cuadrilátero no cierra o requiere cruzar al sentido opuesto ($rfrf = e$).
+        \end{enumerate}
+      \end{block}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.85]
+          % Paralelogramo conmutativo arriba
+          \node[circle, fill=blackmain, inner sep=2pt] (a) at (-1.1, 1.35) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (b) at (1.1, 1.35) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (c) at (-1.1, 0.2) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (d) at (1.1, 0.2) {};
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (a)--(b) node[midway, above, font=\tiny\bfseries] {$a$};
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (c)--(d) node[midway, below, font=\tiny\bfseries] {$a$};
+          \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (a)--(c) node[midway, left, font=\tiny\bfseries] {$b$};
+          \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (b)--(d) node[midway, right, font=\tiny\bfseries] {$b$};
+          \node[font=\tiny\bfseries, color=graymuted] at (0, 1.85) {Conmutativo: $ba = ab$};
+
+          % Trapecio no conmutativo abajo (D4: e->r->fr, e->f->fr3)
+          \node[circle, fill=blackmain, inner sep=2pt] (x) at (-1.1, -0.75) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (rx) at (1.1, -0.75) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (fx) at (-0.65, -1.75) {};
+          \node[circle, fill=blackmain, inner sep=2pt] (frx) at (0.65, -1.75) {};
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (x)--(rx) node[midway, above, font=\tiny\bfseries] {$r$};
+          \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, navyaccent, thick] (x)--(fx) node[midway, left, font=\tiny\bfseries] {$f$};
+          \draw[{Stealth[length=1.6mm]}-{Stealth[length=1.6mm]}, navyaccent, thick] (rx)--(frx) node[midway, right, font=\tiny\bfseries] {$f$};
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (fx)--(frx) node[midway, below, font=\tiny\bfseries] {$r^{-1}$};
+          \node[font=\tiny\bfseries, color=graymuted] at (0, -2.25) {No conmutativo: $rf = fr^{-1}$};
+        \end{tikzpicture}%
+      }{La inversión del sentido de $r$ en $\Dih_n$ refleja la relación $r f = f r^{-1}$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 25 (A): EXPERIMENTO - INVARIANTES MATRICIALES EN D4
+% ---------------------------------------------------------------------
+\begin{frame}{Invariantes Matriciales de Rotaciones y Reflexiones en $\Dih_4$}
+  \vspace{0.05cm}
+  \footnotesize
+  Para conectar las matrices $2\times 2$ con las propiedades geométricas vistas en clase, evalúa en tu cuaderno $M^T M$, el determinante $\det M$ y la traza $\Tr M = M_{11} + M_{22}$ para las transformaciones de $\Dih_4$:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Rotaciones generales:} Calcula $R(\alpha)^T R(\alpha)$, $\det R(\alpha)$ y $\Tr R(\alpha)$ para $R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ \sin\alpha & \cos\alpha \end{pmatrix}$.
+    \item[(b)] \textbf{Reflexiones:} Calcula $M^T M$, $\det M$ y $\Tr M$ para las cuatro matrices de reflexión $F, FR, FR^2, FR^3$ de $\Dih_4$.
+    \item[(c)] \textbf{Producto general $F R(\alpha)$:} Demuestra que $\Tr\bigl(F R(\alpha)\bigr) = 0$ para \emph{cualquier} ángulo $\alpha$.
+    \item[(d)] \textbf{Clasificador numérico:} ¿Qué par de números $(\det M, \Tr M)$ permite distinguir instantáneamente en código cada tipo de simetría de $\Dih_4$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 26 (B): RESOLUCIÓN - ORTOGONALIDAD, DETERMINANTE Y TRAZA
+% ---------------------------------------------------------------------
+\begin{frame}{Ortogonalidad, Determinante y Traza en Simetrías Planas}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Invariantes de las Isometrías Planas ($\Orth(2)$)}
+        \scriptsize
+        Toda simetría lineal que preserva longitudes y ángulos cumple:
+        \[
+          \eqbox{M^T M = I \implies (\det M)^2 = 1 \implies \det M = \pm 1}
+        \]
+      \end{block}
+      \vspace{0.06cm}
+      \scriptsize
+      \begin{itemize}\itemsep3pt
+        \item \textbf{Rotaciones ($\det M = +1$):} $\Tr R(\alpha) = 2\cos\alpha$. En $\Dih_4$ vale $2$ ($e$), $0$ ($r, r^3$) y $-2$ ($r^2$).
+        \item \textbf{Reflexiones ($\det M = -1$):} Como $F R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\ -\sin\alpha & -\cos\alpha \end{pmatrix}$, siempre se cumple $\Tr\bigl(F R(\alpha)\bigr) = \cos\alpha - \cos\alpha = 0$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \begin{block}{Tabla Clasificatoria en \texttt{Lab\_01.ipynb}}
+        \scriptsize
+        \begin{center}
+        \begin{tabular}{lcc}
+          \hline
+          \textbf{Clase en $\Dih_4$} & $\det M$ & $\Tr M$ \\
+          \hline
+          Identidad $e$ & $+1$ & $+2$ \\
+          Giros $\pm 90^\circ$ ($r, r^3$) & $+1$ & $0$ \\
+          Media vuelta $180^\circ$ ($r^2$) & $+1$ & $-2$ \\
+          Reflexiones ($f r^k$) & $-1$ & $0$ \\
+          \hline
+        \end{tabular}
+        \end{center}
+        \vspace{2pt}
+        En el laboratorio verificarás estos invariantes y la composición derecha-a-izquierda sobre polígonos animados.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 27: AUDITORÍA DE CIERRE (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Síntesis Estructural y Preguntas de Frontera}
+  \vspace{0.15cm}
+  \footnotesize
+  Auditoría sin apuntes de los principios construidos hoy:
+  \vspace{0.22cm}
+  \begin{enumerate}\itemsep12pt
+    \item ¿Por qué exigimos reversibilidad y cerradura en un sistema de simetrías, y cómo garantiza la convención derecha-a-izquierda que la palabra $f r$ coincida con $F R$?
+    \item ¿Qué demuestra que $\operatorname{rango}(\Dih_3) = \operatorname{rango}(\Dih_4) = 2$ y por qué las flechas de rotación en $\operatorname{Cay}(\Dih_n, \{r, f\})$ invierten su sentido en el anillo interior?
+    \item \textbf{Frontera abierta:} En el triángulo equilátero las $6$ simetrías agotaron todos los $3! = 6$ reordenamientos posibles de sus vértices, pero en el cuadrado obtuvimos $8 < 4! = 24$, y además las reflexiones aisladas fallaron la cerradura. ¿Qué leyes gobiernan los reordenamientos generales de $n$ objetos y el tamaño de los subsistemas cerrados dentro de un grupo?
+  \end{enumerate}
+\end{frame}
+
+\end{document}

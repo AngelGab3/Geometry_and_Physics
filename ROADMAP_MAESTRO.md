@@ -27,12 +27,12 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 
 | Material Actual en el Repo | Estado Actual | Posición en el Roadmap | Ajuste / Puente al Reubicar |
 | :--- | :---: | :--- | :--- |
-| `Modulo_00_Arsenal_Indicial/Semana_01..04` | Publicado (`.tex/.pdf`) | **M01 · Sesiones S07–S10** | Al llegar aquí ya domina grupos finitos y $C_4 \to \C \to \U(1)\cong\SO(2)$; se añaden `Lab_07..10.ipynb` y el puente de `S11–S12` (*Zoom Lineal* $Df$). |
-| `Modulo_01_Geometria_Visual_Rn/Semana_05` | Publicado (`.tex/.pdf`) | **M02 · Sesión S13** | Se mantiene íntegra como apertura de formas diferenciales. |
-| `Modulo_01_Geometria_Visual_Rn/Semana_06..07` | En preparación | **M02 · Sesiones S14–S15** | Reciclar `Mathematical_Methods_1/1_Forms/` + cuña matricial de Ariza (`Coordenadas curvilíneas/07(1).pdf`). |
-| `Modulo_02_Calculo_Cartan_Topologia_I/Semana_08..10` | En preparación | **M02 (S16–S17) y M03 (S19)** | Reciclar `Exterior_Derivative/` y `Circulation_density_Orientation/`, más formas discretas en grafos (`S18`). |
-| `Modulo_03_Integracion_Stokes_Variedades/Semana_11..13` | En preparación | **M03 (S20–S21) y M06 (S31)** | Reciclar `Diiferential_Operators/` y Ariza (`10(1), 11(1)`); separar `Q, TQ` (`S31`) como apertura directa de Mecánica Simpléctica. |
-| `Modulo_04_Mecanica_Simplectica/Semana_14..16` | En preparación | **M06 · Sesiones S32–S36** | Expandir con laboratorio de integradores simplécticos (`S34`) y `Kai S. Lam` (*Classical Mechanics*). |
+| `Modulo_01_Arsenal_Indicial/Semana_01..04` | Publicado (`.tex/.pdf`) | **M01 · Sesiones S07–S10** | Al llegar aquí ya domina grupos finitos y $C_4 \to \C \to \U(1)\cong\SO(2)$; se añaden `Lab_07..10.ipynb` y el puente de `S11–S12` (*Zoom Lineal* $Df$). |
+| `Modulo_02_Formas_Diferenciales_Rn/Semana_05` | Publicado (`.tex/.pdf`) | **M02 · Sesión S13** | Se mantiene íntegra como apertura de formas diferenciales. |
+| `Modulo_02_Formas_Diferenciales_Rn/Semana_06..07` | En preparación | **M02 · Sesiones S14–S15** | Reciclar `Mathematical_Methods_1/1_Forms/` + cuña matricial de Ariza (`Coordenadas curvilíneas/07(1).pdf`). |
+| `Modulo_02_Formas_Diferenciales_Rn/Semana_08..09` | En preparación | **M02 · Sesiones S16–S17** | Reciclar `Exterior_Derivative/` y `Circulation_density_Orientation/`, más formas discretas en grafos (`S18`). |
+| `Modulo_03_Hodge_Marcos_Stokes/Semana_10..12` | En preparación | **M03 · Sesiones S19–S21** | Reciclar `Diiferential_Operators/` y Ariza (`10(1), 11(1)`); agrupa marcos móviles (`S19`), Hodge (`S20`) y Stokes (`S21`). |
+| `Modulo_06_Mecanica_Simplectica/Semana_13..16` | En preparación | **M06 · Sesiones S31–S36** | Reúne `Q, TQ` (`S31`) como apertura directa de Mecánica Simpléctica junto con `Semana_14..16`, laboratorio (`S34`) y `Kai S. Lam` (*Classical Mechanics*). |
 | `Mathematical_Methods_1/*.tex` | Borradores fuente | **Cantera de M01–M03** | Sirven como base LaTeX/TikZ para redactar `S14–S21` respetando [`GUIA_ESTILO_Y_FILOSOFIA.md`](GUIA_ESTILO_Y_FILOSOFIA.md). |
 
 ---
@@ -52,7 +52,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 | **S06** | **De $\Cyc_4$ a los Complejos y $\U(1) \cong \SO(2)$**<br>*¿Qué pasa si bautizamos la rotación de $90^\circ$ como $i$ y la operamos como número?* | Ariza `Simetrías/06.pdf` + Needham VCA Cap. 1: $\C \hookrightarrow \mathcal{M}_{2\times 2}(\R)$, $M^T M = I \iff |z|=1$. | De la tabla de $\Cyc_4$ a $i=R(90^\circ)$, $(x,0)+i(y,0)=(x,y)$ y matrices $\begin{pmatrix}a & -b\\ b & a\end{pmatrix}$. `Lab_06`: multiplicar complejos como rotaciones-dilataciones en el plano. *(Puente DL: filtros rotados $C_4$).* | S02, S04, S05. |
 
 #### M01 — Espacio Afín, Índices, Rotaciones $\SO(3)$ y Cálculo como Zoom Lineal (Sesiones 07–12)
-*Fuentes Tutor:* Repositorio `Modulo_00` (`Semana_01..04`) + **Ariza** (`Simetrías/01–04`, `Coordenadas curvilíneas/01–03`) + **Pérez de la Rosa** (`PresAnalisisII_1, 3, 4, 7, 9, 10`).
+*Fuentes Tutor:* Repositorio `Modulo_01_Arsenal_Indicial` (`Semana_01..04`) + **Ariza** (`Simetrías/01–04`, `Coordenadas curvilíneas/01–03`) + **Pérez de la Rosa** (`PresAnalisisII_1, 3, 4, 7, 9, 10`).
 
 | Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Clase (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -64,7 +64,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 | **S12** | **Hessiano, Función Implícita y Multiplicadores de Lagrange**<br>*¿Cuándo una ecuación $g(x,y,z)=c$ define una superficie suave y cómo optimizamos sobre ella?* | Pérez de la Rosa `PresAnalisisII_7, 8, 9, 10`: forma cuadrática $h^T H_f h$, Teorema de Función Implícita, $\nabla f = \lambda\nabla g$. | Geometría de tangencia de curvas de nivel ($\extd f = \lambda\extd g$) y oscilaciones cuadráticas en un pozo. `Lab_12`: visualización de $g(x,y)=c$ y multiplicadores. | S07, S10, S11. |
 
 #### M02 — Formas Diferenciales en $\R^n$, Producto Cuña Matricial y Derivada Exterior (Sesiones 13–18)
-*Fuentes Tutor:* `Modulo_01` (`Semana_05..07`) + `Modulo_02` (`Semana_08..09`) + **Fortney** (Caps. 2–5) + **Bachman** (Caps. 3, 5) + **Nakahara** (Caps. 1, 6) + **Ariza** (`Curvilíneas/04, 06, 07, 08`).
+*Fuentes Tutor:* `Modulo_02_Formas_Diferenciales_Rn` (`Semana_05..09`) + **Fortney** (Caps. 2–5) + **Bachman** (Caps. 3, 5) + **Nakahara** (Caps. 1, 6) + **Ariza** (`Curvilíneas/04, 06, 07, 08`).
 
 | Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Clase (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -76,7 +76,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 | **S18** | **Formas Discretas en Grafos y Síntesis de Cálculo Exterior**<br>*¿Cómo funciona todo el cálculo exterior en una red finita sin derivadas ni integrales?* | Cálculo Exterior Discreto (coadenas en 0-nodos, 1-aristas, 2-caras; operador coborde $\delta$ y $\delta^2=0$). | Experimentar que en un grafo $\extd\phi(u\to v) = \phi(v)-\phi(u)$ y sumar alrededor de un triángulo cancela todo ($\extd^2=0$) + **Seminario Invertido I**. `Lab_18`: flujos y ciclos en grafos (puente GNNs). | S01, S14–S17. |
 
 #### M03 — Marcos Móviles, Estrella de Hodge $\hodge$ y Teorema Generalizado de Stokes (Sesiones 19–22)
-*Fuentes Tutor:* `Modulo_02/Semana_10`, `Modulo_03/Semana_11..12` + **O'Neill** (Cap. 2) + **Fortney** (Cap. 7) + **Bachman** (Caps. 4, 6) + **Ariza** (`Curvilíneas/10, 10(1), 11(1)`) + **Pérez de la Rosa** (`PresAnalisisII_15, 18, 19`).
+*Fuentes Tutor:* `Modulo_03_Hodge_Marcos_Stokes/Semana_10..12` + **O'Neill** (Cap. 2) + **Fortney** (Cap. 7) + **Bachman** (Caps. 4, 6) + **Ariza** (`Curvilíneas/10, 10(1), 11(1)`) + **Pérez de la Rosa** (`PresAnalisisII_15, 18, 19`).
 
 | Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Clase (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
 | :---: | :--- | :--- | :--- | :--- |
@@ -106,7 +106,7 @@ El trabajo ya desarrollado en `Geometry_and_Physics` se preserva íntegramente y
 | **S30** | **Potencial $A$, Invarianza de Norma y Ondas en 2 Líneas**<br>*¿Cómo nacen las ondas electromagnéticas y por qué cambiar $A \to A + \extd\chi$ no altera los campos?* | Hehl & Obukhov + Baez & Muniain Cap. 2: $F = \extd A \implies \extd F = 0$ por $\extd^2=0$; $\extd\hodge\extd A = \twform{J}$. | Deducir la ecuación de onda $\Box A = 0$ en vacío usando $\extd\hodge\extd A = 0$ y entender el efecto Aharonov-Bohm clásico (potencial vs. campo). `Lab_30`: propagación de un pulso 1D/2D y norma de Lorenz. | S17, S20, S28–S29. |
 
 #### M06 — Variedades de Configuración y Mecánica Simpléctica (Sesiones 31–36)
-*Fuentes Tutor:* `Modulo_03/Semana_13`, `Modulo_04/Semana_14..16` + **Kai S. Lam** (*Fundamental Principles of Classical Mechanics*, Caps. 1–6) + **Arnold** (Caps. 3, 8–10) + **José & Saletan** (Caps. 2, 5–6).
+*Fuentes Tutor:* `Modulo_06_Mecanica_Simplectica/Semana_13..16` + **Kai S. Lam** (*Fundamental Principles of Classical Mechanics*, Caps. 1–6) + **Arnold** (Caps. 3, 8–10) + **José & Saletan** (Caps. 2, 5–6).
 
 | Sesión | Tema y Pregunta Detonadora | Track Tutor (Profundización) | Track Clase (2h) + `Lab_XX.ipynb` | Interleaving (25% en Tarea) |
 | :---: | :--- | :--- | :--- | :--- |

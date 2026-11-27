@@ -1,5 +1,5 @@
-# MÓDULO 1: La Geometría Visual de las Formas en $\mathbb{R}^n$
-**Duración:** Semanas 5 a 7 (Semanas 05 a 07)  
+# MÓDULO 02: Formas Diferenciales en $\mathbb{R}^n$, Producto Cuña y Derivada Exterior
+**Sesiones en `ROADMAP_MAESTRO.md`:** `S13` a `S18` (`Semana_05` a `Semana_09`, más formas discretas en grafos `S18`).
 **Objetivo Pedagógico:** Dar el salto natural del cálculo con índices en componentes hacia la geometría diferencial intrínseca sin coordenadas fijas. Construir la intuición física de vectores como operadores de derivación direccional, covectores como familias de láminas de nivel cortadas (Needham, Fortney), y el producto cuña como áreas orientadas de sombras proyectadas (Bachman).
 
 ---
@@ -56,6 +56,8 @@
 
 | Semana | Tema | Lectura | Slides | Tarea | Estado |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **05** | Puntos, Coordenadas y Vectores como Derivaciones | ✅ Lista (`.pdf`) | ✅ Lista (`.pdf`) | ✅ Lista (`.pdf`) | Completada |
-| **06** | Covectores, 1-Formas e Isomorfismos Musicales | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
-| **07** | Álgebra Exterior: El Producto Cuña ($\wedge$) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
+| **05** | Puntos, Coordenadas y Vectores como Derivaciones | ✅ Lista (`.pdf`) | ✅ Lista (`.pdf`) | ✅ Lista (`.pdf`) | Completada (`S13`) |
+| **06** | Covectores, 1-Formas e Isomorfismos Musicales | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S14`) |
+| **07** | Álgebra Exterior: El Producto Cuña ($\wedge$) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S15`) |
+| **08** | [Derivada Exterior $d$: Densidad de Circulación](Semana_08_Derivada_Exterior_Circulacion/) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S16`) |
+| **09** | [Nilpotencia $d^2=0$, Poincaré y Topología I](Semana_09_Nilpotencia_Poincare_Topologia/) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S17`) |

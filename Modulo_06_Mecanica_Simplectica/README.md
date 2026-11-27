@@ -1,5 +1,5 @@
-# MÓDULO 4: Mecánica Clásica en Variedades Simplécticas
-**Duración:** Semanas 14 a 16 (Semanas 14 a 16)  
+# MÓDULO 06: Variedades de Configuración y Mecánica Simpléctica
+**Sesiones en `ROADMAP_MAESTRO.md`:** `S31` a `S36` (`Semana_13` a `Semana_16`).  
 **Objetivo Pedagógico:** La gran cosecha física del curso. Reconstruir la mecánica clásica de Hamilton a través de la geometría simpléctica intrínseca de Arnold y José & Saletan. Entender los momentos como covectores en el fibrado cotangente $T^*Q$, construir la 1-forma de Liouville $\theta$ y la 2-forma simpléctica $\omega = -d\theta$, interpretar las transformaciones canónicas como difeomorfismos simplécticos, probar el teorema de Liouville en una línea, y culminar con la topología del espacio de fases y los toros invariantes de Arnold.
 
 ---
@@ -61,6 +61,7 @@
 
 | Semana | Tema | Lectura | Slides | Tarea | Estado |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **14** | Fibrado Cotangente $T^*Q$, Liouville $\theta$ y Simpléctica $\omega$ | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
-| **15** | Dinámica Hamiltoniana, Poisson y Liouville | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
-| **16** | Poincaré-Cartan, Topología III y Toros de Arnold | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
+| **13** | [Espacios de Configuración ($Q$) y Fibrado Tangente $TQ$](Semana_13_Espacios_Configuracion_TQ/) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S31`) |
+| **14** | Fibrado Cotangente $T^*Q$, Liouville $\theta$ y Simpléctica $\omega$ | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S32`) |
+| **15** | Dinámica Hamiltoniana, Poisson y Liouville | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S33–S34`) |
+| **16** | Poincaré-Cartan, Topología III y Toros de Arnold | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S35–S36`) |

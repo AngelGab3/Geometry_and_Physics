@@ -1,6 +1,5 @@
-# MÓDULO 0: Geometría Euclidiana, Arsenal de Índices, Rotaciones y Tensores Elementales
-**Duración:** Semanas 1 a 4 (Semanas 01 a 04)  
-**Objetivo Pedagógico:** Nivelar y empoderar a los estudiantes de **Física e Ingeniería** que solo han cursado cálculo tradicional de una y dos variables. Construimos desde la geometría más intuitiva de vectores, proyecciones, rectas y planos en $\mathbb{R}^3$, pasando por el arsenal de índices de Einstein y Levi-Civita, el grupo de rotaciones $SO(2)$ y $SO(3)$ (incluyendo el eje de rotación, rotaciones infinitesimales y diferencias con traslaciones), hasta las matrices Jacobianas y el tensor métrico $g_{ij}$.
+# MÓDULO 01: Espacio Afín, Arsenal de Índices, $\SO(3)$ y Zoom Lineal $Df$
+**Sesiones en `ROADMAP_MAESTRO.md`:** `S07` a `S12` (incluye el bloque publicado `Semana_01` a `Semana_04` correspondiente a `S07–S10`, más `S11–S12` en cola).
 
 ---
 

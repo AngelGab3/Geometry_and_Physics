@@ -1,0 +1,128 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\color{blackmain}
+
+\assignmentheader{MÓDULO 00}{SESIÓN 01}{Tarea 01: Simetría, Generadores y Grafos de Cayley}
+
+\noindent\textbf{Ritmo sugerido:}
+\begin{itemize}\itemsep2pt
+  \item \textbf{Día +1 (15 min):} Resumen visual de una página a mano y $5$ tarjetas conceptuales.
+  \item \textbf{Día +3 (35 min):} Partes A y B (construcción visual, grafos de Cayley y demostraciones en $\Dih_n$).
+  \item \textbf{Día +5 (30 min):} Partes C y D (álgebra lineal $2\times 2$ y laboratorio \texttt{Lab\_01.ipynb}). Registra tu confianza ($1\text{--}3$) antes de verificar cada problema.
+\end{itemize}
+
+% =============================================================================
+\manualsection{Parte A: Construcción Visual y Cartografía de Cayley (30\%)}
+
+\begin{problembox}{Problema 1: Simetría Quiral frente a Diédrica en Sistemas Cuaternarios}
+Considera dos sistemas planos centrados en el origen: una placa cuadrada rígida con vértices $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$, $V_4=(1,-1)$, y un rotor quiral plano de cuatro aspas curvadas en sentido antihorario, como se muestra en la figura:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+    % Panel izquierdo: Cuadrado
+    \begin{scope}[xshift=-3.6cm]
+        \coordinate (V1) at (1.15, 1.15);
+        \coordinate (V2) at (-1.15, 1.15);
+        \coordinate (V3) at (-1.15, -1.15);
+        \coordinate (V4) at (1.15, -1.15);
+        \fill[orangeacc!10] (V1)--(V2)--(V3)--(V4)--cycle;
+        \draw[dashed, color=navyaccent, line width=0.9pt] (-1.65,0) -- (1.65,0) node[right, font=\scriptsize\bfseries] {$f$};
+        \draw[line width=1.4pt, color=blackmain] (V1)--(V2)--(V3)--(V4)--cycle;
+        \fill (V1) circle (2pt) node[above right=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill (V2) circle (2pt) node[above left=1pt, font=\scriptsize\bfseries] {$2$};
+        \fill (V3) circle (2pt) node[below left=1pt, font=\scriptsize\bfseries] {$3$};
+        \fill (V4) circle (2pt) node[below right=1pt, font=\scriptsize\bfseries] {$4$};
+        \node[font=\footnotesize\bfseries] at (0,-2.05) {Placa cuadrada ($\Dih_4$)};
+    \end{scope}
+
+    % Panel derecho: Rotor de 4 aspas
+    \begin{scope}[xshift=3.6cm]
+        \draw[dashed, color=graymuted!65] (-1.65,0) -- (1.65,0);
+        \fill[blackmain] (0,0) circle (2pt);
+        \foreach \ang in {45, 135, 225, 315} {
+            \begin{scope}[rotate=\ang]
+                \draw[line width=1.8pt, color=navyaccent, line cap=round]
+                    (0,0) -- (0.65,0) .. controls (1.05,0.05) and (1.2,0.35) .. (1.1,0.68);
+                \fill[navyaccent] (1.1,0.68) circle (2pt);
+            \end{scope}
+        }
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.1pt] (0.75,0.2) arc (15:75:0.78);
+        \node[font=\footnotesize\bfseries] at (0,-2.05) {Rotor de $4$ aspas ($\Cyc_4$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Enumera todos los movimientos rígidos que dejan invariante al rotor de $4$ aspas y dibuja su grafo de Cayley. ¿Por qué la reflexión respecto al eje horizontal pertenece a las simetrías de la placa cuadrada, pero no a las del rotor?
+    \item Demuestra métricamente (calculando distancias euclidianas entre vértices) por qué el reordenamiento que intercambia únicamente $V_1 \leftrightarrow V_2$ y deja fijos a $V_3$ y $V_4$ no puede provenir de ninguna isometría de $\Dih_4$.
+    \item Compara las potencias y la conmutatividad entre $\operatorname{Cay}(\Cyc_4, \{r\})$ y $\operatorname{Cay}(V_4, \{h, v\})$ (donde $V_4$ es el grupo del rectángulo no cuadrado). ¿En qué se distinguen ambos grafos pese a tener exactamente $4$ nodos?
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 2: Cartografía Completa del Pentágono Regular ($\Dih_5$) y Dos Espejos}
+Considera el grupo diédrico $\Dih_5$ de orden $|\Dih_5| = 10$ de un pentágono regular, generado por la rotación antihoraria $r$ de $72^\circ$ y la reflexión $f$ respecto al eje horizontal, con presentación $\langle r, f \mid r^5 = e,\; f^2 = e,\; r f = f r^4 \rangle$.
+\begin{enumerate}[label=(\alph*)]
+    \item Construye a mano un diagrama limpio del grafo de Cayley $\operatorname{Cay}(\Dih_5, \{r, f\})$ siguiendo la convención de acción izquierda $x \xrightarrow{g} g \cdot x$ (anillo exterior $\{e, r, r^2, r^3, r^4\}$ con flechas naranjas; anillo interior $\{f, fr, fr^2, fr^3, fr^4\}$ unido radialmente por aristas azules de $f$). Justifica algebraicamente el sentido de las flechas naranjas en el pentágono interior.
+    \item Reduce la palabra $w = f r^3 f r^2$ a su forma normal $f^a r^b$ ($a \in \{0, 1\}$, $0 \le b < 5$) y comprueba el resultado rastreando paso a paso (de derecha a izquierda) la ruta correspondiente desde el nodo $e$ sobre tu grafo de Cayley.
+    \item Demuestra que el par de reflexiones adyacentes $\{f_1, f_2\} = \{f, fr\}$ genera todo $\Dih_5$ y dibuja el grafo de Cayley decagonal $\operatorname{Cay}(\Dih_5, \{f_1, f_2\})$ etiquetando sus $10$ vértices en el orden correcto.
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection{Parte B: Estructura Algebraica, Relaciones y Demostración (30\%)}
+
+\begin{problembox}{Problema 3: Involuciones Diédricas y Elementos Centrales en $\Dih_3$ frente a $\Dih_4$}
+En todo grupo diédrico $\Dih_n = \langle r, f \mid r^n = e,\; f^2 = e,\; r f = f r^{n-1} \rangle$:
+\begin{enumerate}[label=(\alph*)]
+    \item Demuestra por inducción sobre $k \ge 1$ que $r^k f = f r^{n-k}$ (equivalentemente, $f r^k = r^{n-k} f$).
+    \item Usa el inciso anterior para demostrar que \emph{todo} elemento de la forma $f r^k$ ($0 \le k < n$) tiene orden $2$, es decir, $(f r^k)^2 = e$. Interpreta este resultado geométricamente.
+    \item Define el subconjunto de elementos centrales $Z(G) = \{z \in G \mid z g = g z \text{ para todo } g \in G\}$. Calcula explícitamente $Z(\Dih_3)$ y $Z(\Dih_4)$. ¿Qué simetría geométrica especial del cuadrado conmuta con todas las demás, y por qué el triángulo equilátero carece de un equivalente distinto de $e$?
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 4: Leyes de Cancelación y Grupos de Involuciones Puras}
+\begin{enumerate}[label=(\alph*)]
+    \item A partir de los axiomas de grupo, demuestra que la ecuación $a x = b$ posee una \textbf{única} solución $x \in G$, y explica qué prohibición visual impone este hecho sobre las flechas de un mismo color en todo grafo de Cayley.
+    \item Supón que un grupo $G$ cumple que $g^2 = e$ para \emph{todo} elemento $g \in G$ (es decir, todo elemento coincide con su propio inverso). Demuestra que $G$ es necesariamente \textbf{abeliano}. (\emph{Pista:} Evalúa $(ab)^2 = e$ y multiplica por $a$ y $b$, o usa $(ab)^{-1} = b^{-1}a^{-1}$).
+    \item En el Problema 3 probaste que las $n$ reflexiones de $\Dih_n$ cumplen $(f r^k)^2 = e$, y sin embargo $\Dih_3$ y $\Dih_4$ son grupos no abelianos. ¿Por qué no existe contradicción alguna con el inciso (b)?
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection{Parte C: Transformaciones Lineales e Invariantes en $\R^2$ (25\%)}
+
+\begin{problembox}[navyaccent]{Problema 5: Deformaciones del Cuadrado Unitario e Invertibilidad en $\R^2$}
+Considera tres transformaciones lineales $\R^2 \to \R^2$ representadas en la base canónica por las matrices:
+\[
+    A = \begin{pmatrix} \frac{3}{5} & -\frac{4}{5} \\[3pt] \frac{4}{5} & \frac{3}{5} \end{pmatrix}, \qquad
+    B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
+    P = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\[3pt] \frac{1}{2} & \frac{1}{2} \end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Dibuja la imagen del cuadrado unitario $[0, 1] \times [0, 1]$ bajo $A$, $B$ y $P$. Calcula el área orientada de cada figura transformada y compárala con el determinante de cada matriz.
+    \item Calcula $A^T A$, $B^T B$ y $P^2$. ¿Cuáles de estas tres transformaciones preservan las longitudes de todo vector $\vec{v} \in \R^2$?
+    \item Analiza los conjuntos $\{A^k \mid k \in \Z\}$, $\{B^k \mid k \in \Z\}$ y $\{P^k \mid k \in \N\}$ bajo el producto matricial. Determina cuáles satisfacen todos los axiomas de grupo (escribiendo las inversas explícitas cuando existan) y señala exactamente qué axioma falla en los demás.
+    \item Para cada matriz, halla todos los vectores no nulos $\vec{v} \in \R^2$ y escalares reales $\lambda \in \R$ que satisfacen $M\vec{v} = \lambda\vec{v}$, e interpreta geométricamente su significado en el plano.
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection{Parte D: Exploración Computacional en \texttt{Lab\_01.ipynb} (15\%)}
+
+\begin{problembox}[pureblack]{Problema 6: Predicción Escrita y Clasificación en \texttt{Lab\_01.ipynb}}
+Abre el laboratorio \texttt{Lab\_01.ipynb} siguiendo la regla de registrar tu predicción antes de ejecutar cada bloque \texttt{\# TODO}.
+\begin{enumerate}[label=(\alph*)]
+    \item Antes de correr el Experimento 1, predice por escrito las nuevas posiciones de los vértices $V_1, V_2, V_3$ del triángulo equilátero bajo \texttt{Fx @ R120} frente a \texttt{R120 @ Fx}. Tras ejecutar, reporta si las gráficas coincidieron con tu predicción.
+    \item En el Experimento 2, completa la construcción de las $8$ matrices de $\Dih_4$ y registra en una tabla el par $(\det M, \Tr M)$ obtenido numéricamente para cada una de las $8$ simetrías.
+    \item Demuestra algebraicamente a partir de $F R(\alpha)$ por qué las $4$ reflexiones de $\Dih_4$ exhiben exactamente el mismo valor de traza $\Tr M = 0$ en la salida del programa, mientras que las rotaciones toman tres valores distintos de traza.
+\end{enumerate}
+\end{problembox}
+
+\end{document}

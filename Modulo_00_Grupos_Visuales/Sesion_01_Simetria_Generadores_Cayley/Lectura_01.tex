@@ -1,0 +1,585 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\color{blackmain}
+
+\lectureheader{MÓDULO 00}{SESIÓN 01}{Simetría, Generadores y Grafos de Cayley}{De las acciones reversibles sobre polígonos regulares a la cartografía algebraica de $\Dih_3$ y $\Dih_4$}
+
+% =====================================================================
+\manualsection[1. Geometría de la Invariancia]{1. Geometría de la Invariancia: Configuraciones frente a Acciones Reversibles}
+
+¿Qué significa afirmar que un cristal, una molécula o una figura geométrica posee simetría? A primera vista, la palabra evoca armonía visual; sin embargo, desde el punto de vista geométrico y físico, la simetría no es una cualidad estática de un objeto aislado, sino el conjunto de \term{transformaciones} capaces de moverlo y devolverlo a ocupar exactamente la misma región del espacio que ocupaba al inicio.
+
+Consideremos tres objetos bidimensionales centrados en el origen: un triángulo escaleno cualquiera, un rotor quiral de tres aspas curvadas en el mismo sentido y un triángulo equilátero. Si aplicamos una rotación de $120^\circ$ alrededor del origen:
+\begin{itemize}
+    \item El triángulo escaleno cambia de silueta en el plano: la transformación no es una simetría.
+    \item Tanto el rotor de tres aspas como el triángulo equilátero coinciden punto por punto con su huella original en el plano.
+    \item Si ahora reflejamos ambos respecto a un eje horizontal que pasa por el centro, el triángulo equilátero vuelve a superponerse exactamente sobre sí mismo, pero las aspas del rotor quedan curvadas en sentido contrario. El rotor admite simetría rotacional pura, mientras que el triángulo equilátero admite simetrías rotacionales y bilaterales.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Panel izquierdo: Rotor quiral (C3)
+    \begin{scope}[xshift=-4.3cm]
+        \draw[dashed, color=graymuted!65] (-2.0,0) -- (2.0,0) node[right, font=\scriptsize] {eje $x$};
+        \fill[blackmain] (0,0) circle (2pt);
+        \foreach \ang in {0, 120, 240} {
+            \begin{scope}[rotate=\ang]
+                \draw[line width=2.0pt, color=navyaccent, line cap=round]
+                    (0,0) -- (0.75,0) .. controls (1.15,0.05) and (1.35,0.35) .. (1.25,0.75);
+                \fill[navyaccent] (1.25,0.75) circle (2.2pt);
+            \end{scope}
+        }
+        \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.1pt] (0.55,0.95) arc (60:115:1.1);
+        \node[color=orangeacc, font=\scriptsize\bfseries] at (0.15,1.35) {$120^\circ$};
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.02) {(a) Rotor quiral ($\Cyc_3$)\\[-1pt]\scriptsize\color{graymuted}Invariante bajo giro; alterado bajo reflexión};
+    \end{scope}
+
+    % Panel derecho: Triangulo equilatero (D3)
+    \begin{scope}[xshift=4.3cm]
+        \coordinate (V1) at (1.35, 0);
+        \coordinate (V2) at (-0.675, 1.169);
+        \coordinate (V3) at (-0.675, -1.169);
+
+        \fill[orangeacc!10] (V1) -- (V2) -- (V3) -- cycle;
+        \draw[dashed, color=navyaccent, line width=1.0pt] (-1.55,0) -- (1.85,0) node[right, font=\scriptsize\bfseries] {eje $f$};
+        \draw[line width=1.5pt, color=blackmain] (V1) -- (V2) -- (V3) -- cycle;
+
+        \fill[blackmain] (V1) circle (2.3pt) node[above right=1pt, font=\footnotesize\bfseries] {$1$};
+        \fill[blackmain] (V2) circle (2.3pt) node[above left=1pt, font=\footnotesize\bfseries] {$2$};
+        \fill[blackmain] (V3) circle (2.3pt) node[below left=1pt, font=\footnotesize\bfseries] {$3$};
+
+        \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.1pt] (0.55,0.95) arc (60:115:1.1);
+        \node[color=orangeacc, font=\scriptsize\bfseries] at (0.15,1.35) {$r\,(120^\circ)$};
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.02) {(b) Triángulo equilátero ($\Dih_3$)\\[-1pt]\scriptsize\color{graymuted}Invariante bajo giro $r$ y reflexión $f$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Para estudiar con precisión estos movimientos sin perder de vista qué ocurrió con cada parte del objeto, imaginamos la figura trazada sobre una placa rígida con sus vértices numerados ($1, 2, 3$), encajada dentro de un molde fijo en la mesa.
+
+\begin{intuitionbox}{Configuraciones frente a Acciones de Simetría}
+\begin{itemize}
+    \item Una \term{configuración} es una forma particular en que las etiquetas numeradas $1, 2, 3$ quedan dispuestas dentro del molde fijo del plano.
+    \item Una \termb{acción de simetría} es un movimiento rígido del plano (una isometría que conserva distancias entre todo par de puntos) capaz de llevar la placa de una configuración válida a otra indistinguible en silueta.
+\end{itemize}
+¿Por qué descartamos transformaciones como duplicar el tamaño del triángulo ($\vec{v}\mapsto 2\vec{v}$) o proyectar todos sus vértices sobre el eje $x$? Porque la dilatación altera la región ocupada (no deja invariante al triángulo), y la proyección destruye información de manera irreversible: no existe ninguna regla determinista que reconstruya la altura original de cada punto a partir de su sombra sobre una recta.
+\end{intuitionbox}
+
+Al destilar qué exige físicamente cualquier colección de simetrías válidas sobre una configuración rígida, emergen cuatro condiciones operativas elementales:
+
+\begin{infobox}[orangeacc]{Las Cuatro Reglas Operativas de un Sistema de Simetrías}
+Sea $\mathcal{A}$ una colección de transformaciones aplicadas a las configuraciones de un objeto:
+\begin{enumerate}
+    \item \textbf{Repertorio predefinido:} Existe una lista fija de transformaciones elementales admisibles (los movimientos que no rompen ni deforman el objeto).
+    \item \textbf{Determinismo:} Cada acción produce un único resultado completamente predecible a partir de la configuración actual.
+    \item \textbf{Reversibilidad:} Toda acción $g \in \mathcal{A}$ admite una acción inversa $g^{-1} \in \mathcal{A}$ que deshace exactamente su efecto y restituye la configuración previa. En particular, la composición de ambas corresponde a la acción trivial \term{$e$} (\emph{no mover el objeto}).
+    \item \textbf{Cerradura por encadenamiento:} Si ejecutamos una acción $h$ y a continuación ejecutamos una acción $g$, el movimiento compuesto resultante también pertenece a $\mathcal{A}$.
+\end{enumerate}
+\end{infobox}
+
+% =====================================================================
+\manualsection[2. Composición Derecha-a-Izquierda y Matrices]{2. El Orden de Ejecución: Composición Derecha-a-Izquierda y Matrices $2\times 2$}
+
+Para convertir las acciones sobre el triángulo equilátero en álgebra exacta, fijamos sus vértices en el plano cartesiano $\R^2$ sobre la circunferencia unitaria, en sentido antihorario comenzando sobre el eje positivo $x$:
+\[
+    V_1 = (1, 0), \qquad V_2 = \left(-\frac{1}{2},\; \frac{\sqrt{3}}{2}\right), \qquad V_3 = \left(-\frac{1}{2},\; -\frac{\sqrt{3}}{2}\right).
+\]
+Consideremos dos movimientos activos elementales respecto a ejes fijos en el plano:
+\begin{itemize}
+    \item \term{$r$}: rotación antihoraria de $\alpha = 120^\circ = \frac{2\pi}{3}$ alrededor del origen, representada por la matriz de rotación plana:
+    \[
+        R = R(120^\circ) = \begin{pmatrix} \cos 120^\circ & -\sin 120^\circ \\[3pt] \sin 120^\circ & \cos 120^\circ \end{pmatrix} = \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[4pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix}.
+    \]
+    Observa que $R V_1 = V_2$, $R V_2 = V_3$ y $R V_3 = V_1$.
+    \item \term{$f$}: reflexión especular respecto al eje horizontal $x$ (que pasa por $V_1$ y corta perpendicularmente al lado opuesto $V_2 V_3$), representada por la matriz:
+    \[
+        F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+    \]
+    Esta reflexión deja fijo a $V_1$ ($F V_1 = V_1$) e intercambia los vértices $V_2$ y $V_3$ ($F V_2 = V_3$, $F V_3 = V_2$).
+\end{itemize}
+Ambas matrices satisfacen la condición de rigidez ortogonal $M^T M = I$, con $\det R = +1$ (preserva la orientación antihoraria de la placa) y $\det F = -1$ (invierte la orientación, volteando la cara de la placa).
+
+\begin{infobox}[navyaccent]{Convención Oficial: Composición de Derecha a Izquierda}
+Como toda acción geométrica es una función que transforma vectores columna $\vec{v} \in \R^2$, la composición de dos transformaciones se lee estrictamente \term{de derecha a izquierda}:
+\[
+    \eqbox{(g \cdot h)(\vec{v}) = g\bigl(h(\vec{v})\bigr), \qquad (M_g M_h)\vec{v} = M_g (M_h \vec{v}).}
+\]
+En consecuencia, la expresión algebraica \termb{$f r$} significa: \textbf{aplica primero la rotación $r$ y después la reflexión $f$}. En algunos textos visuales informales de teoría de grupos las secuencias de movimientos se escriben de izquierda a derecha; aquí mantendremos siempre la convención derecha-a-izquierda para que toda palabra simbólica coincida sin ambigüedad con el producto de matrices $F R$.
+\end{infobox}
+
+¿Importa el orden en que combinamos un giro $r$ y una reflexión $f$? Comparemos explícitamente $f r$ frente a $r f$ sobre los vértices y mediante multiplicación matricial.
+
+\begin{examplebox}{Ejemplo 2.1: No Conmutatividad de $r$ y $f$ en el Triángulo Equilátero}
+\textbf{1. Seguimiento de vértices ($1, 2, 3$):}
+\begin{itemize}
+    \item \textbf{Acción $f r$ (primero $r$, luego $f$):}
+    \[
+        V_1 \xrightarrow{\;r\;} V_2 \xrightarrow{\;f\;} V_3, \qquad
+        V_2 \xrightarrow{\;r\;} V_3 \xrightarrow{\;f\;} V_2, \qquad
+        V_3 \xrightarrow{\;r\;} V_1 \xrightarrow{\;f\;} V_1.
+    \]
+    La configuración final deja fijo al vértice $2$ e intercambia $1 \leftrightarrow 3$.
+    \item \textbf{Acción $r f$ (primero $f$, luego $r$):}
+    \[
+        V_1 \xrightarrow{\;f\;} V_1 \xrightarrow{\;r\;} V_2, \qquad
+        V_2 \xrightarrow{\;f\;} V_3 \xrightarrow{\;r\;} V_1, \qquad
+        V_3 \xrightarrow{\;f\;} V_2 \xrightarrow{\;r\;} V_3.
+    \]
+    La configuración final deja fijo al vértice $3$ e intercambia $1 \leftrightarrow 2$. Por tanto, \textbf{$f r \neq r f$}.
+    \item Ahora evaluemos \textbf{$f r^2$ (primero $r^2$, giro de $240^\circ$, luego $f$)}:
+    \[
+        V_1 \xrightarrow{\;r^2\;} V_3 \xrightarrow{\;f\;} V_2, \qquad
+        V_2 \xrightarrow{\;r^2\;} V_1 \xrightarrow{\;f\;} V_1, \qquad
+        V_3 \xrightarrow{\;r^2\;} V_2 \xrightarrow{\;f\;} V_3.
+    \]
+    Coincide exactamente en los tres vértices con $r f$: hemos descubierto la relación $\eqbox{r f = f r^2}$.
+\end{itemize}
+
+\textbf{2. Verificación matricial $2\times 2$:}
+\begin{align*}
+    F R &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[3pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix} = \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[3pt] -\frac{\sqrt{3}}{2} & \frac{1}{2} \end{pmatrix}, \\
+    R F &= \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[3pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix} \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} -\frac{1}{2} & \frac{\sqrt{3}}{2} \\[3pt] \frac{\sqrt{3}}{2} & \frac{1}{2} \end{pmatrix}.
+\end{align*}
+Como $R^2 = R(240^\circ) = R(-120^\circ) = \begin{pmatrix} -1/2 & \sqrt{3}/2 \\ -\sqrt{3}/2 & -1/2 \end{pmatrix}$, se confirma directamente que $F R^2 = \begin{pmatrix} -1/2 & \sqrt{3}/2 \\ \sqrt{3}/2 & 1/2 \end{pmatrix} = R F$.
+\end{examplebox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.9]
+    % Fila superior: cadena e -> r -> f r
+    \node[font=\footnotesize\bfseries, color=blackmain, anchor=east] at (-1.45, 1.55) {Camino $f r$:};
+    % Triangulo e
+    \begin{scope}[shift={(0,1.55)}]
+        \coordinate (A1) at (0.85, 0);
+        \coordinate (A2) at (-0.425, 0.736);
+        \coordinate (A3) at (-0.425, -0.736);
+        \fill[orangeacc!10] (A1)--(A2)--(A3)--cycle;
+        \draw[line width=1.2pt] (A1)--(A2)--(A3)--cycle;
+        \fill (A1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill (A2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$2$};
+        \fill (A3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$3$};
+        \node[below=22pt, font=\scriptsize\color{graymuted}] at (0,0) {$e$};
+    \end{scope}
+    \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.3pt] (1.25,1.55) -- (2.55,1.55) node[midway, above=2pt, font=\scriptsize\bfseries] {$r$};
+    % Triangulo r
+    \begin{scope}[shift={(3.8,1.55)}]
+        \coordinate (B1) at (0.85, 0);
+        \coordinate (B2) at (-0.425, 0.736);
+        \coordinate (B3) at (-0.425, -0.736);
+        \fill[orangeacc!10] (B1)--(B2)--(B3)--cycle;
+        \draw[line width=1.2pt] (B1)--(B2)--(B3)--cycle;
+        \fill (B1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$3$};
+        \fill (B2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$1$};
+        \fill (B3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$2$};
+        \node[below=22pt, font=\scriptsize\color{graymuted}] at (0,0) {$r$};
+    \end{scope}
+    \draw[-{Stealth[length=2.4mm]}, color=navyaccent, line width=1.3pt] (5.05,1.55) -- (6.35,1.55) node[midway, above=2pt, font=\scriptsize\bfseries] {$f$};
+    % Triangulo fr
+    \begin{scope}[shift={(7.6,1.55)}]
+        \coordinate (C1) at (0.85, 0);
+        \coordinate (C2) at (-0.425, 0.736);
+        \coordinate (C3) at (-0.425, -0.736);
+        \fill[navyaccent!12] (C1)--(C2)--(C3)--cycle;
+        \draw[line width=1.2pt, color=navyaccent] (C1)--(C2)--(C3)--cycle;
+        \fill (C1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$3$};
+        \fill (C2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$2$};
+        \fill (C3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$1$};
+        \node[below=22pt, font=\scriptsize\bfseries, color=navyaccent] at (0,0) {$f r$};
+    \end{scope}
+
+    % Fila inferior: cadena e -> f -> r f
+    \node[font=\footnotesize\bfseries, color=blackmain, anchor=east] at (-1.45, -1.25) {Camino $r f$:};
+    % Triangulo e
+    \begin{scope}[shift={(0,-1.25)}]
+        \coordinate (D1) at (0.85, 0);
+        \coordinate (D2) at (-0.425, 0.736);
+        \coordinate (D3) at (-0.425, -0.736);
+        \fill[orangeacc!10] (D1)--(D2)--(D3)--cycle;
+        \draw[line width=1.2pt] (D1)--(D2)--(D3)--cycle;
+        \fill (D1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill (D2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$2$};
+        \fill (D3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$3$};
+        \node[below=22pt, font=\scriptsize\color{graymuted}] at (0,0) {$e$};
+    \end{scope}
+    \draw[-{Stealth[length=2.4mm]}, color=navyaccent, line width=1.3pt] (1.25,-1.25) -- (2.55,-1.25) node[midway, above=2pt, font=\scriptsize\bfseries] {$f$};
+    % Triangulo f
+    \begin{scope}[shift={(3.8,-1.25)}]
+        \coordinate (E1) at (0.85, 0);
+        \coordinate (E2) at (-0.425, 0.736);
+        \coordinate (E3) at (-0.425, -0.736);
+        \fill[navyaccent!12] (E1)--(E2)--(E3)--cycle;
+        \draw[line width=1.2pt] (E1)--(E2)--(E3)--cycle;
+        \fill (E1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill (E2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$3$};
+        \fill (E3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$2$};
+        \node[below=22pt, font=\scriptsize\color{graymuted}] at (0,0) {$f$};
+    \end{scope}
+    \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.3pt] (5.05,-1.25) -- (6.35,-1.25) node[midway, above=2pt, font=\scriptsize\bfseries] {$r$};
+    % Triangulo rf
+    \begin{scope}[shift={(7.6,-1.25)}]
+        \coordinate (F1) at (0.85, 0);
+        \coordinate (F2) at (-0.425, 0.736);
+        \coordinate (F3) at (-0.425, -0.736);
+        \fill[orangeacc!14] (F1)--(F2)--(F3)--cycle;
+        \draw[line width=1.2pt, color=orangeacc] (F1)--(F2)--(F3)--cycle;
+        \fill (F1) circle (1.7pt) node[right=1pt, font=\scriptsize\bfseries] {$2$};
+        \fill (F2) circle (1.7pt) node[above left=0pt, font=\scriptsize\bfseries] {$1$};
+        \fill (F3) circle (1.7pt) node[below left=0pt, font=\scriptsize\bfseries] {$3$};
+        \node[below=22pt, font=\scriptsize\bfseries, color=orangeacc] at (0,0) {$r f = f r^2$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+% =====================================================================
+\manualsection[3. Definición Formal de Grupo y Obstrucciones]{3. De las Acciones a los Axiomas: Definición Formal de Grupo y Obstrucciones}
+
+Al abstraer las cuatro reglas operativas de la Sección 1 y la composición asociativa de transformaciones, obtenemos la estructura algebraica fundamental que unifica tanto simetrías discretas de polígonos como multiplicaciones de matrices ortogonales.
+
+\begin{theorembox}{Definición 3.1 (Grupo, Orden y Conmutatividad)}
+Un \textbf{grupo} es un par $(G, \cdot)$ formado por un conjunto no vacío $G$ y una operación binaria $\cdot : G \times G \to G$ (escrita abreviadamente $gh \equiv g \cdot h$) que satisface los cuatro axiomas siguientes:
+\begin{enumerate}
+    \item \textbf{Cerradura:} Para todos $g, h \in G$, se cumple $gh \in G$.
+    \item \textbf{Asociatividad:} Para todos $g, h, k \in G$, se cumple $(gh)k = g(hk)$.
+    \item \textbf{Elemento neutro:} Existe $e \in G$ tal que $e g = g e = g$ para todo $g \in G$.
+    \item \textbf{Elemento inverso:} Para cada $g \in G$ existe $g^{-1} \in G$ tal que $g g^{-1} = g^{-1} g = e$.
+\end{enumerate}
+Si $G$ tiene un número finito de elementos, su cardinalidad \term{$|G|$} se denomina \textbf{orden del grupo}. El \term{orden de un elemento} $g \in G$, denotado $\operatorname{ord}(g)$, es el menor entero positivo $m \ge 1$ tal que $g^m = e$ (si existe). Un grupo es \textbf{abeliano} (o conmutativo) si $gh = hg$ para todo par $g, h \in G$; en caso contrario se denomina \textbf{no abeliano}.
+\end{theorembox}
+
+La asociatividad está garantizada automáticamente siempre que los elementos de $G$ representen transformaciones o funciones bajo composición: en efecto, $\bigl((f \circ g) \circ h\bigr)(x) = (f \circ g)(h(x)) = f(g(h(x))) = \bigl(f \circ (g \circ h)\bigr)(x)$. A partir de los cuatro axiomas se deducen de inmediato cuatro propiedades estructurales universales.
+
+\begin{theorembox}{Proposición 3.1 (Unicidad, Cancelación e Inversión de Productos)}
+En todo grupo $(G, \cdot)$ se cumplen las propiedades siguientes:
+\begin{enumerate}
+    \item \textbf{Unicidad del neutro:} Si $e$ y $e'$ satisfacen el axioma del elemento neutro, entonces $e = e e' = e'$.
+    \item \textbf{Unicidad del inverso:} Si $h_1$ y $h_2$ son inversos de $g$, entonces $h_1 = h_1 e = h_1(g h_2) = (h_1 g) h_2 = e h_2 = h_2$.
+    \item \textbf{Leyes de cancelación:} Para cualesquiera $a, x, y \in G$,
+    \[
+        ax = ay \implies x = y \qquad \text{y} \qquad xa = ya \implies x = y.
+    \]
+    \emph{Demostración:} Multiplicando por $a^{-1}$ por la izquierda en la primera igualdad: $a^{-1}(ax) = a^{-1}(ay) \implies (a^{-1}a)x = (a^{-1}a)y \implies ex = ey \implies x = y$. Análogamente por la derecha para la segunda.
+    \item \textbf{Ley de inversión de productos (calcetines y zapatos):} Para todos $g, h \in G$,
+    \[
+        \eqbox{(gh)^{-1} = h^{-1} g^{-1}.}
+    \]
+    \emph{Demostración:} Basta verificar que $(gh)(h^{-1}g^{-1}) = g(h h^{-1})g^{-1} = g e g^{-1} = g g^{-1} = e$, y análogamente $(h^{-1}g^{-1})(gh) = h^{-1}(g^{-1}g)h = e$. Por unicidad del inverso, $(gh)^{-1} = h^{-1}g^{-1}$.
+\end{enumerate}
+\end{theorembox}
+
+La ley $(gh)^{-1} = h^{-1}g^{-1}$ tiene una lectura operativa inmediata: para deshacer la secuencia «primero $h$, luego $g$», debemos deshacer primero el último paso ($g^{-1}$) y después el primero ($h^{-1}$). Asimismo, los axiomas de grupo permiten detectar de inmediato qué subcolecciones de simetrías forman una estructura cerrada y cuáles se rompen.
+
+\begin{examplebox}{Ejemplo 3.1: Obstrucción de Cerradura en las Reflexiones del Triángulo}
+Las seis simetrías del triángulo equilátero integran el \textbf{grupo diédrico $\Dih_3$} de orden $|\Dih_3| = 6$:
+\[
+    \Dih_3 = \{e,\; r,\; r^2,\; f,\; fr,\; fr^2\}.
+\]
+Consideremos tres subconjuntos distintos de $\Dih_3$:
+\begin{enumerate}
+    \item El conjunto de rotaciones $\Cyc_3 = \{e, r, r^2\}$ contiene a $e$, es cerrado bajo composición ($r \cdot r^2 = r^3 = e$) y cada giro tiene inverso dentro del conjunto ($r^{-1} = r^2$). Es un grupo abeliano de orden $3$.
+    \item El par $\{e, f\}$ cumple $f^2 = e$, contiene a $e$ y es cerrado: constituye una copia del grupo $\Cyc_2$ de orden $2$.
+    \item En cambio, consideremos exclusivamente el conjunto de las tres reflexiones $\mathcal{R} = \{f, fr, fr^2\}$. Este subconjunto \textbf{no es un grupo} por una doble obstrucción: primero, carece del elemento neutro $e$ (pues $e$ es una rotación de $0^\circ$, no una reflexión); segundo, falla la cerradura, ya que componer dos reflexiones distintas produce una rotación:
+    \[
+        f \cdot (f r) = (f^2) r = e r = r \notin \mathcal{R}, \qquad \det(F \cdot FR) = (-1)(-1) = +1.
+    \]
+\end{enumerate}
+\end{examplebox}
+
+% =====================================================================
+\manualsection[4. Generadores, Rango y Presentación de Dn]{4. Generadores, Rango, Relaciones y Presentación de $\Dih_3$ y $\Dih_4$}
+
+No fue necesario memorizar las seis transformaciones de $\Dih_3$ por separado: a partir de dos movimientos básicos ($r$ y $f$), toda la colección emergió mediante composiciones repetidas. Formalizamos esta idea de compresión algebraica.
+
+\begin{infobox}[orangeacc]{Definición 4.1 (Conjunto Generador y Rango de un Grupo)}
+Sea $G$ un grupo y $S \subseteq G$ un subconjunto. El conjunto generado por $S$, denotado \term{$\langle S \rangle$}, está formado por el neutro $e$ y todos los productos finitos (llamados \emph{palabras}) de elementos de $S$ y sus inversos $S^{-1}$. Decimos que $S$ \textbf{genera} a $G$ si $G = \langle S \rangle$.
+
+El \term{rango} de un grupo $G$ es la cardinalidad mínima de un subconjunto generador $S$ tal que $\langle S \rangle = G$.
+\end{infobox}
+
+¿Por qué necesitamos al menos dos generadores para describir las simetrías de un triángulo equilátero, a pesar de que podemos escribir todas ellas con $r$ y $f$? El teorema siguiente demuestra la obstrucción exacta que impide reducir el rango a $1$.
+
+\begin{theorembox}{Teorema 4.1 (Rango $1$ Implica Conmutatividad)}
+Si un grupo $G$ está generado por un solo elemento, $G = \langle a \rangle$ (grupo \textbf{cíclico}), entonces $G$ es necesariamente \textbf{abeliano}. En consecuencia, todo grupo no abeliano tiene $\operatorname{rango}(G) \ge 2$.
+
+\medskip
+\noindent\emph{Demostración:} Si $G = \langle a \rangle$, cualquier elemento de $G$ es una potencia entera $a^k$ con $k \in \Z$ (donde $a^0 = e$ y $a^{-m} = (a^{-1})^m$). Dados dos elementos arbitrarios $x = a^m$ e $y = a^k$ en $G$, se cumple:
+\[
+    x y = a^m a^k = a^{m+k} = a^{k+m} = a^k a^m = y x.
+\]
+Por tanto, $G$ es abeliano. Como en $\Dih_3$ hemos comprobado que $fr \neq rf$, es imposible que $\Dih_3$ esté generado por un solo elemento; dado que $\{r, f\}$ sí lo genera, concluimos que $\operatorname{rango}(\Dih_3) = 2$.
+\end{theorembox}
+
+Estudiemos ahora el \textbf{grupo diédrico $\Dih_n$} del polígono regular de $n$ lados (declarando explícitamente que en este programa $\Dih_n$ denota el grupo de \term{orden $|\Dih_n| = 2n$}). Para el caso $n = 4$, consideremos el cuadrado centrado en el origen con vértices:
+\[
+    V_1 = (1, 1), \qquad V_2 = (-1, 1), \qquad V_3 = (-1, -1), \qquad V_4 = (1, -1).
+\]
+A diferencia del triángulo equilátero —donde todo reordenamiento de los $3$ vértices era una simetría rígida ($|\Dih_3| = 6 = 3!$)—, para el cuadrado existen $4! = 24$ permutaciones posibles de los cuatro vértices, pero solo \textbf{ocho} conservan las distancias entre lados y diagonales. ¿Por qué exactamente ocho?
+\begin{enumerate}
+    \item El vértice $1$ puede enviarse a cualquiera de los $4$ vértices del cuadrado.
+    \item Como las distancias deben preservarse, el vecino $2$ (a distancia lado $2$ de $V_1$, no a distancia diagonal $2\sqrt{2}$) solo puede enviarse a uno de los \textbf{dos} vértices adyacentes a la imagen de $1$.
+    \item Una vez fijadas las imágenes de $1$ y $2$, los vértices $3$ y $4$ quedan rígidamente determinados. En total hay $4 \times 2 = 8$ simetrías ($8 < 24$): por ejemplo, intercambiar únicamente $1 \leftrightarrow 2$ dejando fijos $3$ y $4$ rompería la adyacencia entre $1$ y $4$, convirtiendo un lado en diagonal.
+\end{enumerate}
+
+Las $8$ simetrías de $\Dih_4$ se generan con la rotación antihoraria de $90^\circ$ y la reflexión respecto al eje horizontal $y = 0$:
+\[
+    r = R(90^\circ) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad f = F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
+\]
+Estas generan cuatro rotaciones $\{e, r, r^2, r^3\}$ ($\det = +1$) y cuatro reflexiones ($\det = -1$):
+\begin{align*}
+    f &= \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} \;(y=0), &
+    fr &= \begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix} \;(y=-x), \\
+    fr^2 &= \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \;(x=0), &
+    fr^3 &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} \;(y=x).
+\end{align*}
+Observa que en $\Dih_4$, tanto los cuatro giros como las cuatro reflexiones aparecen resumidos de forma compacta mediante la \term{presentación por generadores y relaciones} válida para todo polígono regular de $n \ge 3$ lados:
+\[
+    \eqbox{\Dih_n = \bigl\langle r, f \;\big|\; r^n = e,\;\; f^2 = e,\;\; r f = f r^{n-1} \bigr\rangle \qquad (|\Dih_n| = 2n).}
+\]
+La relación $r f = f r^{n-1}$ (equivalente a $f r = r^{n-1} f$ o $f r f = r^{-1}$) permite empujar cualquier $f$ hacia la izquierda y reducir toda palabra arbitraria a la \term{forma normal} $f^a r^b$ con $a \in \{0, 1\}$ y $0 \le b < n$. Además, como $r^{-1} = r^{n-1} = (fr)f$ se expresa usando únicamente dos reflexiones adyacentes, el par de espejos $\{f_1, f_2\} = \{f, fr\}$ (cuyos ejes forman un ángulo $\pi/n$) también genera todo $\Dih_n$.
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+    \coordinate (V1) at (1.5, 1.5);
+    \coordinate (V2) at (-1.5, 1.5);
+    \coordinate (V3) at (-1.5, -1.5);
+    \coordinate (V4) at (1.5, -1.5);
+
+    \fill[orangeacc!8] (V1) -- (V2) -- (V3) -- (V4) -- cycle;
+
+    % Ejes de reflexion bien extendidos y con etiquetas separadas
+    \draw[dashed, color=navyaccent, line width=1.0pt] (-2.35, 0) -- (2.35, 0) node[right, font=\footnotesize\bfseries] {$f\;(y=0)$};
+    \draw[dashed, color=navyaccent, line width=1.0pt] (0, -2.25) -- (0, 2.25) node[above, font=\footnotesize\bfseries] {$f r^2\;(x=0)$};
+    \draw[dashed, color=navyaccent!80!black, line width=1.0pt] (-2.05, -2.05) -- (2.05, 2.05) node[above right, font=\footnotesize\bfseries] {$f r^3\;(y=x)$};
+    \draw[dashed, color=navyaccent!80!black, line width=1.0pt] (2.05, -2.05) -- (-2.05, 2.05) node[above left, font=\footnotesize\bfseries] {$f r\;(y=-x)$};
+
+    % Borde del cuadrado
+    \draw[line width=1.5pt, color=blackmain] (V1) -- (V2) -- (V3) -- (V4) -- cycle;
+
+    % Vertices en coordenadas canonicas
+    \fill[blackmain] (V1) circle (2.4pt) node[right=4pt, font=\footnotesize\bfseries] {$V_1(1,1)$};
+    \fill[blackmain] (V2) circle (2.4pt) node[left=4pt, font=\footnotesize\bfseries] {$V_2(-1,1)$};
+    \fill[blackmain] (V3) circle (2.4pt) node[left=4pt, font=\footnotesize\bfseries] {$V_3(-1,-1)$};
+    \fill[blackmain] (V4) circle (2.4pt) node[right=4pt, font=\footnotesize\bfseries] {$V_4(1,-1)$};
+
+    % Arco de rotacion r = 90 grados
+    \draw[-{Stealth[length=2.4mm]}, color=orangeacc, line width=1.3pt] (0.72, 0.25) arc (19:71:0.76);
+    \node[color=orangeacc, font=\footnotesize\bfseries] at (0.72, 0.72) {$r$};
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Ejemplo 4.1: Reducción de Palabras a Forma Normal en $\Dih_4$}
+Simplifiquemos la palabra de siete pasos $w = r^2 f r^3 f r \in \Dih_4$ (aplicada de derecha a izquierda) usando únicamente $r^4 = e$, $f^2 = e$ y la regla de cruce $r^k f = f r^{-k}$:
+\begin{align*}
+    w &= r^2 f r^3 (f r) = r^2 f r^3 (r^3 f) \qquad \text{(pues $f r = r^{-1} f = r^3 f$)} \\
+      &= r^2 f r^6 f = r^2 f r^2 f \qquad\qquad\;\;\; \text{(pues $r^6 = r^4 r^2 = r^2$)} \\
+      &= r^2 (r^2 f) f = r^4 f^2 = e \cdot e = e.
+\end{align*}
+Esta secuencia aparentemente compleja de siete movimientos devuelve el cuadrado exactamente a su posición inicial.
+\end{examplebox}
+
+% =====================================================================
+\manualsection[5. Grafos de Cayley]{5. Cartografía Algebraica: Construcción Paso a Paso de Grafos de Cayley}
+
+Una lista de elementos o una tabla de multiplicar muestran resultados aislados, pero no revelan la arquitectura global de los caminos de un grupo. Para construir el mapa completo de un grupo a partir de sus generadores, comenzamos con un ejemplo de cuatro estados: un rectángulo no cuadrado que admite dos volteos, horizontal ($h$) y vertical ($v$), conmutativos ($hv = vh$, $h^2=v^2=e$). Su mapa de configuraciones coincide punto por punto con el mapa de dos interruptores independientes en una pared: el grupo de cuatro elementos de Klein $V_4 = \{e, h, v, hv\}$. Si borramos los dibujos particulares del rectángulo o de los interruptores y conservamos solo los nodos y las flechas de colores, obtenemos un \term{grafo de Cayley}.
+
+\begin{infobox}[orangeacc]{Definición 5.1 (Grafo de Cayley bajo Acción Izquierda)}
+Sea $G$ un grupo y $S \subseteq G$ un conjunto generador ($G = \langle S \rangle$). El \textbf{grafo de Cayley} $\operatorname{Cay}(G, S)$ se construye con las reglas siguientes:
+\begin{enumerate}
+    \item \textbf{Vértices:} Cada elemento $x \in G$ corresponde a un nodo único del grafo.
+    \item \textbf{Aristas dirigidas por acción izquierda:} Para cada nodo $x \in G$ y cada generador $g \in S$, dibujamos una flecha con el color asignado a $g$ desde el nodo $x$ hacia el nodo \termb{$g \cdot x$}:
+    \[
+        x \xrightarrow{\;\;g\;\;} g \cdot x.
+    \]
+    Así, partir desde $e$ siguiendo primero la flecha de $r$ y luego la de $f$ conduce exactamente a $f \cdot (r \cdot e) = f r$, en total coherencia con nuestra composición derecha-a-izquierda.
+    \item \textbf{Convención para involuciones:} Cuando un generador satisface $g^2 = e$ ($g = g^{-1}$, como una reflexión $f$), la flecha de ida $x \to f x$ y la de vuelta $f x \to f^2 x = x$ conectan el mismo par de nodos, por lo que se representan como una arista bidireccional en azul marino (\texttt{navyaccent}); las rotaciones de orden $n \ge 3$ se trazan como flechas dirigidas en naranja (\texttt{orangeacc}).
+\end{enumerate}
+\end{infobox}
+
+Construyamos paso a paso $\operatorname{Cay}(\Dih_3, \{r, f\})$ siguiendo estrictamente la acción izquierda $x \mapsto g \cdot x$:
+\begin{enumerate}
+    \item \textbf{Paso 1 (Órbita exterior de $r$):} Partimos de $e$ y aplicamos sucesivamente $r$ por la izquierda: $e \xrightarrow{r} r \xrightarrow{r} r^2 \xrightarrow{r} e$. Obtenemos un triángulo dirigido en sentido antihorario.
+    \item \textbf{Paso 2 (Salto radial por $f$):} Desde cada nodo del anillo exterior aplicamos $f$ por la izquierda: $e \leftrightarrow f$, $r \leftrightarrow fr$ y $r^2 \leftrightarrow fr^2$. Aparece un segundo nivel con los tres elementos que involucran reflexión.
+    \item \textbf{Paso 3 (Cierre del anillo interior bajo $r$):} ¿A dónde apunta la flecha naranja $r$ desde $f$, $fr$ y $fr^2$? Calculamos aplicando $r$ por la izquierda y usando $rf = fr^2$:
+    \[
+        r \cdot f = f r^2, \qquad r \cdot (f r^2) = (r f) r^2 = (f r^2) r^2 = f r^4 = f r, \qquad r \cdot (f r) = (r f) r = f r^3 = f.
+    \]
+    Por tanto, el anillo interior cierra en el ciclo $f \xrightarrow{r} fr^2 \xrightarrow{r} fr \xrightarrow{r} f$, cuyo sentido es \textbf{horario (opuesto al anillo exterior)}. Geométricamente, voltear el triángulo con $f$ equivale a mirarlo desde su cara posterior: un giro que era antihorario al frente se percibe horario desde atrás.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Panel (a): Paso 1
+    \begin{scope}[xshift=-5.1cm]
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (e1) at (90:1.78) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r1) at (210:1.78) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r21) at (330:1.78) {$r^2$};
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (e1) to[bend right=18] node[left=1pt, font=\scriptsize\bfseries] {$r$} (r1);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r1) to[bend right=18] node[below=2pt, font=\scriptsize\bfseries] {$r$} (r21);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r21) to[bend right=18] node[right=1pt, font=\scriptsize\bfseries] {$r$} (e1);
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.15) {(a) Anillo exterior $\Cyc_3$\\[-1pt]\scriptsize\color{graymuted}Giro antihorario $x \mapsto r\cdot x$};
+    \end{scope}
+
+    % Panel (b): Paso 2
+    \begin{scope}[xshift=0cm]
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (e2) at (90:1.78) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r2) at (210:1.78) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r22) at (330:1.78) {$r^2$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (f2) at (90:0.62) {$f$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2) at (210:0.62) {$fr$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (fr22) at (330:0.62) {$fr^2$};
+
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (e2) to[bend right=18] (r2);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r2) to[bend right=18] (r22);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r22) to[bend right=18] (e2);
+
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (e2) -- (f2) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (r2) -- (fr2) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (r22) -- (fr22) node[midway, fill=creambg, inner sep=1pt, font=\tiny\bfseries] {$f$};
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.15) {(b) Ramas radiales $x \mapsto f\cdot x$\\[-1pt]\scriptsize\color{graymuted}Aristas bidireccionales};
+    \end{scope}
+
+    % Panel (c): Grafo completo
+    \begin{scope}[xshift=5.1cm]
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (e3) at (90:1.78) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r3) at (210:1.78) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (r23) at (330:1.78) {$r^2$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (f3) at (90:0.62) {$f$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (fr3) at (210:0.62) {$fr$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=20pt, inner sep=1pt, font=\scriptsize\bfseries] (fr23) at (330:0.62) {$fr^2$};
+
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (e3) to[bend right=18] (r3);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r3) to[bend right=18] (r23);
+        \draw[-{Stealth[length=2.2mm]}, color=orangeacc, line width=1.4pt] (r23) to[bend right=18] (e3);
+
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (e3) -- (f3);
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (r3) -- (fr3);
+        \draw[{Stealth[length=1.9mm]}-{Stealth[length=1.9mm]}, color=navyaccent, line width=1.2pt] (r23) -- (fr23);
+
+        % Ciclo interior horario: f -> fr2 -> fr -> f
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.3pt] (f3) -- (fr23);
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.3pt] (fr23) -- (fr3);
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.3pt] (fr3) -- (f3);
+
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.15) {(c) $\operatorname{Cay}(\Dih_3, \{r, f\})$ completo\\[-1pt]\scriptsize\color{graymuted}Anillo interior horario};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Todo grafo de Cayley codifica propiedades algebraicas en propiedades geométricas visibles a simple vista:
+\begin{itemize}
+    \item \textbf{Regularidad y homogeneidad:} De todo vértice entra y sale exactamente una flecha por cada generador. Si borráramos las etiquetas de los nodos, todos los vértices lucen estructuralmente equivalentes (\emph{transitividad de vértices}): no existe ningún centro privilegiado.
+    \item \textbf{Relaciones como lazos cerrados:} Recorrer cualquier camino cerrado que regresa a su vértice de partida equivale a una palabra igual a la identidad ($w = e$). Por ejemplo, en $\operatorname{Cay}(\Dih_3, \{r,f\})$, el cuadrilátero $e \xrightarrow{r} r \xrightarrow{f} fr \xrightarrow{r} f \xrightarrow{f} e$ ilustra visualmente la identidad $(fr)^2 = f r f r = e$.
+    \item \textbf{Elección de generadores:} Un mismo grupo posee diferentes grafos de Cayley según qué conjunto generador $S$ elijamos. En $\Dih_4$, escoger $\{r, f\}$ produce dos cuadrados concéntricos con orientaciones opuestas, mientras que escoger dos reflexiones adyacentes $\{f_1, f_2\} = \{f, fr\}$ despliega un octágono alternado de aristas bidireccionales.
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+    % Panel (a): V4 vs C4
+    \begin{scope}[xshift=-5.6cm]
+        % V4 arriba
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (ve) at (-0.95, 1.55) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (vh) at (0.95, 1.55) {$h$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (vv) at (-0.95, 0.25) {$v$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (vhv) at (0.95, 0.25) {$hv$};
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.2pt] (ve) -- (vh) node[midway, above=1pt, font=\tiny\bfseries] {$h$};
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.2pt] (vv) -- (vhv) node[midway, below=1pt, font=\tiny\bfseries] {$h$};
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (ve) -- (vv) node[midway, left=1pt, font=\tiny\bfseries] {$v$};
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (vh) -- (vhv) node[midway, right=1pt, font=\tiny\bfseries] {$v$};
+
+        % C4 abajo
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (c0) at (-0.95, -0.7) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (c1) at (-0.95, -1.75) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (c2) at (0.95, -1.75) {$r^2$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (c3) at (0.95, -0.7) {$r^3$};
+        \draw[-{Stealth[length=2mm]}, color=orangeacc, line width=1.2pt] (c0) -- (c1);
+        \draw[-{Stealth[length=2mm]}, color=orangeacc, line width=1.2pt] (c1) -- (c2);
+        \draw[-{Stealth[length=2mm]}, color=orangeacc, line width=1.2pt] (c2) -- (c3);
+        \draw[-{Stealth[length=2mm]}, color=orangeacc, line width=1.2pt] (c3) -- (c0);
+
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.55) {(a) $V_4$ vs. $\Cyc_4$\\[-1pt]\scriptsize\color{graymuted}Orden $4$, distinta estructura};
+    \end{scope}
+
+    % Panel (b): Cay(D4, {r, f})
+    \begin{scope}[xshift=0cm]
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (e) at (1.55, 1.55) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (r1) at (-1.55, 1.55) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (r2) at (-1.55, -1.55) {$r^2$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (r3) at (1.55, -1.55) {$r^3$};
+
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (f) at (0.72, 0.72) {$f$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (fr1) at (-0.72, 0.72) {$fr$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2) at (-0.72, -0.72) {$fr^2$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (fr3) at (0.72, -0.72) {$fr^3$};
+
+        % Exterior antihorario
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (e) -- (r1);
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (r1) -- (r2);
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (r2) -- (r3);
+        \draw[-{Stealth[length=2.1mm]}, color=orangeacc, line width=1.35pt] (r3) -- (e);
+
+        % Radial f
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (e) -- (f);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (r1) -- (fr1);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (r2) -- (fr2);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.2pt] (r3) -- (fr3);
+
+        % Interior horario: f -> fr3 -> fr2 -> fr -> f
+        \draw[-{Stealth[length=2.0mm]}, color=orangeacc, line width=1.25pt] (f) -- (fr3);
+        \draw[-{Stealth[length=2.0mm]}, color=orangeacc, line width=1.25pt] (fr3) -- (fr2);
+        \draw[-{Stealth[length=2.0mm]}, color=orangeacc, line width=1.25pt] (fr2) -- (fr1);
+        \draw[-{Stealth[length=2.0mm]}, color=orangeacc, line width=1.25pt] (fr1) -- (f);
+
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.55) {(b) $\operatorname{Cay}(\Dih_4, \{r, f\})$\\[-1pt]\scriptsize\color{graymuted}Cuadrados opuestos};
+    \end{scope}
+
+    % Panel (c): Cay(D4, {f1, f2}) octagono
+    \begin{scope}[xshift=5.6cm]
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p0) at (90:1.65) {$e$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p1) at (45:1.65) {$f_1$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p2) at (0:1.65) {$r^3$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p3) at (-45:1.65) {$fr^3$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p4) at (-90:1.65) {$r^2$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p5) at (-135:1.65) {$fr^2$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p6) at (180:1.65) {$r$};
+        \node[circle, draw=navyaccent, fill=orangebg, thick, minimum size=19pt, inner sep=1pt, font=\scriptsize\bfseries] (p7) at (135:1.65) {$f_2$};
+
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.3pt] (p0) -- (p1);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.3pt] (p2) -- (p3);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.3pt] (p4) -- (p5);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=navyaccent, line width=1.3pt] (p6) -- (p7);
+
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.3pt] (p0) -- (p7);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.3pt] (p6) -- (p5);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.3pt] (p4) -- (p3);
+        \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, color=orangeacc, line width=1.3pt] (p2) -- (p1);
+
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.55) {(c) $\operatorname{Cay}(\Dih_4, \{f_1, f_2\})$\\[-1pt]\scriptsize\color{graymuted}$f_1=f$ (azul), $f_2=fr$ (naranja)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{intuitionbox}{Verificación de las Aristas en $\operatorname{Cay}(\Dih_4, \{f_1, f_2\})$}
+Comprobemos el panel (c) usando nuestra composición derecha-a-izquierda con $f_1 = f$ y $f_2 = fr$:
+\begin{align*}
+    f_1 \cdot e &= f = f_1, & f_2 \cdot f_1 &= (fr)f = f(rf) = f(fr^3) = r^3, \\
+    f_1 \cdot r^3 &= fr^3, & f_2 \cdot (fr^3) &= (fr)(fr^3) = f(rf)r^3 = f(fr^3)r^3 = r^6 = r^2, \\
+    f_1 \cdot r^2 &= fr^2, & f_2 \cdot (fr^2) &= (fr)(fr^2) = f(rf)r^2 = f(fr^3)r^2 = r^5 = r, \\
+    f_1 \cdot r &= fr = f_2, & f_2 \cdot f_2 &= (fr)^2 = e.
+\end{align*}
+En el octágono del panel (c), la alternancia de aristas $f_1$ (azul) y $f_2$ (naranja) recorre exactamente el ciclo:
+\[
+    e \xleftrightarrow{f_1} f \xleftrightarrow{f_2} r^3 \xleftrightarrow{f_1} fr^3 \xleftrightarrow{f_2} r^2 \xleftrightarrow{f_1} fr^2 \xleftrightarrow{f_2} r \xleftrightarrow{f_1} fr \xleftrightarrow{f_2} e.
+\]
+Esta comprobación ilustra un principio fundamental de la lectura visual de grafos de Cayley:
+\begin{itemize}
+    \item En un grupo abeliano como $V_4$, recorrer $h$ y luego $v$ cierra un paralelogramo idéntico al de recorrer $v$ y luego $h$ ($h v = v h$).
+    \item En un grupo no abeliano como $\Dih_4$, el paralelogramo conmutativo se rompe: $f_2 f_1 = r^3 \neq r = f_1 f_2$, por lo que las dos reflexiones no cierran un cuadrado de $4$ nodos sino un octágono de $8$ nodos gobernado por $(f_2 f_1)^4 = e$.
+\end{itemize}
+\end{intuitionbox}
+
+\end{document}

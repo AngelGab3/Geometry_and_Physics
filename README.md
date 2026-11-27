@@ -97,26 +97,29 @@ El avance está regido por **dominio conceptual** y no por calendarios escolares
 
 ## Estado Actual de Módulos en el Repositorio
 
-La estructura de directorios en `Modulo_00` a `Modulo_04` alberga el desarrollo de los bloques de cálculo geométrico, formas diferenciales y mecánica simpléctica (`S07–S22` y `S31–S36` en el `ROADMAP_MAESTRO.md`), manteniendo exactamente 2 niveles de profundidad para los estilos compartidos en `Common/`:
+La estructura de directorios en `Modulo_00` a `Modulo_06` alberga el desarrollo de la **Etapa I** (`S01–S36` en el `ROADMAP_MAESTRO.md`), manteniendo exactamente 2 niveles de profundidad para los estilos compartidos en `Common/`:
 
-| Módulo | Semana | Posición Roadmap | Tema Central | Carpeta | Estado |
+| Módulo | Sesión / Semana | Posición Roadmap | Tema Central | Carpeta | Estado |
 | :--- | :---: | :---: | :--- | :--- | :---: |
-| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `01` | `S07` | Geometría de Vectores, Proyecciones, Rectas y Planos | [`Semana_01`](Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos) | Publicado |
-| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `02` | `S08` | Notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$ y Determinantes | [`Semana_02`](Modulo_00_Arsenal_Indicial/Semana_02_Einstein_Kronecker_LeviCivita) | Publicado |
-| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `03` | `S09` | El Grupo de Rotaciones $SO(2)$, $SO(3)$ y Traslaciones | [`Semana_03`](Modulo_00_Arsenal_Indicial/Semana_03_Rotaciones_SO2_SO3_Traslaciones) | Publicado |
-| [**Módulo 00**](Modulo_00_Arsenal_Indicial/README.md) | `04` | `S10` | Matrices Jacobianas, Coordenadas Curvas y Métrica $g_{ij}$ | [`Semana_04`](Modulo_00_Arsenal_Indicial/Semana_04_Jacobianas_Curvilineas_Metrica) | Publicado |
-| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `05` | `S13` | Puntos, Coordenadas y Vectores como Derivaciones | [`Semana_05`](Modulo_01_Geometria_Visual_Rn/Semana_05_Puntos_Coordenadas_Vectores) | Publicado |
-| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `06` | `S14` | Covectores, 1-Formas como Láminas e Isomorfismos Musicales | [`Semana_06`](Modulo_01_Geometria_Visual_Rn/Semana_06_Covectores_1Formas_Laminas) | En preparación |
-| [**Módulo 01**](Modulo_01_Geometria_Visual_Rn/README.md) | `07` | `S15` | Álgebra Exterior: El Producto Cuña ($\wedge$) y Áreas Orientadas | [`Semana_07`](Modulo_01_Geometria_Visual_Rn/Semana_07_Wedge_Areas_Orientadas) | En preparación |
-| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `08` | `S16` | Derivada Exterior $d$: Densidad de Circulación | [`Semana_08`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_08_Derivada_Exterior_Circulacion) | En preparación |
-| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `09` | `S17` | Nilpotencia $d^2=0$, Lema de Poincaré y Topología I | [`Semana_09`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_09_Nilpotencia_Poincare_Topologia) | En preparación |
-| [**Módulo 02**](Modulo_02_Calculo_Cartan_Topologia_I/README.md) | `10` | `S19` | Contracción Interior ($\iota_X$) y Marcos Móviles | [`Semana_10`](Modulo_02_Calculo_Cartan_Topologia_I/Semana_10_Contraccion_Marcos_Moviles) | En preparación |
-| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `11` | `S20` | Integración de Formas y Estrella de Hodge ($\star$) | [`Semana_11`](Modulo_03_Integracion_Stokes_Variedades/Semana_11_Hodge_Integracion_Formas) | En preparación |
-| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `12` | `S21` | Teorema Generalizado de Stokes y Topología II | [`Semana_12`](Modulo_03_Integracion_Stokes_Variedades/Semana_12_Stokes_Celdas_Topologia_II) | En preparación |
-| [**Módulo 03**](Modulo_03_Integracion_Stokes_Variedades/README.md) | `13` | `S31` | Espacios de Configuración ($Q$) y Fibrado Tangente $TQ$ | [`Semana_13`](Modulo_03_Integracion_Stokes_Variedades/Semana_13_Espacios_Configuracion_TQ) | En preparación |
-| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `14` | `S32` | Cotangente $T^*Q$, Forma de Liouville $\theta$ y Simpléctica $\omega$ | [`Semana_14`](Modulo_04_Mecanica_Simplectica/Semana_14_Cotangente_Liouville_FormaSimplectica) | En preparación |
-| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `15` | `S33–S34` | Dinámica Hamiltoniana, Corchetes de Poisson y Teorema de Liouville | [`Semana_15`](Modulo_04_Mecanica_Simplectica/Semana_15_Hamilton_Poisson_Liouville) | En preparación |
-| [**Módulo 04**](Modulo_04_Mecanica_Simplectica/README.md) | `16` | `S35–S36` | Poincaré-Cartan, Toros Invariantes de Arnold y Fases Geométricas | [`Semana_16`](Modulo_04_Mecanica_Simplectica/Semana_16_PoincareCartan_Toros_Futuro) | En preparación |
+| [**Módulo 00**](Modulo_00_Grupos_Visuales/README.md) | `01` | `S01` | Simetría, Generadores y Grafos de Cayley | [`Sesion_01`](Modulo_00_Grupos_Visuales/Sesion_01_Simetria_Generadores_Cayley) | Publicado |
+| [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `01` | `S07` | Geometría de Vectores, Proyecciones, Rectas y Planos | [`Semana_01`](Modulo_01_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos) | Publicado |
+| [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `02` | `S08` | Notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$ y Determinantes | [`Semana_02`](Modulo_01_Arsenal_Indicial/Semana_02_Einstein_Kronecker_LeviCivita) | Publicado |
+| [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `03` | `S09` | El Grupo de Rotaciones $SO(2)$, $SO(3)$ y Traslaciones | [`Semana_03`](Modulo_01_Arsenal_Indicial/Semana_03_Rotaciones_SO2_SO3_Traslaciones) | Publicado |
+| [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `04` | `S10` | Matrices Jacobianas, Coordenadas Curvas y Métrica $g_{ij}$ | [`Semana_04`](Modulo_01_Arsenal_Indicial/Semana_04_Jacobianas_Curvilineas_Metrica) | Publicado |
+| [**Módulo 02**](Modulo_02_Formas_Diferenciales_Rn/README.md) | `05` | `S13` | Puntos, Coordenadas y Vectores como Derivaciones | [`Semana_05`](Modulo_02_Formas_Diferenciales_Rn/Semana_05_Puntos_Coordenadas_Vectores) | Publicado |
+| [**Módulo 02**](Modulo_02_Formas_Diferenciales_Rn/README.md) | `06` | `S14` | Covectores, 1-Formas como Láminas e Isomorfismos Musicales | [`Semana_06`](Modulo_02_Formas_Diferenciales_Rn/Semana_06_Covectores_1Formas_Laminas) | En preparación |
+| [**Módulo 02**](Modulo_02_Formas_Diferenciales_Rn/README.md) | `07` | `S15` | Álgebra Exterior: El Producto Cuña ($\wedge$) y Áreas Orientadas | [`Semana_07`](Modulo_02_Formas_Diferenciales_Rn/Semana_07_Wedge_Areas_Orientadas) | En preparación |
+| [**Módulo 02**](Modulo_02_Formas_Diferenciales_Rn/README.md) | `08` | `S16` | Derivada Exterior $d$: Densidad de Circulación | [`Semana_08`](Modulo_02_Formas_Diferenciales_Rn/Semana_08_Derivada_Exterior_Circulacion) | En preparación |
+| [**Módulo 02**](Modulo_02_Formas_Diferenciales_Rn/README.md) | `09` | `S17` | Nilpotencia $d^2=0$, Lema de Poincaré y Topología I | [`Semana_09`](Modulo_02_Formas_Diferenciales_Rn/Semana_09_Nilpotencia_Poincare_Topologia) | En preparación |
+| [**Módulo 03**](Modulo_03_Hodge_Marcos_Stokes/README.md) | `10` | `S19` | Contracción Interior ($\iota_X$) y Marcos Móviles | [`Semana_10`](Modulo_03_Hodge_Marcos_Stokes/Semana_10_Contraccion_Marcos_Moviles) | En preparación |
+| [**Módulo 03**](Modulo_03_Hodge_Marcos_Stokes/README.md) | `11` | `S20` | Integración de Formas y Estrella de Hodge ($\star$) | [`Semana_11`](Modulo_03_Hodge_Marcos_Stokes/Semana_11_Hodge_Integracion_Formas) | En preparación |
+| [**Módulo 03**](Modulo_03_Hodge_Marcos_Stokes/README.md) | `12` | `S21` | Teorema Generalizado de Stokes y Topología II | [`Semana_12`](Modulo_03_Hodge_Marcos_Stokes/Semana_12_Stokes_Celdas_Topologia_II) | En preparación |
+| [**Módulo 04**](Modulo_04_Geometria_Compleja/README.md) | `—` | `S23–S26` | Geometría Compleja, *Amplitwist*, Cauchy por Stokes y Residuos | [`Modulo_04`](Modulo_04_Geometria_Compleja) | En preparación |
+| [**Módulo 05**](Modulo_05_Electromagnetismo_PreMetrico/README.md) | `—` | `S27–S30` | Electromagnetismo Intrínseco Pre-Métrico | [`Modulo_05`](Modulo_05_Electromagnetismo_PreMetrico) | En preparación |
+| [**Módulo 06**](Modulo_06_Mecanica_Simplectica/README.md) | `13` | `S31` | Espacios de Configuración ($Q$) y Fibrado Tangente $TQ$ | [`Semana_13`](Modulo_06_Mecanica_Simplectica/Semana_13_Espacios_Configuracion_TQ) | En preparación |
+| [**Módulo 06**](Modulo_06_Mecanica_Simplectica/README.md) | `14` | `S32` | Cotangente $T^*Q$, Forma de Liouville $\theta$ y Simpléctica $\omega$ | [`Semana_14`](Modulo_06_Mecanica_Simplectica/Semana_14_Cotangente_Liouville_FormaSimplectica) | En preparación |
+| [**Módulo 06**](Modulo_06_Mecanica_Simplectica/README.md) | `15` | `S33–S34` | Dinámica Hamiltoniana, Corchetes de Poisson y Teorema de Liouville | [`Semana_15`](Modulo_06_Mecanica_Simplectica/Semana_15_Hamilton_Poisson_Liouville) | En preparación |
+| [**Módulo 06**](Modulo_06_Mecanica_Simplectica/README.md) | `16` | `S35–S36` | Poincaré-Cartan, Toros Invariantes de Arnold y Fases Geométricas | [`Semana_16`](Modulo_06_Mecanica_Simplectica/Semana_16_PoincareCartan_Toros_Futuro) | En preparación |
 
 ---
 
@@ -153,7 +156,7 @@ Geometry_and_Physics/
 │   ├── course_slides.sty
 │   ├── lab_style.py
 │   └── templates/
-└── Modulo_00 .. Modulo_04/           # Carpetas semanales (Lectura, Slides, Tarea, Lab)
+└── Modulo_00 .. Modulo_06/           # Carpetas por sesión/semana (Lectura, Slides, Tarea, Lab)
 ```
 
 ### Componentes en `Common/`
@@ -175,7 +178,7 @@ Cada documento LaTeX debe compilarse en **doble pasada** desde su carpeta semana
 git clone https://github.com/AngelGab3/Geometry_and_Physics.git
 
 # 2. Compilar lectura, diapositivas y tarea de una sesión
-cd Modulo_00_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos
+cd Modulo_00_Grupos_Visuales/Sesion_01_Simetria_Generadores_Cayley
 pdflatex Lectura_01.tex && pdflatex Lectura_01.tex
 pdflatex Slides_01.tex && pdflatex Slides_01.tex
 pdflatex Tarea_01.tex && pdflatex Tarea_01.tex

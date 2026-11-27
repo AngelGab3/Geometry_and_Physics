@@ -1,6 +1,6 @@
-# MÓDULO 3: Integración, Stokes y Variedades Físicas
-**Duración:** Semanas 11 a 13 (Semanas 11 a 13)  
-**Objetivo Pedagógico:** Integrar formas sobre variedades sin depender de vectores normales artificiales $\hat{n}$. Demostrar visualmente el Teorema Generalizado de Stokes mediante la cancelación telescópica de celdas internas de Bachman. Comprender por qué la física exige variedades suaves y asimilar el principio fundamental de José & Saletan: las posiciones viven en $Q$, pero las velocidades habitan en el fibrado tangente $TQ$.
+# MÓDULO 03: Marcos Móviles, Estrella de Hodge $\star$ y Teorema Generalizado de Stokes
+**Sesiones en `ROADMAP_MAESTRO.md`:** `S19` a `S22` (`Semana_10` a `Semana_12`, más bilingüismo Cartan $\leftrightarrow$ cálculo vectorial clásico `S22`).
+**Objetivo Pedagógico:** Aplicar los marcos móviles de O'Neill y la contracción interior $\iota_X$, integrar formas sobre variedades sin depender de vectores normales artificiales $\hat{n}$ mediante $\star$, y demostrar visualmente el Teorema Generalizado de Stokes mediante la cancelación telescópica de celdas internas de Bachman.
 
 ---
 
@@ -55,6 +55,6 @@
 
 | Semana | Tema | Lectura | Slides | Tarea | Estado |
 | :---: | :--- | :---: | :---: | :---: | :---: |
-| **11** | Integración y Estrella de Hodge ($\star$) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
-| **12** | Teorema Generalizado de Stokes y Topología II | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
-| **13** | Espacios de Configuración ($Q$) y Fibrado $TQ$ | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola |
+| **10** | [Contracción ($\iota_X$) y Marcos Móviles de Cartan](Semana_10_Contraccion_Marcos_Moviles/) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S19`) |
+| **11** | Integración y Estrella de Hodge ($\star$) | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S20`) |
+| **12** | Teorema Generalizado de Stokes y Topología II | ⏳ Pendiente | ⏳ Pendiente | ⏳ Pendiente | En cola (`S21`) |

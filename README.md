@@ -102,6 +102,7 @@ La estructura de directorios en `Modulo_00` a `Modulo_06` alberga el desarrollo 
 | Módulo | Sesión / Semana | Posición Roadmap | Tema Central | Carpeta | Estado |
 | :--- | :---: | :---: | :--- | :--- | :---: |
 | [**Módulo 00**](Modulo_00_Grupos_Visuales/README.md) | `01` | `S01` | Simetría, Generadores y Grafos de Cayley | [`Sesion_01`](Modulo_00_Grupos_Visuales/Sesion_01_Simetria_Generadores_Cayley) | Publicado |
+| [**Módulo 00**](Modulo_00_Grupos_Visuales/README.md) | `02` | `S02` | Grupos Cíclicos $C_n$, $S_n$ y Paridad | [`Sesion_02`](Modulo_00_Grupos_Visuales/Sesion_02_Ciclicos_Permutaciones_Paridad) | Publicado |
 | [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `01` | `S07` | Geometría de Vectores, Proyecciones, Rectas y Planos | [`Semana_01`](Modulo_01_Arsenal_Indicial/Semana_01_Geometria_Vectores_Rectas_Planos) | Publicado |
 | [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `02` | `S08` | Notación de Einstein, $\delta_{ij}$, Levi-Civita $\epsilon_{ijk}$ y Determinantes | [`Semana_02`](Modulo_01_Arsenal_Indicial/Semana_02_Einstein_Kronecker_LeviCivita) | Publicado |
 | [**Módulo 01**](Modulo_01_Arsenal_Indicial/README.md) | `03` | `S09` | El Grupo de Rotaciones $SO(2)$, $SO(3)$ y Traslaciones | [`Semana_03`](Modulo_01_Arsenal_Indicial/Semana_03_Rotaciones_SO2_SO3_Traslaciones) | Publicado |

@@ -20,4 +20,5 @@
 | Sesión | Tema | Lectura | Slides | Tarea | Lab | Estado |
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | **S01** | [Simetría, Generadores y Grafos de Cayley](Sesion_01_Simetria_Generadores_Cayley/) | `Lectura_01.pdf` | `Slides_01.pdf` | `Tarea_01.pdf` | `Lab_01.ipynb` | Publicado |
-| **S02–S06** | Grupos cíclicos, $S_n$, cocientes, isomorfismos y $\mathbb{C}$ | Pendiente | Pendiente | Pendiente | Pendiente | En cola |
+| **S02** | [Grupos Cíclicos $C_n$, $S_n$ y Paridad](Sesion_02_Ciclicos_Permutaciones_Paridad/) | `Lectura_02.pdf` | `Slides_02.pdf` | `Tarea_02.pdf` | `Lab_02.ipynb` | Publicado |
+| **S03–S06** | Subgrupos, Lagrange, cocientes, isomorfismos y $\mathbb{C}$ | Pendiente | Pendiente | Pendiente | Pendiente | En cola |

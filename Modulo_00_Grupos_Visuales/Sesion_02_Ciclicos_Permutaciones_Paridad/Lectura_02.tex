@@ -1,0 +1,583 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+\usepackage{array}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\color{blackmain}
+
+\lectureheader{MÓDULO 00}{SESIÓN 02}{Grupos Cíclicos $\Cyc_n$, Permutaciones $\Sym_n$ y Paridad}{De las tablas de Cayley y los polígonos estrellados a los ciclos disjuntos, el signo $\sgn$ y el grupo alternante $\Alt_n$}
+
+% =====================================================================
+\manualsection[1. Tablas de Cayley y Subgrupos]{1. Tablas de Cayley y el Criterio de Subgrupo: ¿Por qué las Rotaciones Cierran y las Reflexiones Solas No?}
+
+En la sesión anterior cartografiamos las simetrías de un sistema mediante su grafo de Cayley: cada vértice representaba un estado del grupo y cada flecha de color mostraba la acción de un generador. Ese mapa visual es excelente para navegar caminos largos, pero cuando queremos inspeccionar de un vistazo \emph{todos} los productos posibles $g \cdot h$ entre elementos arbitrarios $g, h \in G$, o detectar si un subconjunto de movimientos forma por sí solo un sistema autónomo, conviene disponer la ley de composición en una cuadrícula bidimensional.
+
+\begin{intuitionbox}{Convención de Lectura en una Tabla de Cayley}
+Fijada una ordenación $(g_1, g_2, \dots, g_m)$ de los elementos de un grupo finito $G$, su \term{tabla de Cayley} (o tabla de multiplicación) es la matriz $m \times m$ cuya celda en la \textbf{fila $g_i$} y la \textbf{columna $g_j$} contiene el producto $\eqbox{g_i \cdot g_j}$ evaluado de derecha a izquierda (primero actúa $g_j$, luego $g_i$).
+\end{intuitionbox}
+
+Cuando coloreamos cada elemento de la tabla con un matiz distinto, emergen dos leyes estructurales inmediatas:
+\begin{enumerate}
+    \item \textbf{Propiedad de cuadrado latino:} En ninguna fila y en ninguna columna puede repetirse un elemento, y todos los elementos de $G$ aparecen exactamente una vez en cada línea. En efecto, si en la fila de $g$ coincidieran dos columnas $h_1$ y $h_2$, tendríamos $g h_1 = g h_2$; multiplicando por $g^{-1}$ a la izquierda se cancela $g$ y resulta $h_1 = h_2$. Análogamente, en la columna de $h$, la igualdad $g_1 h = g_2 h$ implica $g_1 = g_2$ al cancelar $h$ por la derecha. Y dado un blanco cualquiera $y \in G$, las soluciones únicas $x = g^{-1}y$ y $z = yh^{-1}$ garantizan que $y$ figura en toda fila y toda columna.
+    \item \textbf{Simetría diagonal y conmutatividad:} La entrada $(g_i, g_j)$ coincide con su reflejada respecto a la diagonal principal $(g_j, g_i)$ si y solo si $g_i g_j = g_j g_i$. Por consiguiente, un grupo finito $G$ es \termb{abeliano} si y solo si su tabla de Cayley es simétrica respecto a la diagonal principal.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Panel izquierdo: C3 (orden 3)
+    \begin{scope}[xshift=-4.5cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (1.5, 2.35) {Tabla de Cayley de $\Cyc_3$};
+        % Encabezados columnas y filas
+        \node[font=\scriptsize\bfseries, color=graymuted] at (-0.45, 1.5) {$\cdot$};
+        \foreach \lbl [count=\k from 0] in {$e$, $r$, $r^2$} {
+            \node[font=\scriptsize\bfseries] at (\k*0.95+0.475, 1.5) {\lbl};
+            \node[font=\scriptsize\bfseries] at (-0.45, 1.0 - \k*0.75) {\lbl};
+        }
+        \foreach \r/\c/\txt in {
+            0/0/$e$, 0/1/$r$, 0/2/$r^2$,
+            1/0/$r$, 1/1/$r^2$, 1/2/$e$,
+            2/0/$r^2$, 2/1/$e$, 2/2/$r$
+        } {
+            \ifnum\r=0 \ifnum\c=0 \fill[orangebg] (\c*0.95, 0.625-\r*0.75) rectangle (\c*0.95+0.95, 1.375-\r*0.75); \fi\fi
+        }
+        % Fondo diagonal sutil antes de las etiquetas
+        \fill[orangebg] (0, 0.625) rectangle (0.95, 1.375);
+        \fill[orangeacc!22] (0.95, 0.625) rectangle (1.90, 1.375);
+        \fill[orangeacc!42] (1.90, 0.625) rectangle (2.85, 1.375);
+        \fill[orangeacc!22] (0, -0.125) rectangle (0.95, 0.625);
+        \fill[orangeacc!42] (0.95, -0.125) rectangle (1.90, 0.625);
+        \fill[orangebg] (1.90, -0.125) rectangle (2.85, 0.625);
+        \fill[orangeacc!42] (0, -0.875) rectangle (0.95, -0.125);
+        \fill[orangebg] (0.95, -0.875) rectangle (1.90, -0.125);
+        \fill[orangeacc!22] (1.90, -0.875) rectangle (2.85, -0.125);
+        \draw[dashed, navyaccent!55, thick] (0, 1.375) -- (2.85, -0.875);
+        % Etiquetas con fondo limpio sobre la diagonal
+        \node[font=\scriptsize, fill=orangebg, inner sep=1pt] at (0.475, 1.0) {$e$};
+        \node[font=\scriptsize] at (1.425, 1.0) {$r$};
+        \node[font=\scriptsize] at (2.375, 1.0) {$r^2$};
+        \node[font=\scriptsize] at (0.475, 0.25) {$r$};
+        \node[font=\scriptsize, fill=orangeacc!42, inner sep=1pt] at (1.425, 0.25) {$r^2$};
+        \node[font=\scriptsize] at (2.375, 0.25) {$e$};
+        \node[font=\scriptsize] at (0.475, -0.5) {$r^2$};
+        \node[font=\scriptsize] at (1.425, -0.5) {$e$};
+        \node[font=\scriptsize, fill=orangeacc!22, inner sep=1pt] at (2.375, -0.5) {$r$};
+        % Rejilla
+        \draw[blackmain!70, thin] (0, -0.875) grid[xstep=0.95, ystep=0.75] (2.85, 1.375);
+        \node[font=\scriptsize, color=graymuted, align=center] at (1.425, -1.45) {Simétrica respecto a la diagonal\\[-1pt]$\implies \Cyc_3$ es abeliano};
+    \end{scope}
+
+    % Panel derecho: D3 en bloques 3x3 (rotaciones vs reflexiones)
+    \begin{scope}[xshift=1.4cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (2.1, 2.35) {Estructura por bloques de $\Dih_3$};
+        \node[font=\scriptsize\bfseries, color=graymuted] at (-0.55, 1.58) {$\cdot$};
+        \foreach \lbl [count=\k from 0] in {$e$, $r$, $r^2$, $f$, $fr$, $fr^2$} {
+            \node[font=\tiny\bfseries] at (\k*0.7+0.35, 1.58) {\lbl};
+            \node[font=\tiny\bfseries] at (-0.55, 1.15 - \k*0.5) {\lbl};
+        }
+        % Bloque sup izq (rot x rot -> rotaciones, naranja)
+        \foreach \r/\c/\txt in {
+            0/0/$e$, 0/1/$r$, 0/2/$r^2$,
+            1/0/$r$, 1/1/$r^2$, 1/2/$e$,
+            2/0/$r^2$, 2/1/$e$, 2/2/$r$
+        } {
+            \fill[orangeacc!22] (\c*0.7, 0.9 - \r*0.5) rectangle (\c*0.7+0.7, 1.4 - \r*0.5);
+            \node[font=\tiny] at (\c*0.7+0.35, 1.15 - \r*0.5) {\txt};
+        }
+        % Bloque sup der (rot x ref -> reflexiones, azul)
+        \foreach \r/\c/\txt in {
+            0/3/$f$, 0/4/$fr$, 0/5/$fr^2$,
+            1/3/$fr^2$, 1/4/$f$, 1/5/$fr$,
+            2/3/$fr$, 2/4/$fr^2$, 2/5/$f$
+        } {
+            \fill[navyaccent!16] (\c*0.7, 0.9 - \r*0.5) rectangle (\c*0.7+0.7, 1.4 - \r*0.5);
+            \node[font=\tiny] at (\c*0.7+0.35, 1.15 - \r*0.5) {\txt};
+        }
+        % Bloque inf izq (ref x rot -> reflexiones, azul)
+        \foreach \r/\c/\txt in {
+            3/0/$f$, 3/1/$fr$, 3/2/$fr^2$,
+            4/0/$fr$, 4/1/$fr^2$, 4/2/$f$,
+            5/0/$fr^2$, 5/1/$f$, 5/2/$fr$
+        } {
+            \fill[navyaccent!16] (\c*0.7, 0.9 - \r*0.5) rectangle (\c*0.7+0.7, 1.4 - \r*0.5);
+            \node[font=\tiny] at (\c*0.7+0.35, 1.15 - \r*0.5) {\txt};
+        }
+        % Bloque inf der (ref x ref -> rotaciones, naranja)
+        \foreach \r/\c/\txt in {
+            3/3/$e$, 3/4/$r$, 3/5/$r^2$,
+            4/3/$r^2$, 4/4/$e$, 4/5/$r$,
+            5/3/$r$, 5/4/$r^2$, 5/5/$e$
+        } {
+            \fill[orangeacc!22] (\c*0.7, 0.9 - \r*0.5) rectangle (\c*0.7+0.7, 1.4 - \r*0.5);
+            \node[font=\tiny] at (\c*0.7+0.35, 1.15 - \r*0.5) {\txt};
+        }
+        \draw[blackmain!70, thin] (0, -1.6) grid[xstep=0.7, ystep=0.5] (4.2, 1.4);
+        \draw[orangeacc, line width=1.4pt] (0, -0.1) rectangle (2.1, 1.4);
+        \draw[navyaccent, line width=1.2pt] (2.1, -1.6) rectangle (4.2, -0.1);
+        \node[font=\scriptsize, color=graymuted, align=center] at (2.1, -2.05) {Bloque naranja ($\Cyc_3$) cerrado;\\[-1pt]bloque de reflexiones escapa a $\Cyc_3$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Observa la lección visual del panel derecho en $\Dih_3$: si recortamos únicamente las tres primeras filas y tres primeras columnas, toda entrada dentro del cuadro naranja pertenece a $\{e, r, r^2\}$. En contraste, el bloque inferior derecho —donde multiplicamos dos reflexiones del conjunto $\mathcal{R} = \{f, fr, fr^2\}$— se tiñe por completo de naranja: ninguna combinación de dos reflexiones arroja otra reflexión, y además el elemento neutro $e$ ni siquiera figura en $\mathcal{R}$. Este contraste motiva la noción exacta de subsistema cerrado.
+
+\begin{theorembox}{Definición y Criterio Operativo de Subgrupo}
+Sea $(G, \cdot)$ un grupo y $H \subseteq G$ un subconjunto. Decimos que $H$ es un \term{subgrupo} de $G$ (notación: $\eqbox{H \le G}$) si $H$ constituye por sí mismo un grupo bajo la operación heredada de $G$. Equivalentemente, $H \le G$ si y solo si satisface tres propiedades:
+\begin{enumerate}
+    \item \textbf{Neutro:} $e \in H$ (en particular, $H \neq \varnothing$).
+    \item \textbf{Cerradura:} Para todo $a, b \in H$, el producto $a b$ pertenece a $H$.
+    \item \textbf{Inversos:} Para todo $a \in H$, su inverso $a^{-1}$ pertenece a $H$.
+\end{enumerate}
+La asociatividad $(ab)c = a(bc)$ se hereda automáticamente del grupo ambiente $G$. Más aún, cuando $H$ es \textbf{finito y no vacío}, la cerradura por sí sola implica $e \in H$ y $a^{-1} \in H$, porque las potencias $a, a^2, a^3, \dots$ permanecen en $H$ y deben repetirse en algún momento ($a^m = a^k$ con $m > k \implies a^{m-k} = e \in H$).
+\end{theorembox}
+
+Ahora podemos responder con precisión quirúrgica la pregunta inicial sobre rotaciones y reflexiones en cualquier polígono regular $\Dih_n$:
+\begin{itemize}
+    \item El conjunto de todas las rotaciones $\Cyc_n = \{e, r, r^2, \dots, r^{n-1}\}$ \textbf{sí es un subgrupo} de $\Dih_n$ ($\Cyc_n \le \Dih_n$): contiene a $e$, el producto $r^a r^b = r^{(a+b) \bmod n}$ vuelve a ser una rotación y el inverso $(r^k)^{-1} = r^{n-k}$ también lo es. Geométricamente, todas ellas tienen $\det M = +1$ y la regla multiplicativa $\det(AB) = (\det A)(\det B)$ preserva el signo $+1$.
+    \item El conjunto completo de las reflexiones $\mathcal{R} = \{f, fr, \dots, fr^{n-1}\}$ \textbf{no es un subgrupo}: falta $e$, y para cualesquiera dos espejos $f r^a$ y $f r^b$, usando $r^a f = f r^{n-a}$, se obtiene
+    \[
+        (f r^a)(f r^b) = f (f r^{n-a}) r^b = r^{b-a} \in \Cyc_n \setminus \mathcal{R},
+    \]
+    lo cual concuerda con $\det(M_1 M_2) = (-1)(-1) = +1$.
+    \item Sin embargo, el conjunto formado por \textbf{una sola reflexión junto con la identidad}, $H_k = \{e, f r^k\}$, sí satisface $e \in H_k$, $(f r^k)^2 = e \in H_k$ y $(f r^k)^{-1} = f r^k \in H_k$, formando un subgrupo genuino de orden $2$ dentro de $\Dih_n$.
+\end{itemize}
+
+% =====================================================================
+\manualsection[2. Grupos Cíclicos y Relojes Modulares]{2. Grupos Cíclicos $\Cyc_n$, Aritmética Modular $\Z_n$ y Polígonos Estrellados}
+
+El subgrupo de rotaciones $\Cyc_n = \{e, r, r^2, \dots, r^{n-1}\}$ es el prototipo de los grupos generados por un único elemento: decimos que un grupo $G$ es \term{cíclico} si existe algún $g \in G$ tal que $G = \langle g \rangle = \{g^k : k \in \Z\}$. Cuando $G$ tiene orden finito $n$, el generador $r$ cumple $r^n = e$ y multiplicar potencias de $r$ equivale exactamente a sumar sus exponentes como horas en un reloj de $n$ marcas:
+\[
+    r^a \cdot r^b = r^{(a+b) \bmod n}.
+\]
+Si trasladamos nuestra atención del movimiento físico $r^a$ al exponente entero $a \in \{0, 1, \dots, n-1\}$, obtenemos el grupo aditivo modular $\Z_n = (\{0, 1, \dots, n-1\}, +_n)$, donde la identidad es $0$ y el inverso aditivo de $a \neq 0$ es $n - a$. Ambos modelos ($\Cyc_n$ multiplicativo y $\Z_n$ aditivo) exhiben exactamente la misma estructura algebraica: uno habla en el idioma geométrico de rotaciones y el otro en el idioma aritmético de residuos módulo $n$.
+
+¿Todo elemento distinto de $e$ dentro de $\Cyc_n$ logra recorrer los $n$ vértices del reloj, o algunos quedan atrapados en polígonos menores? Explorémoslo geométricamente sobre el octágono regular $\Cyc_8$.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Panel 1: salto k=1 (octagono completo)
+    \begin{scope}[xshift=-4.7cm]
+        \foreach \j in {0,...,7} {
+            \coordinate (P\j) at ({90 - \j*45}:1.45);
+        }
+        \draw[graymuted!35, thin] (0,0) circle (1.45);
+        \foreach \j [evaluate=\j as \jn using {int(mod(\j+1,8))}] in {0,...,7} {
+            \draw[-{Stealth[length=1.8mm]}, orangeacc, line width=1.15pt] (P\j) -- (P\jn);
+        }
+        \foreach \j in {0,...,7} {
+            \fill[creambg] (P\j) circle (4.8pt);
+            \draw[blackmain, thick] (P\j) circle (4.8pt);
+            \node[font=\tiny\bfseries] at (P\j) {$\j$};
+        }
+        \node[font=\footnotesize\bfseries, align=center] at (0,-1.95) {Paso $r^1$ ($\gcd(1,8)=1$)\\[-1pt]\scriptsize\color{graymuted}Orden $8$: genera $\Cyc_8$};
+    \end{scope}
+
+    % Panel 2: salto k=2 (cuadrado atrapado)
+    \begin{scope}[xshift=0cm]
+        \foreach \j in {0,...,7} {
+            \coordinate (Q\j) at ({90 - \j*45}:1.45);
+        }
+        \draw[graymuted!35, thin] (0,0) circle (1.45);
+        \foreach \j [evaluate=\j as \jn using {int(mod(\j+2,8))}] in {0,2,4,6} {
+            \draw[-{Stealth[length=1.8mm]}, navyaccent, line width=1.2pt] (Q\j) -- (Q\jn);
+        }
+        \foreach \j in {0,...,7} {
+            \fill[creambg] (Q\j) circle (4.8pt);
+            \draw[graymuted] (Q\j) circle (4.8pt);
+            \node[font=\tiny, color=graymuted] at (Q\j) {$\j$};
+        }
+        \foreach \j in {0,2,4,6} {
+            \fill[orangebg] (Q\j) circle (4.8pt);
+            \draw[navyaccent, thick] (Q\j) circle (4.8pt);
+            \node[font=\tiny\bfseries, color=navyaccent] at (Q\j) {$\j$};
+        }
+        \node[font=\footnotesize\bfseries, align=center] at (0,-1.95) {Paso $r^2$ ($\gcd(2,8)=2$)\\[-1pt]\scriptsize\color{graymuted}Orden $4$: subgrupo $\{e,r^2,r^4,r^6\}$};
+    \end{scope}
+
+    % Panel 3: salto k=3 (octagrama estrellado {8/3})
+    \begin{scope}[xshift=4.7cm]
+        \foreach \j in {0,...,7} {
+            \coordinate (R\j) at ({90 - \j*45}:1.45);
+        }
+        \draw[graymuted!35, thin] (0,0) circle (1.45);
+        \foreach \j [evaluate=\j as \jn using {int(mod(\j+3,8))}] in {0,...,7} {
+            \draw[-{Stealth[length=1.8mm]}, orangeacc!85!black, line width=1.1pt] (R\j) -- (R\jn);
+        }
+        \foreach \j in {0,...,7} {
+            \fill[creambg] (R\j) circle (4.8pt);
+            \draw[blackmain, thick] (R\j) circle (4.8pt);
+            \node[font=\tiny\bfseries] at (R\j) {$\j$};
+        }
+        \node[font=\footnotesize\bfseries, align=center] at (0,-1.95) {Paso $r^3$ ($\gcd(3,8)=1$)\\[-1pt]\scriptsize\color{graymuted}Orden $8$: octagrama $\{8/3\}$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+En el reloj de $8$ horas, dar saltos de $2$ en $2$ desde $0$ visita únicamente $\{0, 2, 4, 6\}$ y regresa a $0$ en $4$ pasos; en cambio, dar saltos de $3$ en $3$ traza la estrella $\{8/3\}$ visitando los $8$ vértices en el orden $0 \to 3 \to 6 \to 1 \to 4 \to 7 \to 2 \to 5 \to 0$. ¿Qué regla aritmética separa los saltos que generan todo el reloj de aquellos que se cierran antes de tiempo?
+
+\begin{theorembox}{Orden de Potencias y Generadores de $\Cyc_n$}
+Sea $\Cyc_n = \langle r \mid r^n = e \rangle$ un grupo cíclico de orden $n$ y sea $k \in \Z$. El subgrupo $\langle r^k \rangle$ generado por $r^k$ tiene orden exactamente:
+\[
+    \eqbox{\operatorname{ord}(r^k) = \frac{n}{\gcd(k, n)}.}
+\]
+En particular, $r^k$ es un \term{generador} de todo el grupo $\Cyc_n$ ($\langle r^k \rangle = \Cyc_n$) si y solo si $k$ y $n$ son \termb{coprimos}, es decir, $\gcd(k, n) = 1$. Además, por cada divisor positivo $d \mid n$ existe un único subgrupo de $\Cyc_n$ de tamaño $d$, a saber $\langle r^{n/d} \rangle$.
+\end{theorembox}
+
+\noindent\textbf{Demostración:} Buscamos el menor entero positivo $m$ tal que $(r^k)^m = r^{km} = e$. Como $r$ tiene orden $n$, se cumple $r^{km} = e$ si y solo si $n$ divide a $km$; es decir, $km$ debe ser un múltiplo común positivo tanto de $k$ como de $n$. El menor múltiplo común positivo de ambos enteros es $\operatorname{mcm}(k, n) = \frac{k n}{\gcd(k, n)}$ (para $k > 0$; el caso $k=0$ da $\gcd(0,n)=n$ y orden $1$, y $k < 0$ comparte orden con $-k$). Igualando $k m_{\min} = \frac{kn}{\gcd(k,n)}$ y cancelando $k$, obtenemos $m_{\min} = \frac{n}{\gcd(k, n)}$. Finalmente, $\langle r^k \rangle = \Cyc_n \iff \operatorname{ord}(r^k) = n \iff \gcd(k,n) = 1$. \hfill$\square$
+
+\begin{examplebox}{Ejemplo 2.1: Radiografía Completa de Subgrupos en $\Cyc_6$}
+En el hexágono rotacional $\Cyc_6 = \{e, r, r^2, r^3, r^4, r^5\}$, los divisores de $6$ son $1, 2, 3$ y $6$:
+\begin{itemize}
+    \item $\gcd(k, 6) = 1 \implies k \in \{1, 5\}$: tanto $r$ como $r^5 = r^{-1}$ tienen orden $6/1 = 6$ y generan $\Cyc_6$ completo.
+    \item $\gcd(k, 6) = 2 \implies k \in \{2, 4\}$: ambos tienen orden $6/2 = 3$ y generan el mismo subgrupo triangular $\langle r^2 \rangle = \langle r^4 \rangle = \{e, r^2, r^4\} \le \Cyc_6$.
+    \item $\gcd(k, 6) = 3 \implies k = 3$: tiene orden $6/3 = 2$ y genera $\langle r^3 \rangle = \{e, r^3\} \le \Cyc_6$.
+    \item $\gcd(0, 6) = 6$: $r^0 = e$ genera el subgrupo trivial $\{e\}$ de orden $1$.
+\end{itemize}
+\end{examplebox}
+
+% =====================================================================
+\manualsection[3. El Grupo Simétrico y Ciclos Disjuntos]{3. El Grupo Simétrico $\Sym_n$ y la Anatomía de los Ciclos Disjuntos}
+
+Al cierre de la Sesión 01 dejamos abierta una asimetría desconcertante: en el triángulo equilátero las $6$ isometrías de $\Dih_3$ realizan todos los $3! = 6$ reordenamientos posibles de sus tres vértices, pero en el cuadrado solo $8$ de los $4! = 24$ reordenamientos de sus cuatro esquinas son simetrías rígidas ($\Dih_4$). Es hora de estudiar directamente el grupo completo de \emph{todos} los reordenamientos posibles sin restricción métrica.
+
+\begin{infobox}[navyaccent]{El Grupo Simétrico $\Sym_n$}
+Dado un conjunto de $n$ etiquetas $\{1, 2, \dots, n\}$, una \term{permutación} de grado $n$ es una función biyectiva $\sigma: \{1, 2, \dots, n\} \to \{1, 2, \dots, n\}$. El conjunto de todas estas biyecciones bajo la composición de funciones derecha-a-izquierda, $(\sigma \tau)(i) = \sigma(\tau(i))$, forma un grupo llamado el \termb{grupo simétrico} $\Sym_n$, cuyo orden es exactamente:
+\[
+    \eqbox{|\Sym_n| = n! = n \cdot (n-1) \cdots 2 \cdot 1.}
+\]
+\end{infobox}
+
+¿Por qué $\Dih_3$ agota $\Sym_3$ mientras que $\Dih_4$ es estrictamente menor que $\Sym_4$? En un triángulo equilátero, cualesquiera dos vértices distintos están unidos por un lado de longitud $\ell$: el grafo completo $K_3$ no posee diagonales, así que todo intercambio de etiquetas preserva automáticamente todas las distancias entre vértices. En cambio, en un cuadrado de lado $\ell$ los vértices opuestos $1$ y $3$ están a distancia diagonal $\sqrt{2}\,\ell \neq \ell$. La permutación que intercambia $1 \leftrightarrow 2$ y deja fijos a $3$ y $4$ envía el par $\{1, 3\}$ (distancia $\sqrt{2}\,\ell$) al par $\{2, 3\}$ (distancia $\ell$): pertenece a $\Sym_4$, pero \textbf{no} pertenece a $\Dih_4$. Toda simetría de $\Dih_n$ induce una permutación única de sus $n$ vértices, de modo que $\Dih_3 = \Sym_3$ (como acciones sobre $\{1,2,3\}$) y $\Dih_4 \le \Sym_4$ como subgrupo estricto de $8$ elementos dentro de $24$.
+
+Para manipular permutaciones sin dibujar matrices enormes, Cauchy introdujo la \term{notación de dos filas}, escribiendo arriba cada índice y abajo su imagen $\sigma(i)$, por ejemplo en $\Sym_6$:
+\[
+    \sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 4 & 1 & 6 & 2 & 5 & 3 \end{pmatrix}.
+\]
+Si seguimos la pista del elemento $1$, la tabla indica $1 \mapsto 4 \mapsto 2 \mapsto 1$, cerrando un ciclo de longitud $3$; por su parte, $3 \mapsto 6 \mapsto 3$ forma un ciclo de longitud $2$, y $5 \mapsto 5$ queda fijo. Comprimimos toda esa información en la \termb{notación de ciclos disjuntos}:
+\[
+    \sigma = (1\;4\;2)(3\;6)(5) = (1\;4\;2)(3\;6),
+\]
+donde cada paréntesis $(a_1\;a_2\;\dots\;a_k)$ significa $a_1 \mapsto a_2 \mapsto \dots \mapsto a_k \mapsto a_1$, y por convención se omiten los $1$-ciclos (puntos fijos) salvo cuando escribimos la identidad completa $e = \id$. Dos ciclos son \term{disjuntos} si no comparten ningún símbolo en común.
+
+\begin{examplebox}{Ejemplo 3.1: Composición Derecha-a-Izquierda frente a Ciclos Disjuntos}
+Para multiplicar dos permutaciones que \emph{sí} comparten elementos hay que rastrear el recorrido de cada número \textbf{de derecha a izquierda}:
+\begin{itemize}
+    \item Evaluemos $\eqbox{(1\;2)(2\;3)}$ sobre $\{1,2,3\}$ (actúa primero $(2\;3)$, luego $(1\;2)$):
+    \[
+        1 \xrightarrow{(2\;3)} 1 \xrightarrow{(1\;2)} 2, \qquad
+        2 \xrightarrow{(2\;3)} 3 \xrightarrow{(1\;2)} 3, \qquad
+        3 \xrightarrow{(2\;3)} 2 \xrightarrow{(1\;2)} 1.
+    \]
+    Por tanto, $\eqbox{(1\;2)(2\;3) = (1\;2\;3)}$.
+    \item Si invertimos el orden, $\eqbox{(2\;3)(1\;2)}$ actúa primero con $(1\;2)$ y luego con $(2\;3)$:
+    \[
+        1 \xrightarrow{(1\;2)} 2 \xrightarrow{(2\;3)} 3, \qquad
+        3 \xrightarrow{(1\;2)} 3 \xrightarrow{(2\;3)} 2, \qquad
+        2 \xrightarrow{(1\;2)} 1 \xrightarrow{(2\;3)} 1,
+    \]
+    produciendo $(1\;3\;2) \neq (1\;2\;3)$. Así confirmamos de inmediato que $\Sym_n$ no es abeliano para $n \ge 3$.
+    \item En $\Sym_6$, comprimamos $\pi = (1\;4\;5)(2\;4\;6)(1\;3)$: primero $(1\;3)$, luego $(2\;4\;6)$ y al final $(1\;4\;5)$. Rastreando cada etiqueta paso a paso: $1 \mapsto 3 \mapsto 3 \mapsto 3$, $3 \mapsto 1 \mapsto 1 \mapsto 4$, $4 \mapsto 4 \mapsto 6 \mapsto 6$, $6 \mapsto 6 \mapsto 2 \mapsto 2$, $2 \mapsto 2 \mapsto 4 \mapsto 5$, $5 \mapsto 5 \mapsto 5 \mapsto 1$, resultando el único $6$-ciclo $\pi = (1\;3\;4\;6\;2\;5)$.
+\end{itemize}
+\end{examplebox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Panel izquierdo: orbitas disjuntas de sigma = (1 4 2)(3 6)(5)
+    \begin{scope}[xshift=-4.4cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0, 1.85) {Órbitas disjuntas de $\sigma = (1\;4\;2)(3\;6)$};
+        \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n1) at (-1.4, 0.85) {$1$};
+        \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n4) at (-0.2, 0.05) {$4$};
+        \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n2) at (-2.2, -0.35) {$2$};
+        \draw[-{Stealth[length=2mm]}, orangeacc, thick] (n1) to[bend left=14] (n4);
+        \draw[-{Stealth[length=2mm]}, orangeacc, thick] (n4) to[bend left=14] (n2);
+        \draw[-{Stealth[length=2mm]}, orangeacc, thick] (n2) to[bend left=14] (n1);
+
+        \node[circle, draw=navyaccent, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n3) at (1.1, 0.7) {$3$};
+        \node[circle, draw=navyaccent, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n6) at (1.1, -0.55) {$6$};
+        \draw[-{Stealth[length=1.9mm]}, navyaccent, thick] (n3) to[bend left=22] (n6);
+        \draw[-{Stealth[length=1.9mm]}, navyaccent, thick] (n6) to[bend left=22] (n3);
+
+        \node[circle, draw=graymuted, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (n5) at (2.4, 0.1) {$5$};
+        \draw[-{Stealth[length=1.7mm]}, graymuted, thick] (n5) to[out=55, in=125, looseness=4.5] (n5);
+        \node[font=\scriptsize, color=graymuted, align=center] at (0,-1.35) {Tres islas independientes:\\[-1pt]$\operatorname{ord}(\sigma)=\operatorname{mcm}(3,2,1)=6$};
+    \end{scope}
+
+    % Panel derecho: Composicion (1 2)(2 3) = (1 2 3)
+    \begin{scope}[xshift=4.0cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0, 1.85) {Evaluación derecha-a-izquierda: $(1\;2)(2\;3)$};
+        \foreach \k [evaluate=\k as \y using {1.0 - (\k-1)*0.85}] in {1,2,3} {
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=15pt, inner sep=1pt, font=\scriptsize\bfseries] (L\k) at (1.9, \y) {$\k$};
+            \node[circle, draw=navyaccent, fill=creambg, thick, minimum size=15pt, inner sep=1pt, font=\scriptsize\bfseries] (M\k) at (0, \y) {$\k$};
+            \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=15pt, inner sep=1pt, font=\scriptsize\bfseries] (R\k) at (-1.9, \y) {$\k$};
+        }
+        % Etapa 1 (derecha -> centro): (2 3)
+        \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (L1) -- (M1);
+        \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (L2) -- (M3);
+        \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (L3) -- (M2);
+        % Etapa 2 (centro -> izquierda): (1 2)
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (M1) -- (R2);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (M2) -- (R1);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (M3) -- (R3);
+
+        \node[font=\scriptsize\bfseries, color=navyaccent] at (0.95, 1.48) {1.º $(2\;3)$};
+        \node[font=\scriptsize\bfseries, color=orangeacc] at (-0.95, 1.48) {2.º $(1\;2)$};
+        \node[font=\scriptsize, color=graymuted, align=center] at (0,-1.35) {$1\mapsto 2,\; 2\mapsto 3,\; 3\mapsto 1 \implies (1\;2\;3)$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{theorembox}{Descomposición en Ciclos Disjuntos, Conmutatividad y Orden}
+Toda permutación $\sigma \in \Sym_n$ distinta de $e$ puede escribirse como un producto de \textbf{ciclos disjuntos}, y esta descomposición es única salvo el orden en que se escriban los ciclos y la elección del primer elemento de cada ciclo. Además:
+\begin{enumerate}
+    \item \textbf{Conmutatividad de ciclos disjuntos:} Si $\alpha$ y $\beta$ actúan sobre subconjuntos disjuntos de $\{1,\dots,n\}$, entonces $\alpha \beta = \beta \alpha$. (Mientras $\alpha$ mueve sus etiquetas, deja inmóviles las de $\beta$, y viceversa).
+    \item \textbf{Fórmula del orden:} Si $\sigma = c_1 c_2 \cdots c_r$ es la factorización en ciclos disjuntos de longitudes $\ell_1, \ell_2, \dots, \ell_r$, como los factores conmutan se tiene $\sigma^m = c_1^m c_2^m \cdots c_r^m$. Para que $\sigma^m = e$, cada ciclo disjunto debe regresar simultáneamente a la identidad ($\ell_j \mid m$), luego:
+    \[
+        \eqbox{\operatorname{ord}(\sigma) = \operatorname{mcm}(\ell_1, \ell_2, \dots, \ell_r).}
+    \]
+\end{enumerate}
+\end{theorembox}
+
+En consecuencia, el orden de una permutación queda determinado por la partición de $n$ en longitudes de ciclos. En $\Sym_4$, por ejemplo, hallamos cinco estructuras cíclicas posibles cuyas cuentas suman $1 + 6 + 8 + 6 + 3 = 24$:
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{l c c c c}
+\hline
+\textbf{Estructura cíclica} & \textbf{Ejemplo} & \textbf{Orden} & \textbf{Cantidad en $\Sym_4$} & \textbf{En $\Dih_4$ ($8$ elementos)} \\
+\hline
+Identidad $(1)(1)(1)(1)$ & $e$ & $1$ & $1$ & $e$ \\
+Transposición $(2)$ & $(1\;3)$ & $2$ & $6$ & $(1\;3),\, (2\;4)$ ($2$ diag.) \\
+Doble transposición $(2)(2)$ & $(1\;4)(2\;3)$ & $2$ & $3$ & $(1\;4)(2\;3),\, (1\;2)(3\;4),\, (1\;3)(2\;4)$ \\
+Triciclo $(3)$ & $(1\;2\;3)$ & $3$ & $8$ & $0$ \\
+Cuatriciclo $(4)$ & $(1\;2\;3\;4)$ & $4$ & $6$ & $(1\;2\;3\;4),\, (1\;4\;3\,2)$ \\
+\hline
+\end{tabular}
+\end{center}
+\emph{(Desde el punto de vista cartográfico, el grafo de Cayley de $\Sym_4$ generado por una transposición y un $4$-ciclo —o por las tres transposiciones adyacentes— dibuja las $24$ aristas y vértices de un octaedro truncado, donde cada hexágono o cuadrado corresponde a la periodicidad de sus ciclos locales).}
+
+% =====================================================================
+\manualsection[4. Transposiciones y Paridad]{4. Transposiciones, Cruces de Hilos y el Invariante de Paridad ($\sgn$)}
+
+Los ciclos más simples que existen en $\Sym_n$ son las \term{transposiciones}: ciclos de longitud $2$ de la forma $(a\;b)$ ($a \neq b$), que intercambian únicamente dos etiquetas y dejan fijas las $n-2$ restantes. Toda transposición satisface $(a\;b)^2 = e$, por lo que coincide con su propio inverso. Aun siendo tan elementales, bastan para construir cualquier permutación imaginable.
+
+Para comprobarlo en cualquier $k$-ciclo $(a_1\;a_2\;\dots\;a_k)$ con $k \ge 2$, basta verificar qué ocurre al componer de derecha a izquierda:
+\[
+    \eqbox{(a_1\;a_2\;\dots\;a_k) = (a_1\;a_2)(a_2\;a_3)\cdots(a_{k-1}\;a_k) = (a_1\;a_k)\cdots(a_1\;a_3)(a_1\;a_2).}
+\]
+En la primera expresión, cada $a_j$ ($1 \le j < k$) pasa a $a_{j+1}$ bajo $(a_j\;a_{j+1})$ y queda intacto en los pasos posteriores, mientras $a_k$ retrocede eslabón por eslabón hasta $a_1$. Comprobémoslo en $(1\;2\;3\;4)$:
+\begin{itemize}
+    \item Evaluemos $(1\;2)(2\;3)(3\;4)$ de derecha a izquierda: $1 \mapsto 1 \mapsto 1 \mapsto 2$; $2 \mapsto 2 \mapsto 3 \mapsto 3$; $3 \mapsto 4 \mapsto 4 \mapsto 4$; y $4 \mapsto 3 \mapsto 2 \mapsto 1$. ¡Exactamente $(1\;2\;3\;4)$!
+    \item Evaluemos $(1\;4)(1\;3)(1\;2)$ de derecha a izquierda: $1 \mapsto 2 \mapsto 2 \mapsto 2$; $2 \mapsto 1 \mapsto 3 \mapsto 3$; $3 \mapsto 3 \mapsto 1 \mapsto 4$; y $4 \mapsto 4 \mapsto 4 \mapsto 1$. ¡También coincide con $(1\;2\;3\;4)$!
+\end{itemize}
+Ambas descomposiciones utilizan exactamente $k - 1$ transposiciones para un $k$-ciclo. Más aún, dado que cualquier permutación es producto de ciclos disjuntos, toda $\sigma \in \Sym_n$ se expresa como un producto finito de transposiciones $\sigma = \tau_1 \tau_2 \cdots \tau_m$.
+
+Sin embargo, surge aquí una pregunta de consistencia crucial: esa factorización en transposiciones \textbf{no es única}, ni siquiera en el número $m$ de factores. Podemos insertar parejas que se cancelan, como $(1\;3)(1\;3) = e$, o reescribir el ciclo de otra manera:
+\[
+    (1\;2\;3) = (1\;2)(2\;3) = (1\;3)(1\;2) = (1\;2)(2\;3)(1\;3)(1\;3) = (2\;3)(1\;3)(2\;3)(1\;2).
+\]
+En estos cuatro ejemplos la cantidad de transposiciones toma valores $2, 2, 4, 4$ —siempre un número par—. ¿Será posible que otra cadena ingeniosa de intercambios iguale un producto de longitud par con otro de longitud impar, o la \termb{paridad} de $m$ es un invariante intocable de $\sigma$?
+
+Para resolverlo sin trucos oscuros, representemos una permutación visualmente mediante un \term{diagrama de hilos} de abajo hacia arriba (o de derecha a izquierda, marcando claramente la columna de entrada y la de salida): conectamos cada etiqueta de entrada $j$ con su destino $\sigma(j)$. Cada par de índices $i < j$ cuyo orden se invierte al cruzar al otro lado ($\sigma(i) > \sigma(j)$) produce un cruce obligatorio entre sus dos hilos y recibe el nombre de \termb{inversión} de $\sigma$:
+\[
+    \operatorname{inv}(\sigma) = \bigl|\{(i, j) : 1 \le i < j \le n \;\text{ y }\; \sigma(i) > \sigma(j)\}\bigr|.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+    % Panel izquierdo: diagrama de hilos de sigma = (1 2 3) -> [2, 3, 1]
+    \begin{scope}[xshift=-4.3cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0, 2.05) {Cruces e inversiones de $(1\;2\;3)$};
+        \node[font=\tiny, color=graymuted, anchor=east] at (-1.45, 1.35) {Salida $\sigma(j)$};
+        \node[font=\tiny, color=graymuted, anchor=east] at (-1.45, -0.75) {Entrada $j$};
+        \foreach \j [evaluate=\j as \x using {(\j-2)*1.0}] in {1,2,3} {
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=14pt, inner sep=1pt, font=\scriptsize\bfseries] (B\j) at (\x, -0.75) {$\j$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=14pt, inner sep=1pt, font=\scriptsize\bfseries] (T\j) at (\x, 1.35) {$\j$};
+        }
+        % (1 2 3): 1->2, 2->3, 3->1
+        \draw[orangeacc, line width=1.4pt] (B1) .. controls (-1.0, 0.2) and (0.0, 0.4) .. (T2);
+        \draw[orangeacc, line width=1.4pt] (B2) .. controls (0.0, 0.2) and (1.0, 0.4) .. (T3);
+        \draw[navyaccent, line width=1.5pt] (B3) .. controls (1.0, 0.1) and (-1.0, 0.5) .. (T1);
+        \fill[pureblack] (-0.28, 0.29) circle (2.2pt);
+        \fill[pureblack] (0.28, 0.25) circle (2.2pt);
+        \node[font=\scriptsize, color=graymuted, align=center] at (0, -1.42) {Inversiones: $(1,3)$ y $(2,3) \implies 2$ cruces};
+    \end{scope}
+
+    % Panel derecho: (1 2)(2 3) trenza de dos pisos
+    \begin{scope}[xshift=3.8cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0, 2.05) {Composición $(1\;2)(2\;3)$: piso por piso};
+        \foreach \j [evaluate=\j as \x using {(\j-2)*1.0}] in {1,2,3} {
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=14pt, inner sep=1pt, font=\scriptsize\bfseries] (b\j) at (\x, -0.75) {$\j$};
+            \node[circle, fill=graymuted!25, inner sep=1.5pt, font=\tiny] (m\j) at (\x, 0.30) {};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=14pt, inner sep=1pt, font=\scriptsize\bfseries] (t\j) at (\x, 1.35) {$\j$};
+        }
+        % Piso inferior: (2 3)
+        \draw[navyaccent, line width=1.3pt] (b1) -- (m1);
+        \draw[navyaccent, line width=1.3pt] (b2) -- (m3);
+        \draw[navyaccent, line width=1.3pt] (b3) -- (m2);
+        \fill[pureblack] (0.5, -0.225) circle (2.2pt);
+        % Piso superior: (1 2)
+        \draw[orangeacc, line width=1.3pt] (m1) -- (t2);
+        \draw[orangeacc, line width=1.3pt] (m2) -- (t1);
+        \draw[orangeacc, line width=1.3pt] (m3) -- (t3);
+        \fill[pureblack] (-0.5, 0.825) circle (2.2pt);
+        \node[font=\tiny\bfseries, color=navyaccent, right] at (1.3, -0.22) {1.º $(2\;3)$};
+        \node[font=\tiny\bfseries, color=orangeacc, right] at (1.3, 0.82) {2.º $(1\;2)$};
+        \node[font=\scriptsize, color=graymuted, align=center] at (0, -1.42) {Cada transposición añade/quita cruce impar};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Ahora traduzcamos esa imagen de cruces en una demostración algebraica completamente blindada usando el \term{polinomio alternante de Vandermonde} en $n$ variables independientes $x_1, \dots, x_n$:
+\[
+    \Delta(x_1, \dots, x_n) = \prod_{1 \le i < j \le n} (x_j - x_i).
+\]
+Para $n = 3$, por ejemplo, $\Delta(x_1, x_2, x_3) = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2)$. Si aplicamos una permutación $\sigma \in \Sym_n$ reemplazando cada variable $x_k$ por $x_{\sigma(k)}$, definimos la acción de $\sigma$ sobre $\Delta$ mediante:
+\[
+    (\sigma \cdot \Delta)(x_1, \dots, x_n) = \prod_{1 \le i < j \le n} \bigl(x_{\sigma(j)} - x_{\sigma(i)}\bigr).
+\]
+Como $\sigma$ es una biyección de $\{1,\dots,n\}$, los pares desordenados $\{\sigma(i), \sigma(j)\}$ recorren exactamente todos los pares $\{u, v\}$ con $u < v$: los factores $(x_{\sigma(j)} - x_{\sigma(i)})$ que cumplen $\sigma(i) < \sigma(j)$ conservan su signo positivo respecto a $\Delta$, mientras que cada inversión ($i < j$ con $\sigma(i) > \sigma(j)$) introduce exactamente un signo negativo $(x_u - x_v) = -(x_v - x_u)$. Por lo tanto, para toda $\sigma \in \Sym_n$:
+\[
+    (\sigma \cdot \Delta)(x_1, \dots, x_n) = (-1)^{\operatorname{inv}(\sigma)}\, \Delta(x_1, \dots, x_n).
+\]
+
+¿Qué ocurre cuando aplicamos una única transposición $\tau = (a\;b)$ con $a < b$? Clasificamos cada factor $(x_j - x_i)$ ($i < j$) de $\Delta$ según su relación con $\{a, b\}$:
+\begin{enumerate}
+    \item \textbf{Ningún índice pertenece a $\{a, b\}$:} el factor $(x_j - x_i)$ no cambia.
+    \item \textbf{Solo $k < a < b$ o $a < b < k$:} las diferencias $(x_a - x_k)(x_b - x_k)$ (o $(x_k - x_a)(x_k - x_b)$) simplemente se intercambian entre sí; su producto queda invariante.
+    \item \textbf{Un índice intermedio $a < k < b$:} aparecen dos factores emparejados $(x_k - x_a)(x_b - x_k)$. Al intercambiar $a \leftrightarrow b$, se transforman en $(x_k - x_b)(x_a - x_k) = \bigl(-(x_b - x_k)\bigr)\bigl(-(x_k - x_a)\bigr) = +(x_k - x_a)(x_b - x_k)$. Los dos signos negativos se cancelan por parejas.
+    \item \textbf{El propio par $\{a, b\}$:} el único factor $(x_b - x_a)$ pasa a $(x_a - x_b) = -(x_b - x_a)$.
+\end{enumerate}
+En resumen, \textbf{toda transposición invierte exactamente el signo de $\Delta$}: $\tau \cdot \Delta = -\Delta$. Si descomponemos $\sigma = \tau_1 \tau_2 \cdots \tau_m$ en $m$ transposiciones cualesquiera y aplicamos los factores uno a uno, obtenemos:
+\[
+    (-1)^{\operatorname{inv}(\sigma)}\,\Delta = \sigma \cdot \Delta = (\tau_1 \cdots \tau_m) \cdot \Delta = (-1)^m\,\Delta.
+\]
+Como $\Delta$ no es el polinomio nulo, podemos cancelar $\Delta$ y concluir $(-1)^m = (-1)^{\operatorname{inv}(\sigma)}$. ¡La paridad de $m$ depende única y exclusivamente de $\sigma$, jamás de la factorización elegida!
+
+\begin{theorembox}{Signo de una Permutación y Ley Multiplicativa}
+Para toda permutación $\sigma \in \Sym_n$, su \term{signo} o \termb{paridad} queda bien definido mediante:
+\[
+    \eqbox{\sgn(\sigma) = (-1)^{\operatorname{inv}(\sigma)} = (-1)^m \in \{+1, -1\},}
+\]
+donde $m$ es el número de transposiciones en \emph{cualquier} factorización $\sigma = \tau_1 \cdots \tau_m$. Llamamos \textbf{par} a $\sigma$ si $\sgn(\sigma) = +1$, e \textbf{impar} si $\sgn(\sigma) = -1$. Además:
+\begin{enumerate}
+    \item \textbf{Ley multiplicativa:} Si $\sigma$ usa $m$ transposiciones y $\pi$ usa $k$, entonces $\sigma\pi$ usa $m+k$ transposiciones, de donde $\eqbox{\sgn(\sigma \pi) = \sgn(\sigma)\,\sgn(\pi)}$.
+    \item \textbf{Signo de un $k$-ciclo:} Como $(a_1\;\dots\;a_k)$ se factoriza en $k-1$ transposiciones,
+    \[
+        \sgn(a_1\;a_2\;\dots\;a_k) = (-1)^{k-1}.
+    \]
+    En particular, los $3$-ciclos son \textbf{pares} ($+1$), mientras que las transposiciones y los $4$-ciclos son \textbf{impares} ($-1$).
+\end{enumerate}
+\end{theorembox}
+
+Este invariante combinatorio conecta de inmediato con el álgebra lineal que usaremos intensivamente a partir del Módulo 01. Asociamos a cada $\sigma \in \Sym_n$ su \term{matriz de permutación} $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, es decir:
+\[
+    \eqbox{(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}} \qquad \text{(un $1$ en la fila $\sigma(j)$, columna $j$, y $0$ en el resto).}
+\]
+Por construcción, $(P_\sigma P_\tau)\hat{e}_j = P_\sigma(\hat{e}_{\tau(j)}) = \hat{e}_{\sigma(\tau(j))} = P_{\sigma\tau}\hat{e}_j$, así que $P_{\sigma\tau} = P_\sigma P_\tau$. Más aún, $P_\sigma$ permuta vectores ortonormales de la base canónica, por lo que $P_\sigma^T P_\sigma = I$ ($P_\sigma^{-1} = P_\sigma^T = P_{\sigma^{-1}}$), y como cada transposición $\tau = (a\;b)$ corresponde a intercambiar dos columnas de la matriz identidad (lo cual multiplica el determinante por $-1$), se cumple $\det P_\tau = -1$ y por multiplicatividad del determinante:
+\[
+    \eqbox{\det P_\sigma = \sgn(\sigma).}
+\]
+
+\begin{intuitionbox}{Cuidado Crucial: $\det M$ en $\R^2$ frente a $\det P_\sigma = \sgn(\sigma)$ en $\Sym_n$}
+Considera el cuadrado con vértices $1=(1,1), 2=(-1,1), 3=(-1,-1), 4=(1,-1)$ en sentido antihorario:
+\begin{itemize}
+    \item La rotación plana $r = R(90^\circ)$ tiene $\det R(90^\circ) = +1$ en $\R^2$, pero permuta las $4$ esquinas en el ciclo $\sigma_r = (1\;2\;3\;4)$, cuyo signo en $\Sym_4$ es $\sgn(r) = (-1)^{4-1} = \mathbf{-1}$ ($\det P_r = -1$ en $\R^4$).
+    \item La reflexión horizontal $f = F_x$ tiene $\det F_x = -1$ en $\R^2$, pero intercambia simultáneamente dos pares de vértices $\sigma_f = (1\;4)(2\;3)$, cuyo signo en $\Sym_4$ es $(-1)(-1) = \mathbf{+1}$ ($\det P_f = +1$ en $\R^4$).
+\end{itemize}
+No confundas la preservación de orientación del plano $\R^2$ ($\det M = \pm 1$) con la paridad de la permutación en $\R^n$ ($\det P_\sigma = \pm 1$). En $n=3$ ambas coinciden porque las rotaciones del triángulo son $(1\;2\;3)$ y $(1\;3\;2)$ (pares) y sus reflexiones son transposiciones (impares); desde $n=4$ en adelante son nociones distintas.
+\end{intuitionbox}
+
+% =====================================================================
+\manualsection[5. El Grupo Alternante]{5. El Grupo Alternante $\Alt_n$ y las Rotaciones Propias del Tetraedro}
+
+El contraste con el que abrimos la sesión —por qué las rotaciones forman un club cerrado y las reflexiones solas no— reaparece palabra por palabra dentro de $\Sym_n$ al separar sus elementos según el signo $\sgn(\sigma) = \pm 1$:
+\begin{itemize}
+    \item El subconjunto de permutaciones pares $\eqbox{\Alt_n = \{\sigma \in \Sym_n : \sgn(\sigma) = +1\}}$ contiene a la identidad ($\sgn(e) = +1$); si $\sigma, \tau \in \Alt_n$, entonces $\sgn(\sigma\tau) = (+1)(+1) = +1$, así que $\sigma\tau \in \Alt_n$; y como $1 = \sgn(e) = \sgn(\sigma)\sgn(\sigma^{-1})$, también $\sgn(\sigma^{-1}) = +1$. Luego $\Alt_n \le \Sym_n$ es un auténtico subgrupo llamado el \term{grupo alternante} de grado $n$.
+    \item El subconjunto complementario de permutaciones impares $\Sym_n \setminus \Alt_n = \{\sigma \in \Sym_n : \sgn(\sigma) = -1\}$ \textbf{no es subgrupo}: no contiene a $e$, y el producto de dos permutaciones impares cae de regreso en $\Alt_n$ porque $(-1)(-1) = +1$.
+\end{itemize}
+
+¿Cuántas permutaciones pertenecen a $\Alt_n$? Para todo $n \ge 2$, definimos la aplicación $\Phi: \Alt_n \to \Sym_n \setminus \Alt_n$ dada por multiplicación a la izquierda con la transposición fija $(1\;2)$:
+\[
+    \Phi(\sigma) = (1\;2)\sigma.
+\]
+Si $\sigma$ es par, entonces $\sgn\bigl((1\;2)\sigma\bigr) = (-1)(+1) = -1$, así que $\Phi$ aterriza efectivamente en las permutaciones impares. Además, la misma regla invertida $\Psi(\pi) = (1\;2)\pi$ devuelve cualquier permutación impar $\pi$ a $\Alt_n$ y satisface $\Psi(\Phi(\sigma)) = (1\;2)^2 \sigma = \sigma$ y $\Phi(\Psi(\pi)) = \pi$. Al existir una biyección exacta entre pares e impares, ambos bandos tienen exactamente el mismo tamaño y parten $\Sym_n$ por la mitad:
+\[
+    \eqbox{|\Alt_n| = \frac{|\Sym_n|}{2} = \frac{n!}{2} \qquad (n \ge 2).}
+\]
+
+En $n = 3$, $|\Alt_3| = 3!/2 = 3$ y $\Alt_3 = \{e, (1\;2\;3), (1\;3\;2)\}$ coincide con el grupo de rotaciones del triángulo equilátero $\Cyc_3$. En $n = 4$, $|\Alt_4| = 4!/2 = 12$: lejos de ser una curiosidad puramente combinatoria, $\Alt_4$ es exactamente el \termb{grupo de simetrías rotacionales propias en el espacio $\R^3$ de un tetraedro regular} con vértices numerados $\{1, 2, 3, 4\}$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Panel izquierdo: Eje vertice - cara opuesta (3-ciclo, +/-120 deg)
+    \begin{scope}[xshift=-4.0cm]
+        \coordinate (T1) at (0, 1.55);
+        \coordinate (T2) at (-1.35, -0.75);
+        \coordinate (T3) at (1.35, -0.75);
+        \coordinate (T4) at (0.38, 0.12);
+        \coordinate (C234) at (0.127, -0.46);
+
+        % Arista oculta T4-T2, T4-T3, T4-T1
+        \draw[dashed, graymuted, line width=0.9pt] (T2)--(T4) (T3)--(T4) (T1)--(T4);
+        % Eje vertical desde T1 al centro de cara 234
+        \draw[orangeacc, line width=1.35pt] (0, 2.05) -- (T1);
+        \draw[orangeacc, line width=1.1pt, dotted] (T1) -- (C234);
+        \draw[orangeacc, line width=1.35pt] (C234) -- (0.20, -1.25);
+        % Caras visibles y aristas frontales
+        \fill[orangeacc!10, opacity=0.65] (T1)--(T2)--(T3)--cycle;
+        \draw[blackmain, line width=1.4pt] (T1)--(T2)--(T3)--cycle;
+
+        \fill[pureblack] (T1) circle (2.2pt) node[above left=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill[pureblack] (T2) circle (2.2pt) node[below left=1pt, font=\scriptsize\bfseries] {$2$};
+        \fill[pureblack] (T3) circle (2.2pt) node[below right=1pt, font=\scriptsize\bfseries] {$3$};
+        \fill[graymuted] (T4) circle (2pt) node[above right=0pt, font=\scriptsize\bfseries] {$4$};
+        \fill[orangeacc] (C234) circle (1.8pt);
+
+        \draw[-{Stealth[length=1.9mm]}, orangeacc, line width=1.1pt] (-0.38, 1.82) arc (145:395:0.42 and 0.14);
+        \node[font=\footnotesize\bfseries, align=center] at (0,-1.72) {$4$ ejes vértice--cara opuesta\\[-1pt]\scriptsize\color{graymuted}$8$ giros de $\pm 120^\circ$: $3$-ciclos pares};
+    \end{scope}
+
+    % Panel derecho: Eje arista - arista opuesta (doble transposicion, 180 deg)
+    \begin{scope}[xshift=4.0cm]
+        \coordinate (S1) at (0, 1.55);
+        \coordinate (S2) at (-1.35, -0.75);
+        \coordinate (S3) at (1.35, -0.75);
+        \coordinate (S4) at (0.38, 0.12);
+        \coordinate (M12) at (-0.675, 0.40);
+        \coordinate (M34) at (0.865, -0.315);
+
+        \draw[dashed, graymuted, line width=0.9pt] (S2)--(S4) (S3)--(S4) (S1)--(S4);
+        \fill[navyaccent!9, opacity=0.7] (S1)--(S2)--(S3)--cycle;
+        \draw[blackmain, line width=1.4pt] (S1)--(S2)--(S3)--cycle;
+
+        % Eje entre puntos medios M12 y M34
+        \draw[navyaccent, line width=1.35pt] (-1.35, 0.71) -- (M12);
+        \draw[navyaccent, line width=1.1pt, dotted] (M12) -- (M34);
+        \draw[navyaccent, line width=1.35pt] (M34) -- (1.55, -0.63);
+        \fill[navyaccent] (M12) circle (2.2pt);
+        \fill[navyaccent] (M34) circle (2.2pt);
+
+        \fill[pureblack] (S1) circle (2.2pt) node[above left=1pt, font=\scriptsize\bfseries] {$1$};
+        \fill[pureblack] (S2) circle (2.2pt) node[below left=1pt, font=\scriptsize\bfseries] {$2$};
+        \fill[pureblack] (S3) circle (2.2pt) node[below right=1pt, font=\scriptsize\bfseries] {$3$};
+        \fill[graymuted] (S4) circle (2pt) node[above right=0pt, font=\scriptsize\bfseries] {$4$};
+
+        \draw[-{Stealth[length=1.9mm]}, navyaccent, line width=1.1pt] (1.35, -0.30) arc (70:290:0.18 and 0.34);
+        \node[font=\footnotesize\bfseries, align=center] at (0,-1.72) {$3$ ejes arista--arista opuesta\\[-1pt]\scriptsize\color{graymuted}$3$ giros de $180^\circ$: $(1\;2)(3\;4)$, etc.};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Sumemos las simetrías físicas realizables en $\R^3$ sin deformar ni espejar el tetraedro ($\det R = +1$ en $\R^3$):
+\begin{itemize}
+    \item \textbf{Identidad ($1$ elemento):} $e$.
+    \item \textbf{Ejes vértice--cara opuesta ($4 \times 2 = 8$ elementos):} Al fijar un vértice (por ejemplo $1$) y rotar $\pm 120^\circ$ el triángulo basal $(2\;3\;4)$, obtenemos los ocho $3$-ciclos de $\Sym_4$, todos con signo $(-1)^{3-1} = +1$.
+    \item \textbf{Ejes arista--arista opuesta ($3$ elementos):} Al girar $180^\circ$ alrededor de la recta que une el punto medio de la arista $12$ con el de la opuesta $34$, se intercambian simultáneamente ambos pares produciendo $(1\;2)(3\;4)$, $(1\;3)(2\;4)$ y $(1\;4)(2\;3)$, todos con signo $(-1)(-1) = +1$.
+\end{itemize}
+El conteo total es $1 + 8 + 3 = 12 = |\Alt_4|$. ¿Dónde quedaron las $12$ permutaciones impares restantes? Cada una requiere una reflexión en $\R^3$ ($\det M = -1$): por ejemplo, reflejar el tetraedro respecto al plano perpendicular a la arista $12$ que pasa por $3$ y $4$ deja fijos $3, 4$ e intercambia únicamente $1 \leftrightarrow 2$, realizando la transposición $(1\;2) \notin \Alt_4$. Así, la geometría tridimensional del tetraedro distingue exactamente la mitad par $\Alt_4$ de la mitad impar $\Sym_4 \setminus \Alt_4$.
+
+\end{document}

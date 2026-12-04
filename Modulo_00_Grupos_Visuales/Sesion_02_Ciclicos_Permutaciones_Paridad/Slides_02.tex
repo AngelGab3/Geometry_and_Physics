@@ -1,0 +1,819 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{../../Common/course_slides}
+\usepackage{../../Common/course_macros}
+\usepackage[spanish,provide=*]{babel}
+\usepackage{array}
+
+\title[Sesión 02: Cíclicos, $\Sym_n$ y Paridad]{Grupos Cíclicos $\Cyc_n$, Permutaciones $\Sym_n$ y Paridad}
+\subtitle{¿Por qué las rotaciones forman un club cerrado y las reflexiones solas no?}
+\author{Geometría y Física I}
+\institute{}
+\date{}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+% ---------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ---------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 2: APERTURA EN FRÍO (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Relaciones Diédricas, Isometrías y Cartografía de Cayley}
+  \vspace{0.1cm}
+  \footnotesize
+  Responde en tu cuaderno sin apuntes (anota tu nivel de confianza $1\text{--}3$ antes de verificar):
+  \vspace{0.25cm}
+  \begin{enumerate}\itemsep11pt
+    \item En el grupo del cuadrado $\Dih_4 = \langle r, f \mid r^4 = e,\; f^2 = e,\; r f = f r^3 \rangle$, reduce la palabra $w = r f r$ a su forma normal $f^a r^b$ ($a \in \{0,1\}$, $0 \le b < 4$).
+    \item Dada la matriz $M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$, calcula $M^T M$, $\det M$ y $\Tr M$. ¿Qué transformación geométrica del cuadrado realiza en $\R^2$?
+    \item En un grafo de Cayley dirigido, ¿qué relación algebraica expresa un ciclo cerrado de $k$ flechas consecutivas de un mismo color?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 3 (A): EXPERIMENTO - ROTACIONES FRENTE A REFLEXIONES
+% ---------------------------------------------------------------------
+\begin{frame}{Cerradura en Rotaciones frente a Reflexiones del Triángulo}
+  \vspace{0.05cm}
+  \footnotesize
+  En el grupo $\Dih_3$ del triángulo equilátero, separa sus $6$ simetrías en dos listas: las rotaciones $\mathcal{R}_+ = \{e, r, r^2\}$ y las reflexiones $\mathcal{R}_- = \{f, fr, fr^2\}$. Trabaja en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Productos puros:} Calcula $r \cdot r^2$, $r^2 \cdot r^2$ y el inverso de cada elemento de $\mathcal{R}_+$. ¿Algún resultado sale de $\mathcal{R}_+$?
+    \item[(b)] \textbf{Choque de espejos:} Calcula $f \cdot (fr)$ y $(fr) \cdot (fr^2)$ usando $rf = fr^2$. ¿Pertenecen al conjunto $\mathcal{R}_-$? ¿Está la identidad $e$ en $\mathcal{R}_-$?
+    \item[(c)] \textbf{Espejo mínimo:} Examina el par $H = \{e, f\}$. ¿Cumple cerradura, existencia de identidad e inversos?
+    \item[(d)] \textbf{Hipótesis:} ¿Qué condiciones exactas necesita un subconjunto $H \subseteq G$ para funcionar como un grupo autónomo por derecho propio?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 4 (B): RESOLUCIÓN - CRITERIO DE SUBGRUPO
+% ---------------------------------------------------------------------
+\begin{frame}{El Criterio de Subgrupo y la Falla de las Reflexiones Puras}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Definición: Subgrupo ($H \le G$)}
+        \scriptsize
+        Un subconjunto $H \subseteq G$ es un \term{subgrupo} de $G$ si es un grupo con la operación heredada:
+        \[
+          \eqbox{e \in H, \quad a,b \in H \implies ab \in H, \quad a \in H \implies a^{-1} \in H}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Rotaciones ($\Cyc_3 \le \Dih_3$):} Cierran bajo suma angular módulo $3$ ($\det M = +1$ multiplicado por $+1$ da $+1$).
+        \item \textbf{Reflexiones puras ($\mathcal{R}_-$):} Fallan doblemente: $e \notin \mathcal{R}_-$ y el producto de dos espejos es una rotación: $(fr^a)(fr^b) = r^{b-a} \in \Cyc_3$.
+        \item \textbf{Un espejo aislado ($\{e, f\} \le \Dih_3$):} Sí cierra porque $f^2 = e$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.75]
+          % D3 global
+          \draw[rounded corners=6pt, draw=blackmain, fill=creambg, thick] (-2.0,-1.55) rectangle (2.0,1.55);
+          \node[font=\scriptsize\bfseries, color=blackmain] at (0, 1.30) {Sistema completo $\Dih_3$ ($6$ elementos)};
+          % C3 cerrado
+          \draw[rounded corners=4pt, draw=orangeacc, fill=orangebg, line width=1.2pt] (-1.8,0.05) rectangle (1.8,1.02);
+          \node[font=\scriptsize\bfseries, color=orangeacc] at (-1.05, 0.72) {$\Cyc_3 \le \Dih_3$};
+          \node[font=\scriptsize] at (0.65, 0.52) {$\{e,\; r,\; r^2\}$};
+          \node[font=\tiny, color=graymuted] at (-0.85, 0.30) {Club cerrado};
+          % R- abierto
+          \draw[rounded corners=4pt, draw=navyaccent, dashed, fill=navyaccent!8, line width=1.1pt] (-1.8,-1.28) rectangle (1.8,-0.25);
+          \node[font=\scriptsize\bfseries, color=navyaccent, anchor=west] at (-1.70, -0.56) {$\mathcal{R}_-$ (no cierra)};
+          \node[font=\scriptsize] at (0.72, -0.85) {$\{f,\; fr,\; fr^2\}$};
+          % Flecha de fuga
+          \draw[-{Stealth[length=2mm]}, navyaccent, line width=1.1pt] (0.85, -0.32) to[out=65, in=-65] node[right=1pt, font=\tiny\bfseries] {$(fr)f = r^2$} (0.85, 0.25);
+        \end{tikzpicture}%
+      }{Dos reflexiones abandonan $\mathcal{R}_-$ y caen en $\Cyc_3$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 5 (A): EXPERIMENTO - TABLAS DE MULTIPLICACIÓN
+% ---------------------------------------------------------------------
+\begin{frame}{Patrones de Filas, Columnas y Diagonal en Tablas de Multiplicación}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera las tablas donde la fila $g$ y la columna $h$ registran el producto $g \cdot h$ (derecha-a-izquierda):
+  \vspace{0.16cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Tabla parcial de $\Cyc_4 = \{e, r, r^2, r^3\}$:} En la fila de $r^2$, ¿pueden aparecer dos celdas iguales? Completa mentalmente las filas de $r^2$ y $r^3$.
+    \item[(b)] \textbf{Búsqueda inversa:} En cualquier fila de una tabla de grupo, ¿por qué todo elemento $y \in G$ debe aparecer al menos una vez y como máximo una vez?
+    \item[(c)] \textbf{Simetría diagonal:} Compara en $\Dih_3$ las celdas $(r, f)$ (producto $rf$) y $(f, r)$ (producto $fr$). ¿Es simétrica la tabla de $\Dih_3$ respecto a la diagonal principal?
+    \item[(d)] \textbf{Regla visual:} Si particionamos la tabla de $\Dih_3$ ordenando primero $\Cyc_3$ y luego $\mathcal{R}_-$, ¿qué colores ocupan los cuatro bloques $3\times 3$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 6 (B): RESOLUCIÓN - TABLAS DE CAYLEY Y CUADRADO LATINO
+% ---------------------------------------------------------------------
+\begin{frame}{Tablas de Cayley: Propiedad de Cuadrado Latino y Conmutatividad}
+  \begin{columns}[c]
+    \begin{column}{0.51\textwidth}
+      \begin{block}{Leyes de Lectura de una Tabla de Cayley}
+        \scriptsize
+        En la tabla de $G$ (entrada $(g, h) \mapsto g \cdot h$):
+        \begin{itemize}\itemsep2pt
+          \item \textbf{Cuadrado latino:} Cada elemento aparece \emph{exactamente una vez} por fila y por columna ($g h_1 = g h_2 \implies h_1 = h_2$).
+          \item \textbf{Test de abeliano:} $G$ es abeliano $\iff$ la tabla es simétrica respecto a la diagonal principal ($gh = hg$).
+        \end{itemize}
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      En la tabla por bloques de $\Dih_3$, el bloque superior izquierdo ($\Cyc_3 \times \Cyc_3$) se queda dentro de $\Cyc_3$, mientras que $\mathcal{R}_- \times \mathcal{R}_-$ escapa al bloque naranja.
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.68]
+          % C4 arriba
+          \begin{scope}[yshift=1.95cm]
+            \node[font=\scriptsize\bfseries] at (1.0, 1.5) {$\Cyc_4$ (diagonal simétrica)};
+            \foreach \lbl [count=\k from 0] in {$e$,$r$,$r^2$,$r^3$} {
+              \node[font=\tiny\bfseries] at (\k*0.5+0.25, 1.15) {\lbl};
+              \node[font=\tiny\bfseries] at (-0.28, 0.75-\k*0.42) {\lbl};
+            }
+            \foreach \r in {0,...,3} {
+              \foreach \c in {0,...,3} {
+                \pgfmathtruncatemacro{\val}{mod(\r+\c,4)}
+                \ifnum\val=0 \fill[orangebg] (\c*0.5, 0.54-\r*0.42) rectangle (\c*0.5+0.5, 0.96-\r*0.42); \fi
+                \ifnum\val=1 \fill[orangeacc!22] (\c*0.5, 0.54-\r*0.42) rectangle (\c*0.5+0.5, 0.96-\r*0.42); \fi
+                \ifnum\val=2 \fill[orangeacc!42] (\c*0.5, 0.54-\r*0.42) rectangle (\c*0.5+0.5, 0.96-\r*0.42); \fi
+                \ifnum\val=3 \fill[orangeacc!62] (\c*0.5, 0.54-\r*0.42) rectangle (\c*0.5+0.5, 0.96-\r*0.42); \fi
+              }
+            }
+            \draw[dashed, navyaccent!45, thick] (0,0.96)--(2.0,-0.72);
+            \foreach \r in {0,...,3} {
+              \foreach \c in {0,...,3} {
+                \pgfmathtruncatemacro{\val}{mod(\r+\c,4)}
+                \ifnum\val=0 \node[font=\tiny] at (\c*0.5+0.25, 0.75-\r*0.42) {$e$}; \fi
+                \ifnum\val=1 \node[font=\tiny] at (\c*0.5+0.25, 0.75-\r*0.42) {$r$}; \fi
+                \ifnum\val=2 \node[font=\tiny] at (\c*0.5+0.25, 0.75-\r*0.42) {$r^2$}; \fi
+                \ifnum\val=3 \node[font=\tiny] at (\c*0.5+0.25, 0.75-\r*0.42) {$r^3$}; \fi
+              }
+            }
+            \draw[blackmain!70, thin] (0,-0.72) grid[xstep=0.5,ystep=0.42] (2.0,0.96);
+          \end{scope}
+          % D3 bloques abajo
+          \begin{scope}[yshift=-0.95cm, xshift=-0.45cm]
+            \node[font=\scriptsize\bfseries] at (1.5, 0.98) {Bloques de $\Dih_3$ ($\Cyc_3$ vs. $\mathcal{R}_-$)};
+            \fill[orangeacc!25] (0, -0.3) rectangle (1.5, 0.72);
+            \fill[navyaccent!18] (1.5, -0.3) rectangle (3.0, 0.72);
+            \fill[navyaccent!18] (0, -1.32) rectangle (1.5, -0.3);
+            \fill[orangeacc!25] (1.5, -1.32) rectangle (3.0, -0.3);
+            \draw[blackmain, thick] (0,-1.32) rectangle (3.0,0.72);
+            \draw[blackmain, thick] (1.5,-1.32)--(1.5,0.72) (0,-0.3)--(3.0,-0.3);
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0.75, 0.21) {$\Cyc_3$ (cerrado)};
+            \node[font=\tiny\bfseries, color=navyaccent] at (2.25, 0.21) {$\mathcal{R}_-$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (0.75, -0.81) {$\mathcal{R}_-$};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (2.25, -0.81) {$\Cyc_3$ (fuga)};
+          \end{scope}
+        \end{tikzpicture}%
+      }{Cuadrado latino y simetría diagonal vs. estructura por bloques.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 7 (A): EXPERIMENTO - ÓRBITAS EN C6 Y RELOJ Z6
+% ---------------------------------------------------------------------
+\begin{frame}{Órbitas de Rotores y Aritmética de Reloj en Seis Pasos}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera un rotor simétrico de $6$ aspas ($\Cyc_6 = \langle r \mid r^6 = e \rangle$) donde $r$ gira $60^\circ$. Trabaja en tu cuaderno:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Potencias paso a paso:} Lista los elementos distintos que visitas aplicando repetidamente $r^2$ ($120^\circ$) desde $e$, y haz lo mismo con $r^3$ ($180^\circ$) y con $r^5$ ($300^\circ$).
+    \item[(b)] \textbf{Traducción a reloj:} Si identificamos cada giro $r^k$ con la marca horaria $k \in \{0, 1, 2, 3, 4, 5\}$ de un reloj de $6$ horas, ¿a qué operación numérica sobre $\{0,\dots,5\}$ corresponde multiplicar $r^a \cdot r^b$?
+    \item[(c)] \textbf{Inversos modulares:} En el reloj $\Z_6$, ¿qué número sumado con $4$ te devuelve al $0$? ¿Qué potencia de $r$ es el inverso de $r^4$?
+    \item[(d)] \textbf{Pregunta clave:} ¿Por qué $r^1$ y $r^5$ recorren las $6$ horas completas mientras $r^2$, $r^3$ y $r^4$ quedan encerrados en órbitas menores?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 8 (B): RESOLUCIÓN - C_n Y Z_n
+% ---------------------------------------------------------------------
+\begin{frame}{Grupos Cíclicos $\Cyc_n$ y Suma Modular $\Z_n$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Equivalencia entre Giros $\Cyc_n$ y Reloj $\Z_n$}
+        \scriptsize
+        Todo grupo generado por un único elemento de orden $n$ cumple la regla de exponentes modulares:
+        \[
+          \eqbox{r^a \cdot r^b = r^{(a+b) \bmod n} \;\longleftrightarrow\; (\Z_n, +_n)}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Abelianidad automática:} Como $a + b \equiv b + a \pmod n$, todo grupo cíclico es abeliano.
+        \item \textbf{Inverso aditivo vs. rotacional:} $(r^a)^{-1} = r^{n-a}$ ($-a \bmod n$).
+        \item \textbf{Subgrupos de $\Cyc_6$:} $\{e\}$ (orden $1$), $\{e, r^3\}$ (orden $2$), $\{e, r^2, r^4\}$ (orden $3$) y $\Cyc_6$ (orden $6$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          \draw[graymuted!45, thin] (0,0) circle (1.55);
+          \foreach \j in {0,...,5} {
+            \coordinate (H\j) at ({90-\j*60}:1.55);
+          }
+          % Triangulo r^2 (naranja)
+          \draw[orangeacc, line width=1.3pt] (H0)--(H2)--(H4)--cycle;
+          % Diametro r^3 (azul)
+          \draw[navyaccent, line width=1.3pt, dashed] (H0)--(H3);
+          \foreach \j in {0,...,5} {
+            \fill[creambg] (H\j) circle (7pt);
+            \draw[blackmain, thick] (H\j) circle (7pt);
+            \node[font=\scriptsize\bfseries] at (H\j) {$\j$};
+          }
+          \node[font=\tiny\bfseries, color=orangeacc] at (-1.55, -1.55) {$\langle r^2 \rangle$ (orden $3$)};
+          \node[font=\tiny\bfseries, color=navyaccent] at (1.55, -1.55) {$\langle r^3 \rangle$ (orden $2$)};
+        \end{tikzpicture}%
+      }{El reloj $\Z_6$ aloja subgrupos cerrados según los divisores de $6$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 9 (A): EXPERIMENTO - POLÍGONOS ESTRELLADOS EN C8
+% ---------------------------------------------------------------------
+\begin{frame}{Cuerdas Poligonales y Saltos que Recorren Todos los Vértices}
+  \vspace{0.05cm}
+  \footnotesize
+  Marca $8$ puntos equidistantes numerados $0, 1, \dots, 7$ en una circunferencia ($\Cyc_8$). Empezando en $0$, dibuja las cuerdas que saltan $k$ pasos por vez: $0 \to k \to 2k \to \dots \pmod 8$.
+  \vspace{0.16cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Saltos $k=1$ y $k=4$:} ¿Cuántos vértices distintos visita cada trayectoria antes de volver al $0$?
+    \item[(b)] \textbf{Salto $k=3$:} Traza la secuencia $0 \to 3 \to 6 \to 1 \to \dots$ hasta regresar a $0$. ¿Quedó algún vértice sin visitar? ¿Qué figura geométrica dibujaste?
+    \item[(c)] \textbf{Salto $k=6$:} ¿Qué polígono aparece al saltar de $6$ en $6$? ¿Cómo se compara con $k=2$?
+    \item[(d)] \textbf{Fórmula:} Relaciona el número de vértices visitados (el orden de $r^k$) con $n = 8$ y $\gcd(k, 8)$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 10 (B): RESOLUCIÓN - ORDEN Y GENERADORES COPRIMOS
+% ---------------------------------------------------------------------
+\begin{frame}{Polígonos Estrellados y Criterio de Generación Coprima}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Orden de $r^k$ y Criterio de Generación}
+        \scriptsize
+        En $\Cyc_n = \langle r \mid r^n = e \rangle$, para todo $k \in \Z$:
+        \[
+          \eqbox{\operatorname{ord}(r^k) = \frac{n}{\gcd(k, n)}}
+        \]
+        Por tanto, $r^k$ genera todo $\Cyc_n$ $\iff$ $\eqbox{\gcd(k, n) = 1}$.
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Justificación:} $(r^k)^m = e \iff n \mid km$; el menor múltiplo común positivo es $km = \operatorname{mcm}(k,n) = \frac{kn}{\gcd(k,n)}$.
+        \item En $\Cyc_8$, solo $k \in \{1, 3, 5, 7\}$ generan los $8$ vértices ($r^3$ y $r^5$ trazan el octagrama $\{8/3\}$); en cambio, $r^2$ y $r^6$ generan el cuadrado de orden $4$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.78]
+          % Cuadrado k=2 arriba izq
+          \begin{scope}[xshift=-1.35cm]
+            \foreach \j in {0,...,7} { \coordinate (A\j) at ({90-\j*45}:1.1); }
+            \draw[graymuted!35] (0,0) circle (1.1);
+            \draw[navyaccent, line width=1.2pt] (A0)--(A2)--(A4)--(A6)--cycle;
+            \foreach \j in {0,...,7} { \fill[blackmain] (A\j) circle (1.5pt); }
+            \node[font=\tiny\bfseries, color=navyaccent] at (0,-1.42) {$r^2$: orden $8/2=4$};
+          \end{scope}
+          % Octagrama k=3 arriba der
+          \begin{scope}[xshift=1.45cm]
+            \foreach \j in {0,...,7} { \coordinate (B\j) at ({90-\j*45}:1.1); }
+            \draw[graymuted!35] (0,0) circle (1.1);
+            \foreach \j [evaluate=\j as \jn using {int(mod(\j+3,8))}] in {0,...,7} {
+              \draw[orangeacc, line width=1.1pt] (B\j)--(B\jn);
+            }
+            \foreach \j in {0,...,7} { \fill[blackmain] (B\j) circle (1.5pt); }
+            \node[font=\tiny\bfseries, color=orangeacc] at (0,-1.42) {$r^3$: orden $8/1=8$};
+          \end{scope}
+        \end{tikzpicture}%
+      }{Solo los pasos coprimos con $8$ conectan los $8$ vértices.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 11 (A): EXPERIMENTO - RIGIDEZ DEL CUADRADO VS S4
+% ---------------------------------------------------------------------
+\begin{frame}{Reordenamientos de Vértices: Rigidez frente a Libertad Total}
+  \vspace{0.05cm}
+  \footnotesize
+  Retomemos la pregunta abierta de la Sesión 01 sobre placas numeradas en el plano:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Conteo libre:} ¿De cuántas maneras distintas pueden reordenarse las $3$ etiquetas $\{1, 2, 3\}$ del triángulo, y de cuántas maneras las $4$ etiquetas $\{1, 2, 3, 4\}$ del cuadrado, si no exigimos conservar longitudes?
+    \item[(b)] \textbf{Deformación prohibida:} En el cuadrado numerado $1,2,3,4$ en sentido antihorario, considera el reordenamiento que intercambia únicamente $1 \leftrightarrow 2$ y deja quietos a $3$ y $4$. ¿Qué sucede con la distancia entre las esquinas $1$ y $3$?
+    \item[(c)] \textbf{Comparación $3$ vs. $4$:} ¿Por qué todo reordenamiento de $\{1, 2, 3\}$ sí corresponde a una isometría rígida de $\Dih_3$, pero solo $8$ de los $24$ de $\{1, 2, 3, 4\}$ pertenecen a $\Dih_4$?
+    \item[(d)] \textbf{Abstracción:} Si olvidamos la métrica y conservamos únicamente las biyecciones de $\{1,\dots,n\}$, ¿cumplen las cuatro reglas de un grupo?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 12 (B): RESOLUCIÓN - GRUPO SIMÉTRICO S_n
+% ---------------------------------------------------------------------
+\begin{frame}{El Grupo Simétrico $\Sym_n$ y la Inmersión Geométrica de $\Dih_n$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{El Grupo Simétrico $\Sym_n$}
+        \scriptsize
+        Las biyecciones $\sigma: \{1,\dots,n\} \to \{1,\dots,n\}$ bajo composición forman el \term{grupo simétrico} $\Sym_n$, de orden:
+        \[
+          \eqbox{|\Sym_n| = n!}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Triángulo ($n=3$):} Todos los pares están a igual distancia; por eso $\Dih_3 = \Sym_3$ ($6 = 3!$).
+        \item \textbf{Cuadrado ($n=4$):} Las diagonales ($1\text{--}3$, $2\text{--}4$) son más largas que los lados; las isometrías deben mandar aristas en aristas y diagonales en diagonales, restringiendo $\Dih_4 \le \Sym_4$ ($8 < 24$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          % Cuadrado sano izq
+          \begin{scope}[xshift=-1.4cm]
+            \fill[orangebg] (-0.75,-0.75) rectangle (0.75,0.75);
+            \draw[blackmain, thick] (-0.75,-0.75) rectangle (0.75,0.75);
+            \draw[navyaccent, dashed, thick] (0.75,0.75)--(-0.75,-0.75);
+            \node[above right, font=\tiny\bfseries] at (0.75,0.75) {$1$};
+            \node[above left, font=\tiny\bfseries] at (-0.75,0.75) {$2$};
+            \node[below left, font=\tiny\bfseries] at (-0.75,-0.75) {$3$};
+            \node[below right, font=\tiny\bfseries] at (0.75,-0.75) {$4$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (0,-1.25) {$d(1,3)=\sqrt{2}\,\ell$};
+          \end{scope}
+          % Permutado (1 2) der -> reloj de arena
+          \begin{scope}[xshift=1.5cm]
+            \draw[orangeacc, thick] (-0.75,0.75)--(0.75,0.75)--(-0.75,-0.75)--(0.75,-0.75)--cycle;
+            \node[above left, font=\tiny\bfseries, color=orangeacc] at (-0.75,0.75) {$1$};
+            \node[above right, font=\tiny\bfseries, color=orangeacc] at (0.75,0.75) {$2$};
+            \node[below left, font=\tiny\bfseries] at (-0.75,-0.75) {$3$};
+            \node[below right, font=\tiny\bfseries] at (0.75,-0.75) {$4$};
+            \node[font=\tiny\bfseries, color=orangeacc] at (0,-1.25) {$1\leftrightarrow 2$: rompe $1\text{--}3$};
+          \end{scope}
+        \end{tikzpicture}%
+      }{La transposición $(1\;2) \in \Sym_4$ cruza bordes y no es simetría de $\Dih_4$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 13 (A): EXPERIMENTO - NOTACIÓN DE DOS FILAS A CICLOS
+% ---------------------------------------------------------------------
+\begin{frame}{Rastreo de Trayectorias Cerradas en Notación de Dos Filas}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera la permutación $\sigma \in \Sym_6$ escrita como tabla superior-inferior (arriba $i$, abajo $\sigma(i)$):
+  \[
+    \sigma = \begin{pmatrix} 1 & 2 & 3 & 4 & 5 & 6 \\ 4 & 1 & 6 & 2 & 5 & 3 \end{pmatrix}.
+  \]
+  Resuelve en tu cuaderno siguiendo la composición \textbf{derecha-a-izquierda}:
+  \vspace{0.12cm}
+  \begin{enumerate}\itemsep5.5pt
+    \item[(a)] \textbf{Órbita desde $1$:} Empieza en $1$ y sigue $\sigma(1), \sigma(\sigma(1)), \dots$ hasta regresar a $1$. ¿Qué ocurre con $3$, $6$ y $5$?
+    \item[(b)] \textbf{Producto derecha-a-izquierda:} Toma $\alpha = (1\;2)$ (intercambia $1 \leftrightarrow 2$, fija $3$) y $\beta = (2\;3)$. Calcula imagen por imagen $\alpha \cdot \beta = (1\;2)(2\;3)$ aplicando \emph{primero} $\beta$ y \emph{luego} $\alpha$.
+    \item[(c)] \textbf{Orden invertido:} Ahora calcula $\beta \cdot \alpha = (2\;3)(1\;2)$. ¿Obtienes el mismo ciclo?
+    \item[(d)] \textbf{Verificación de inversos:} ¿Cómo se invierte un ciclo $(a_1\;a_2\;a_3)$ siguiendo sus flechas al revés?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 14 (B): RESOLUCIÓN - CICLOS DISJUNTOS Y DERECHA-A-IZQUIERDA
+% ---------------------------------------------------------------------
+\begin{frame}{Compresión en Ciclos Disjuntos y Composición Derecha-a-Izquierda}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Notación de Ciclos y Regla Derecha-a-Izquierda}
+        \scriptsize
+        El ciclo $(a_1\;a_2\;\dots\;a_k)$ envía $a_1 \mapsto a_2 \mapsto \dots \mapsto a_k \mapsto a_1$ (los puntos fijos se omiten). Al componer, actúa primero la permutación de la \textbf{derecha}:
+        \[
+          \eqbox{(1\;2)(2\;3) = (1\;2\;3)} \qquad \text{pero} \qquad (2\;3)(1\;2) = (1\;3\;2).
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Rastreo de $(1\;2)(2\;3)$:} $1 \xrightarrow{(2\;3)} 1 \xrightarrow{(1\;2)} 2$; $2 \xrightarrow{(2\;3)} 3 \xrightarrow{(1\;2)} 3$; $3 \xrightarrow{(2\;3)} 2 \xrightarrow{(1\;2)} 1$.
+        \item \textbf{Inverso de un ciclo:} Invertir el sentido de todas sus flechas, $(a_1\;a_2\;\dots\;a_k)^{-1} = (a_k\;\dots\;a_2\;a_1) = (a_1\;a_k\;\dots\;a_2)$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          % Orbitas disjuntas de sigma = (1 4 2)(3 6)
+          \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c1) at (-1.2, 1.0) {$1$};
+          \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c4) at (-0.2, 0.25) {$4$};
+          \node[circle, draw=orangeacc, fill=orangebg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c2) at (-1.8, -0.2) {$2$};
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (c1) to[bend left=12] (c4);
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (c4) to[bend left=12] (c2);
+          \draw[-{Stealth[length=1.8mm]}, orangeacc, thick] (c2) to[bend left=12] (c1);
+
+          \node[circle, draw=navyaccent, fill=creambg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c3) at (0.85, 0.9) {$3$};
+          \node[circle, draw=navyaccent, fill=creambg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c6) at (0.85, -0.25) {$6$};
+          \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (c3) to[bend left=22] (c6);
+          \draw[-{Stealth[length=1.8mm]}, navyaccent, thick] (c6) to[bend left=22] (c3);
+
+          \node[circle, draw=graymuted, fill=creambg, thick, minimum size=16pt, inner sep=1pt, font=\scriptsize\bfseries] (c5) at (1.9, 0.3) {$5$};
+          \draw[-{Stealth[length=1.5mm]}, graymuted, thick] (c5) to[out=55, in=125, looseness=4] (c5);
+
+          \node[font=\scriptsize\bfseries, color=blackmain] at (0, -0.95) {$\sigma = (1\;4\;2)(3\;6)$};
+        \end{tikzpicture}%
+      }{La notación en ciclos disjuntos parte el conjunto en órbitas cerradas.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 15 (A): EXPERIMENTO - CONMUTATIVIDAD Y ORDEN DE CICLOS DISJUNTOS
+% ---------------------------------------------------------------------
+\begin{frame}{Independencia y Periodicidad de Ciclos sin Vértices en Común}
+  \vspace{0.05cm}
+  \footnotesize
+  Compara en $\Sym_5$ las permutaciones disjuntas $\alpha = (1\;2)$ y $\gamma = (3\;4\;5)$, frente a las permutaciones solapadas $\alpha = (1\;2)$ y $\beta = (2\;3)$:
+  \vspace{0.16cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Conmutatividad:} Evalúa $\alpha\gamma$ y $\gamma\alpha$ sobre $1, 2, 3, 4, 5$. ¿Por qué dos ciclos sin elementos compartidos siempre conmutan?
+    \item[(b)] \textbf{Potencias de $\sigma = (1\;2)(3\;4\;5)$:} Usando $\alpha\gamma = \gamma\alpha$, calcula $\sigma^2, \sigma^3, \sigma^4, \sigma^5, \sigma^6$. ¿Cuál es el menor $m \ge 1$ que devuelve $e$?
+    \item[(c)] \textbf{Trampa con solapamiento:} Tanto $\alpha=(1\;2)$ como $\beta=(2\;3)$ tienen orden $2$. ¿Cuál es el orden de su producto $\alpha\beta = (1\;2\;3)$?
+    \item[(d)] \textbf{Regla general:} ¿Qué operación aritmética sobre las longitudes $(\ell_1, \dots, \ell_r)$ da el orden de un producto de ciclos \emph{disjuntos}?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 16 (B): RESOLUCIÓN - ORDEN VIA MCM
+% ---------------------------------------------------------------------
+\begin{frame}{Conmutatividad y Orden de Productos de Ciclos Disjuntos}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Teorema de Ciclos Disjuntos y Orden}
+        \scriptsize
+        Toda permutación $\sigma \in \Sym_n$ se factoriza de modo único en ciclos disjuntos $c_1 \cdots c_r$, los cuales conmutan ($c_i c_j = c_j c_i$). Si sus longitudes son $\ell_1, \dots, \ell_r$:
+        \[
+          \eqbox{\operatorname{ord}(\sigma) = \operatorname{mcm}(\ell_1, \ell_2, \dots, \ell_r)}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Mecanismo:} $\sigma^m = c_1^m \cdots c_r^m = e \iff \ell_j \mid m$ simultáneamente para todo $j$.
+        \item \textbf{Advertencia:} Si los ciclos se solapan, \textbf{no} aplica el $\operatorname{mcm}$: $\operatorname{ord}(1\;2) = \operatorname{ord}(2\;3) = 2$, pero $\operatorname{ord}\bigl((1\;2)(2\;3)\bigr) = 3$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Estructuras Cíclicas en $\Sym_4$ y $\Sym_5$}
+        \scriptsize
+        \begin{center}
+        \begin{tabular}{@{}lcc@{}}
+          \hline
+          \textbf{Ejemplo} & \textbf{Longitudes} & \textbf{Orden} \\
+          \hline
+          $(1\;3)$ & $(2)$ & $2$ \\
+          $(1\;4)(2\;3)$ & $(2, 2)$ & $\operatorname{mcm}(2,2)=2$ \\
+          $(1\;2\;3)$ & $(3)$ & $3$ \\
+          $(1\;2\;3\;4)$ & $(4)$ & $4$ \\
+          $(1\;2)(3\;4\;5)$ & $(2, 3)$ & $\operatorname{mcm}(2,3)=6$ \\
+          \hline
+        \end{tabular}
+        \end{center}
+        \vspace{2pt}
+        El orden máximo en $\Sym_4$ es $4$, mientras en $\Sym_5$ aparece orden $6 = \operatorname{mcm}(2,3)$.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 17 (A): EXPERIMENTO - FACTORIZACIÓN EN TRANSPOSICIONES
+% ---------------------------------------------------------------------
+\begin{frame}{Construcción de Ciclos Largos mediante Intercambios de Dos Elementos}
+  \vspace{0.05cm}
+  \footnotesize
+  Una \term{transposición} $(a\;b)$ intercambia únicamente dos elementos. Veamos si bastan para fabricar cualquier ciclo:
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Prueba directa:} Evalúa de derecha a izquierda $(1\;2)(2\;3)(3\;4)$ y compáralo con $(1\;4)(1\;3)(1\;2)$. ¿Coinciden ambos productos con el $4$-ciclo $(1\;2\;3\;4)$?
+    \item[(b)] \textbf{Producto de transposiciones disjuntas:} Factoriza $\sigma = (1\;2\;3)(4\;5)$ en transposiciones. ¿Cuántas usaste en total?
+    \item[(c)] \textbf{Redundancia:} Inserta $(1\;3)(1\;3) = e$ o reordena intercambios para escribir $(1\;2\;3)$ como producto de $4$ transposiciones en vez de $2$.
+    \item[(d)] \textbf{Conjetura:} ¿Puede variar la \emph{cantidad} de transposiciones, pero acaso la \emph{paridad} (par vs. impar) de esa cantidad parece cambiar?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 18 (B): RESOLUCIÓN - DESCOMPOSICIÓN EN TRANSPOSICIONES
+% ---------------------------------------------------------------------
+\begin{frame}{Descomposición en Transposiciones y No Unicidad de la Longitud}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Factorización de todo $k$-Ciclo}
+        \scriptsize
+        Todo $k$-ciclo se descompone exactamente en $k-1$ transposiciones:
+        \[
+          \eqbox{(a_1\;a_2\;\dots\;a_k) = (a_1\;a_2)(a_2\;a_3)\cdots(a_{k-1}\;a_k)}
+        \]
+        y equivalentemente en $(a_1\;a_k)\cdots(a_1\;a_3)(a_1\;a_2)$. Por tanto, las transposiciones generan todo $\Sym_n$.
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{No unicidad de longitud:} $(1\;2\;3) = (1\;2)(2\;3)$ ($2$ factores) $= (1\;2)(2\;3)(1\;3)(1\;3)$ ($4$ factores).
+        \item \textbf{Duda legítima:} Necesitamos una demostración que garantice que ninguna identidad oculta convierte $m$ par en $m'$ impar.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Longitudes Observadas por Tipo}
+        \scriptsize
+        \begin{center}
+        \begin{tabular}{@{}lcc@{}}
+          \hline
+          \textbf{Permutación} & \textbf{Mínimo $m$} & \textbf{Otras longitudes} \\
+          \hline
+          $e$ & $0$ & $2, 4, 6, \dots$ \\
+          $(1\;2)$ & $1$ & $3, 5, 7, \dots$ \\
+          $(1\;2\;3)$ & $2$ & $4, 6, 8, \dots$ \\
+          $(1\;2\;3\;4)$ & $3$ & $5, 7, 9, \dots$ \\
+          $(1\;2)(3\;4)$ & $2$ & $4, 6, 8, \dots$ \\
+          \hline
+        \end{tabular}
+        \end{center}
+        \vspace{2pt}
+        En cada renglón cambian los enteros, pero jamás salta la paridad de la columna.
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 19 (A): EXPERIMENTO - HILOS Y POLINOMIO ALTERNANTE
+% ---------------------------------------------------------------------
+\begin{frame}{Cruces de Hilos y Efecto de un Intercambio sobre $\Delta(x_1, x_2, x_3)$}
+  \vspace{0.05cm}
+  \footnotesize
+  Considera el polinomio de diferencias para $n=3$: $\Delta(x_1, x_2, x_3) = (x_2 - x_1)(x_3 - x_1)(x_3 - x_2)$.
+  \vspace{0.18cm}
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Transposición adyacente:} Intercambia los índices $1 \leftrightarrow 2$ en $\Delta$ (reemplaza $x_1$ por $x_2$ y viceversa). ¿Qué le sucede al signo de $\Delta$?
+    \item[(b)] \textbf{Transposición lejana:} Ahora intercambia $1 \leftrightarrow 3$ en $\Delta$. Calcula factor por factor: ¿cuántos factores cambian de signo?
+    \item[(c)] \textbf{Conteo de cruces:} Dibuja en tu cuaderno los $3$ hilos que conectan entradas $(1,2,3)$ abajo con salidas $(2,3,1)$ arriba para $\sigma = (1\;2\;3)$. ¿Cuántos cruces inevitables aparecen?
+    \item[(d)] \textbf{Conclusión:} Si toda transposición multiplica $\Delta$ por $-1$, ¿pueden coincidir un producto de $m$ transposiciones par y otro de $m'$ impar?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 20 (B): RESOLUCIÓN - BUENA DEFINICIÓN DEL SIGNO
+% ---------------------------------------------------------------------
+\begin{frame}{El Polinomio Alternante y la Ley Multiplicativa del Signo}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Teorema de Invariancia de Paridad ($\sgn$)}
+        \scriptsize
+        Sobre $\Delta(x_1,\dots,x_n) = \prod_{i<j}(x_j-x_i)$, toda transposición $\tau$ cumple $\tau\cdot\Delta = -\Delta$, mientras cualquier $\sigma \in \Sym_n$ cumple $\sigma\cdot\Delta = (-1)^{\operatorname{inv}(\sigma)}\Delta$. Si $\sigma = \tau_1\cdots\tau_m$, entonces $(-1)^m = (-1)^{\operatorname{inv}(\sigma)}$, y queda bien definido:
+        \[
+          \eqbox{\sgn(\sigma) = (-1)^m \in \{\pm 1\}, \quad \sgn(\sigma\pi) = \sgn(\sigma)\sgn(\pi)}
+        \]
+      \end{block}
+      \vspace{0.04cm}
+      \scriptsize
+      \textbf{Signo de un $k$-ciclo:} $\sgn(a_1\;\dots\;a_k) = (-1)^{k-1}$ ($3$-ciclo es par $+1$; $2$-ciclo y $4$-ciclo son impares $-1$).
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.76]
+          \foreach \j [evaluate=\j as \x using {(\j-2)*0.9}] in {1,2,3} {
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=1pt, font=\tiny\bfseries] (b\j) at (\x, -0.7) {$\j$};
+            \node[circle, fill=graymuted!25, inner sep=1.2pt] (m\j) at (\x, 0.25) {};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=1pt, font=\tiny\bfseries] (t\j) at (\x, 1.2) {$\j$};
+          }
+          % (2 3) abajo
+          \draw[navyaccent, line width=1.25pt] (b1)--(m1);
+          \draw[navyaccent, line width=1.25pt] (b2)--(m3);
+          \draw[navyaccent, line width=1.25pt] (b3)--(m2);
+          \fill[pureblack] (0.45, -0.225) circle (2pt);
+          % (1 2) arriba
+          \draw[orangeacc, line width=1.25pt] (m1)--(t2);
+          \draw[orangeacc, line width=1.25pt] (m2)--(t1);
+          \draw[orangeacc, line width=1.25pt] (m3)--(t3);
+          \fill[pureblack] (-0.45, 0.725) circle (2pt);
+          \node[font=\tiny\bfseries, color=navyaccent, right] at (1.02, -0.22) {$(2\;3)$: $-1$};
+          \node[font=\tiny\bfseries, color=orangeacc, right] at (1.02, 0.72) {$(1\;2)$: $-1$};
+          \node[font=\scriptsize\bfseries] at (0,-1.35) {$\sgn\bigl((1\;2)(2\;3)\bigr)=(-1)(-1)=+1$};
+        \end{tikzpicture}%
+      }{Cada piso transpone un par e invierte el signo de $\Delta$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 21 (A): EXPERIMENTO - MATRICES DE PERMUTACIÓN
+% ---------------------------------------------------------------------
+\begin{frame}{Representación Lineal de Permutaciones sobre la Base Canónica de $\R^3$}
+  \vspace{0.05cm}
+  \footnotesize
+  A cada permutación $\sigma \in \Sym_3$ le asociamos la matriz $3\times 3$ llamada $P_\sigma$ cuya columna $j$ es el vector base $\hat{e}_{\sigma(j)}$ ($j=1,2,3$):
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Columnas por permutación:} Escribe explícitamente las matrices $P_{(2\;3)}$ y $P_{(1\;2)}$ en $\R^{3\times 3}$.
+    \item[(b)] \textbf{Producto matricial:} Multiplica $P_{(1\;2)}\, P_{(2\;3)}$ y comprueba en qué columnas quedan los $1$. ¿Coincide con $P_{(1\;2\;3)}$?
+    \item[(c)] \textbf{Ortogonalidad:} Calcula $P_{(1\;2\;3)}^T P_{(1\;2\;3)}$. ¿Por qué toda matriz de permutación preserva longitudes en $\R^n$?
+    \item[(d)] \textbf{Determinante:} Calcula $\det P_{(2\;3)}$, $\det P_{(1\;2)}$ y $\det P_{(1\;2\;3)}$. ¿Qué relación exacta hay con $\sgn(\sigma)$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 22 (B): RESOLUCIÓN - MATRICES P_sigma Y DETERMINANTE
+% ---------------------------------------------------------------------
+\begin{frame}{Matrices de Permutación $P_\sigma$ y el Determinante como Detector de Paridad}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Representación Ortogonal en $\R^n$}
+        \scriptsize
+        Con $(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}$ ($P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$), se cumple:
+        \[
+          \eqbox{P_{\sigma\tau} = P_\sigma P_\tau, \qquad P_\sigma^T = P_{\sigma^{-1}}, \qquad \det P_\sigma = \sgn(\sigma)}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Por qué $\det P_\sigma = \sgn(\sigma)$:} Intercambiar dos columnas de la matriz identidad multiplica $\det$ por $-1$, por lo que $m$ transposiciones aportan $(-1)^m$.
+        \item \textbf{Distinción $\R^2$ vs. $\R^4$ en $\Dih_4$:} El giro $r = (1\;2\;3\;4)$ tiene $\det R(90^\circ)=+1$ en $\R^2$, pero $\det P_r = \sgn(1\;2\;3\;4) = -1$ en $\R^4$; la reflexión $f=(1\;4)(2\;3)$ tiene $\det F_x=-1$ en $\R^2$ y $\det P_f = +1$ en $\R^4$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Ejemplo Explícito en $\Sym_3$}
+        \scriptsize
+        {\setlength{\arraycolsep}{2.5pt}
+        \begin{align*}
+          P_{(1\;2)} P_{(2\;3)}
+          &= \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}
+             \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix} \\
+          &= \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+          = P_{(1\;2\;3)}
+        \end{align*}}
+        \vspace{1pt}
+        Determinantes: $\det P_{(1\;2)} = \det P_{(2\;3)} = -1$,\\[-1pt]
+        y $\det P_{(1\;2\;3)} = +1$.\\[2pt]
+        \emph{(Base del símbolo antisimétrico $\epsilon_{ijk}$ en \texttt{M01}).}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 23 (A): EXPERIMENTO - PARES FRENTE A IMPARES EN S_n
+% ---------------------------------------------------------------------
+\begin{frame}{El Subconjunto Par frente al Subconjunto Impar dentro de $\Sym_n$}
+  \vspace{0.05cm}
+  \footnotesize
+  Divide las permutaciones de $\Sym_n$ ($n \ge 2$) en dos mitades: $\Alt_n = \{\sigma \in \Sym_n : \sgn(\sigma) = +1\}$ (pares) y el resto $\mathcal{I}_n = \{\sigma \in \Sym_n : \sgn(\sigma) = -1\}$ (impares).
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Prueba de subgrupo en $\Alt_n$:} Usa la ley multiplicativa $\sgn(\sigma\tau) = \sgn(\sigma)\sgn(\tau)$ para verificar las tres reglas de subgrupo ($e$, cerradura e inversos) en $\Alt_n$.
+    \item[(b)] \textbf{Falla de las impares:} ¿Pertenece $e$ a $\mathcal{I}_n$? Si $\alpha, \beta \in \mathcal{I}_n$, ¿en qué bando cae $\alpha\beta$? Compara este resultado con $\mathcal{R}_- \subset \Dih_3$.
+    \item[(c)] \textbf{Emparejamiento exacto:} Toma las $3$ permutaciones pares de $\Sym_3$, $\{e, (1\;2\;3), (1\;3\;2)\}$, y multiplica cada una a la izquierda por $(1\;2)$. ¿Qué obtienes?
+    \item[(d)] \textbf{Conteo:} ¿Qué fracción exacta de $\Sym_n$ ocupa $\Alt_n$ para cualquier $n \ge 2$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 24 (B): RESOLUCIÓN - GRUPO ALTERNANTE A_n
+% ---------------------------------------------------------------------
+\begin{frame}{El Grupo Alternante $\Alt_n$ y la Partición Exacta a la Mitad}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{El Grupo Alternante $\Alt_n \le \Sym_n$}
+        \scriptsize
+        Las permutaciones pares forman el \term{grupo alternante} $\Alt_n \le \Sym_n$, con tamaño ($n \ge 2$):
+        \[
+          \eqbox{|\Alt_n| = \frac{n!}{2}}
+        \]
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \begin{itemize}\itemsep2.5pt
+        \item \textbf{Biyección par $\leftrightarrow$ impar:} La función $\Phi(\sigma) = (1\;2)\sigma$ invierte el signo, $\sgn\bigl((1\;2)\sigma\bigr) = -\sgn(\sigma)$, y su inversa es ella misma porque $(1\;2)^2 = e$.
+        \item \textbf{Analogía con $\Cyc_n \le \Dih_n$:} Así como $\Cyc_n$ contiene la mitad de orientaciones $+1$ en $\Dih_n$, $\Alt_n$ contiene la mitad de signo $+1$ en $\Sym_n$.
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          % Caja A_3 arriba
+          \draw[rounded corners=4pt, draw=orangeacc, fill=orangebg, thick] (-2.1, 0.35) rectangle (2.1, 1.45);
+          \node[font=\scriptsize\bfseries, color=orangeacc, anchor=west] at (-1.95, 1.18) {$\Alt_3$ ($+1$)};
+          \node[font=\scriptsize] at (0.35, 0.85) {$e,\;\;(1\;2\;3),\;\;(1\;3\;2)$};
+          % Caja Impares abajo
+          \draw[rounded corners=4pt, draw=navyaccent, dashed, fill=navyaccent!10, thick] (-2.1, -1.35) rectangle (2.1, -0.25);
+          \node[font=\scriptsize\bfseries, color=navyaccent, anchor=west] at (-1.95, -0.52) {Impares ($-1$)};
+          \node[font=\scriptsize] at (0.35, -0.92) {$(1\;2),\;(1\;3),\;(2\;3)$};
+          % Flechas de biyeccion (1 2)*sigma
+          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (-0.35, 0.55) -- (-0.35, -0.45);
+          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (0.55, 0.55) -- (0.55, -0.45);
+          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (1.45, 0.55) -- (1.45, -0.45);
+          \node[font=\tiny\bfseries, color=blackmain] at (-1.25, 0.05) {$\Phi(\sigma)=(1\;2)\sigma$};
+        \end{tikzpicture}%
+      }{Emparejamiento uno a uno entre las mitades par e impar de $\Sym_3$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 25 (A): EXPERIMENTO - TETRAEDRO EN 3D
+% ---------------------------------------------------------------------
+\begin{frame}{Movimientos Rígidos de un Tetraedro Regular en el Espacio Tridimensional}
+  \vspace{0.05cm}
+  \footnotesize
+  Imagina un tetraedro regular sólido en $\R^3$ con vértices numerados $1, 2, 3, 4$:
+  \vspace{0.16cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Giros vértice--cara:} Fija el vértice $1$ y gira la base $\{2, 3, 4\}$ en $\pm 120^\circ$ alrededor del eje vertical. ¿Qué ciclos de $\Sym_4$ obtienes y cuál es su signo?
+    \item[(b)] \textbf{Giros arista--arista:} Toma la recta que une el punto medio de la arista $1\text{--}2$ con el de la opuesta $3\text{--}4$, y gira el tetraedro $180^\circ$. ¿Qué permutación resulta y cuál es su signo?
+    \item[(c)] \textbf{Espejo espacial:} Si aplicas una reflexión respecto al plano mediador de la arista $1\text{--}2$ (contiene a $3$ y $4$), ¿qué permutación induce? ¿Puede ejecutarse mediante una rotación física continua en $\R^3$?
+    \item[(d)] \textbf{Censo total:} Suma la identidad, los giros del inciso (a) y los de (b). ¿Con qué grupo de orden $12$ coinciden?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 26 (B): RESOLUCIÓN - SIMETRÍAS ROTACIONALES DEL TETRAEDRO
+% ---------------------------------------------------------------------
+\begin{frame}{Simetrías Rotacionales del Tetraedro e Identificación con $\Alt_4$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Geometría Física de $\Alt_4$ ($|\Alt_4| = 12$)}
+        \scriptsize
+        Las $12$ rotaciones propias del tetraedro regular ($\det R = +1$ en $\R^3$) coinciden exactamente con $\Alt_4$:
+        \begin{itemize}\itemsep2pt
+          \item \textbf{$1$ identidad:} $e$.
+          \item \textbf{$8$ giros de $\pm 120^\circ$:} los ocho $3$-ciclos ($\sgn = +1$), $2$ por cada uno de los $4$ ejes vértice--cara opuesta.
+          \item \textbf{$3$ giros de $180^\circ$:} $(1\;2)(3\;4)$, $(1\;3)(2\;4)$, $(1\;4)(2\;3)$ ($\sgn = +1$), uno por cada eje arista--arista opuesta.
+        \end{itemize}
+      \end{block}
+      \vspace{0.04cm}
+      \scriptsize
+      Las $12$ permutaciones impares (como $(1\;2)$) corresponden a reflexiones o rotaciones impropias ($\det = -1$ en $\R^3$).
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          \coordinate (T1) at (0, 1.35);
+          \coordinate (T2) at (-1.2, -0.65);
+          \coordinate (T3) at (1.2, -0.65);
+          \coordinate (T4) at (0.32, 0.12);
+          \coordinate (C234) at (0.107, -0.39);
+          \coordinate (M12) at (-0.6, 0.35);
+          \coordinate (M34) at (0.76, -0.265);
+
+          \draw[dashed, graymuted, line width=0.8pt] (T2)--(T4) (T3)--(T4) (T1)--(T4);
+          \fill[orangeacc!10, opacity=0.65] (T1)--(T2)--(T3)--cycle;
+          \draw[blackmain, line width=1.25pt] (T1)--(T2)--(T3)--cycle;
+
+          % Eje vertice-cara (naranja)
+          \draw[orangeacc, line width=1.15pt] (0, 1.75)--(T1);
+          \draw[orangeacc, dotted, thick] (T1)--(C234);
+          \draw[orangeacc, line width=1.15pt] (C234)--(0.18,-1.05);
+          \draw[-{Stealth[length=1.6mm]}, orangeacc, thick] (-0.32, 1.56) arc (145:395:0.34 and 0.11);
+
+          % Eje arista-arista (azul)
+          \draw[navyaccent, line width=1.1pt] (-1.2, 0.62)--(M12);
+          \draw[navyaccent, dotted, thick] (M12)--(M34);
+          \draw[navyaccent, line width=1.1pt] (M34)--(1.35, -0.52);
+
+          \fill (T1) circle (1.8pt) node[above left=0pt, font=\tiny\bfseries] {$1$};
+          \fill (T2) circle (1.8pt) node[below left=0pt, font=\tiny\bfseries] {$2$};
+          \fill (T3) circle (1.8pt) node[below right=0pt, font=\tiny\bfseries] {$3$};
+          \fill[graymuted] (T4) circle (1.6pt) node[above right=0pt, font=\tiny\bfseries] {$4$};
+        \end{tikzpicture}%
+      }{Dos familias de ejes rotacionales en el tetraedro ($\Alt_4$).}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 27: AUDITORÍA DE CIERRE (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Síntesis Estructural y Preguntas de Frontera}
+  \vspace{0.15cm}
+  \footnotesize
+  Auditoría sin apuntes de los principios construidos hoy:
+  \vspace{0.22cm}
+  \begin{enumerate}\itemsep12pt
+    \item ¿Por qué ni las reflexiones puras de un polígono ni las permutaciones impares de $\Sym_n$ forman subgrupo, y qué ley multiplicativa de signo comparten ambos fenómenos?
+    \item ¿Cómo se determina el orden y el signo de una permutación a partir de sus ciclos disjuntos, y qué condición aritmética caracteriza a los generadores de $\Cyc_n$?
+    \item \textbf{Frontera abierta:} Todos los subgrupos encontrados hasta ahora tuvieron tamaños $1, 2, 3, 6$ dentro de orden $6$; $1, 2, 4, 8$ dentro de orden $8$; y $1, 2, 3, 4, 6, 8, 12, 24$ dentro de orden $24$: ninguno tuvo tamaño $5$, $7$ o $9$. ¿Qué mecanismo geométrico obliga al tamaño de todo subgrupo a dividir exactamente el tamaño del grupo ambiente?
+  \end{enumerate}
+\end{frame}
+
+\end{document}

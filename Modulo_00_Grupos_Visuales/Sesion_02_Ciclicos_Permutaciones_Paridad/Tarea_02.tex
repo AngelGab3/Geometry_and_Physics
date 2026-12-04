@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+
+\begin{document}
+\linespread{1.02}\selectfont
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\color{blackmain}
+
+\assignmentheader{MÓDULO 00}{SESIÓN 02}{Tarea 02: Grupos Cíclicos $\Cyc_n$, Permutaciones $\Sym_n$ y Paridad}
+
+\noindent\textbf{Ritmo sugerido:}
+\begin{itemize}\itemsep2pt
+  \item \textbf{Día +1 (15 min):} Resumen visual de una página a mano y $5$ tarjetas conceptuales.
+  \item \textbf{Día +3 (35 min):} Partes A y B (subgrupos de $\Cyc_{12}$, ciclos disjuntos, paridad y matrices de permutación).
+  \item \textbf{Día +5 (30 min):} Partes C y D (síntesis matricial entera y laboratorio \texttt{Lab\_02.ipynb}). Registra tu confianza ($1\text{--}3$) antes de verificar cada problema.
+\end{itemize}
+
+% =============================================================================
+\manualsection[Parte A: Ciclos y Permutaciones (30\%)]{Parte A: Ciclos, Generadores e Inmersión Geométrica (30\%)}
+
+\begin{problembox}{Problema 1: Generadores, Polígonos Estrellados y Subgrupos Internos de $\Cyc_{12}$}
+Considera el reloj dodecagonal $\Cyc_{12} = \langle r \mid r^{12} = e \rangle$, cuyos elementos $e = r^0, r^1, \dots, r^{11}$ rotan los $12$ vértices numerados $0, 1, \dots, 11$ en múltiplos de $30^\circ$:
+
+\begin{center}
+\begin{tikzpicture}[scale=0.70]
+    \draw[graymuted!45, thin] (0,0) circle (1.55);
+    \foreach \j in {0,...,11} {
+        \coordinate (D\j) at ({90 - \j*30}:1.55);
+        \fill[creambg] (D\j) circle (6.5pt);
+        \draw[blackmain, thick] (D\j) circle (6.5pt);
+        \node[font=\tiny\bfseries] at (D\j) {$\j$};
+    }
+    \node[font=\scriptsize, color=graymuted] at (0,0) {$\Cyc_{12} \leftrightarrow \Z_{12}$};
+\end{tikzpicture}
+\end{center}
+
+\begin{enumerate}[label=(\alph*)]
+    \item Clasifica los $12$ elementos $r^k$ ($0 \le k \le 11$) según su orden $\operatorname{ord}(r^k) = \frac{12}{\gcd(k, 12)}$ y señala exactamente cuáles cuatro elementos generan $\Cyc_{12}$ completo.
+    \item Enumera de manera explícita los elementos de todos los subgrupos cíclicos $\langle r^d \rangle$ obtenidos para los divisores $d \in \{1, 2, 3, 4, 6, 12\}$ y dibuja un diagrama de contención (flecha $H_1 \to H_2$ si $H_1 \le H_2$ sin subgrupos intermedios entre ambos).
+    \item Sobre copias del reloj de $12$ vértices, traza las cuerdas dirigidas de $\langle r^4 \rangle$ y $\langle r^5 \rangle$ empezando en $0$. ¿Qué polígono o estrella resulta en cada caso?
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 2: Álgebra de Ciclos Disjuntos y Rigidez de $\Dih_4$ dentro de $\Sym_4$}
+\begin{enumerate}[label=(\alph*)]
+    \item En $\Sym_5$, considera $\alpha = (1\;3\;5\;2)(2\;4\;5)$ y $\beta = (1\;4)(2\;5\;3)$. Siguiendo la composición \textbf{derecha-a-izquierda}, expresa en ciclos disjuntos las permutaciones $\alpha$, $\alpha\beta$, $\beta\alpha$ y $\alpha^{-1}$, y calcula el orden y el signo $\sgn$ de cada una.
+    \item Numera las esquinas del cuadrado unitario centrado en el origen en sentido antihorario como $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$ y $V_4=(1,-1)$, siendo $r$ el giro antihorario de $90^\circ$ y $f$ la reflexión respecto al eje horizontal $x$. Escribe las $8$ simetrías de $\Dih_4 = \{e, r, r^2, r^3, f, fr, fr^2, fr^3\}$ en notación de ciclos disjuntos de $\Sym_4$ y determina $\sgn(\sigma)$ para cada una.
+    \item Explica con claridad por qué $\sgn(r) = -1$ en $\Sym_4$ aunque $\det R(90^\circ) = +1$ en $\R^2$, mientras que $\sgn(f) = +1$ aunque $\det F_x = -1$ en $\R^2$. Además, demuestra métricamente por qué el $3$-ciclo $(1\;2\;3) \in \Alt_4$ es geométricamente imposible para un cuadrado rígido.
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte B: Subgrupos y Paridad (30\%)]{Parte B: Estructura de Subgrupos, Paridad y Matrices de Permutación (30\%)}
+
+\begin{problembox}{Problema 3: Criterio Finito de Subgrupo y Cardinalidad del Grupo Alternante}
+\begin{enumerate}[label=(\alph*)]
+    \item Sea $G$ un grupo y sea $H \subseteq G$ un subconjunto \textbf{finito y no vacío} que cumple cerradura ($a, b \in H \implies ab \in H$). Demuestra que automáticamente $e \in H$ y que para todo $a \in H$ se cumple $a^{-1} \in H$, de modo que $H \le G$. (\emph{Sugerencia:} Para $a \in H$, considera la lista infinita de potencias $a, a^2, a^3, \dots$ dentro del conjunto finito $H$). Muestra con el ejemplo $\N_{\ge 1} \subset (\Z, +)$ por qué la hipótesis de finitud es indispensable.
+    \item A partir únicamente de la ley multiplicativa $\sgn(\sigma\tau) = \sgn(\sigma)\sgn(\tau)$, demuestra que $\Alt_n = \{\sigma \in \Sym_n : \sgn(\sigma) = +1\}$ es un subgrupo de $\Sym_n$, mientras que el conjunto de permutaciones impares $\Sym_n \setminus \Alt_n$ no lo es.
+    \item Para todo $n \ge 2$, define $\Phi: \Alt_n \to \Sym_n \setminus \Alt_n$ mediante $\Phi(\sigma) = (1\;2)\sigma$. Demuestra que $\Phi$ está bien definida y es biyectiva (construye su inversa explícita), concluyendo que $|\Alt_n| = \frac{n!}{2}$.
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 4: Representación Matricial de Permutaciones y Orientación en $\R^n$}
+A cada permutación $\sigma \in \Sym_n$ le asociamos la matriz $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, cuyas entradas son $(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Demuestra directamente mediante productos de matrices (o entrada por entrada con deltas de Kronecker) que $P_{\sigma\tau} = P_\sigma P_\tau$ para cualesquiera $\sigma, \tau \in \Sym_n$, y que $P_\sigma^T = P_{\sigma^{-1}}$. Deduce que $P_\sigma$ pertenece al grupo ortogonal $\Orth(n)$.
+    \item Demuestra que $\det P_\sigma = \sgn(\sigma)$ para toda $\sigma \in \Sym_n$.
+    \item Escribe explícitamente las $6$ matrices $P_\sigma$ correspondientes a $\Sym_3$ en $\R^3$, verifica su determinante y halla un vector no nulo $\vec{v}_0 \in \R^3$ que queda fijo bajo \emph{todas} las matrices de $\Sym_3$ ($P_\sigma \vec{v}_0 = \vec{v}_0$). ¿Cómo explica este eje fijo el vínculo entre las permutaciones de coordenadas en $\R^3$ y las simetrías $\Dih_3$ de un triángulo equilátero contenido en el plano $x + y + z = 1$?
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte C: Síntesis Transversal (25\%)]{Parte C: Integración y Síntesis Transversal (25\%)}
+
+\begin{problembox}[navyaccent]{Problema 5: Clausura, Cartografía Dirigida y Estructura de un Sistema Matricial Entero}
+Considera el par de matrices de entradas enteras $2 \times 2$:
+\[
+    A = \begin{pmatrix} 0 & -1 \\ 1 & -1 \end{pmatrix}, \qquad
+    B = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Calcula todas las matrices distintas que pueden generarse formando productos finitos arbitrarios de $A$ y $B$. Verifica que la colección resultante $\mathcal{G}$ es cerrada bajo multiplicación y contiene a la identidad y a todos sus inversos, precisando $|\mathcal{G}|$ y determinando si $\mathcal{G}$ es abeliano.
+    \item Halla el orden de cada matriz de $\mathcal{G}$, verifica si existe alguna matriz individual que genere todo $\mathcal{G}$ y establece tres relaciones algebraicas suficientes entre $A$ y $B$ (en el espíritu de $A^p = I$, $B^q = I$ y $A B = \dots$).
+    \item Traza el grafo dirigido coloreado de $\mathcal{G}$ generado por $\{A, B\}$ siguiendo la acción izquierda $X \mapsto G X$, e identifica explícitamente una correspondencia uno-a-uno $\Psi: \mathcal{G} \to \Sym_3$ que preserve todos los productos ($\Psi(X Y) = \Psi(X)\Psi(Y)$).
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte D: Lab\_02 (15\%)]{Parte D: Exploración Computacional en \texttt{Lab\_02.ipynb} (15\%)}
+
+\begin{problembox}[pureblack]{Problema 6: Predicción Escrita y Experimentos en \texttt{Lab\_02.ipynb}}
+Abre el cuaderno \texttt{Lab\_02.ipynb} y recuerda redactar tu predicción escrita en la celda Markdown correspondiente antes de ejecutar cada bloque \texttt{\# TODO}.
+\begin{enumerate}[label=(\alph*)]
+    \item En el Experimento 2, al ordenar $\Sym_3$ colocando primero los elementos de $\Alt_3$ y después las $3$ transposiciones impares, describe la distribución exacta de bloques que observas en el mapa de calor de la tabla de Cayley de $\Sym_3$ y compárala con la diagonal simétrica de $\Cyc_6$.
+    \item En el Experimento 3, reporta el conteo de permutaciones por estructura cíclica obtenido en $\Sym_4$ junto con su signo, y explica por qué los $12$ elementos filtrados como $\Alt_4$ pasan automáticamente la prueba computacional de cerradura.
+    \item Ejecuta la cápsula final sobre grafos de $5$ nodos bajo reetiquetado $A' = P_\sigma A P_\sigma^T$. Demuestra algebraicamente a partir de la propiedad cíclica $\Tr(X Y) = \Tr(Y X)$ por qué $\Tr(A^k)$ ($k = 1, 2, 3$) permanece exactamente invariante para toda permutación $\sigma \in \Sym_5$, y explica qué propiedad combinatoria del grafo mide $\frac{1}{6}\Tr(A^3)$.
+\end{enumerate}
+\end{problembox}
+
+\end{document}

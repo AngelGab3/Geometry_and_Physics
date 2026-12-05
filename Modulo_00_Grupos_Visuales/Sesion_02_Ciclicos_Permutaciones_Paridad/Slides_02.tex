@@ -37,6 +37,23 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE 3: RESOLUCIÓN DE APERTURA
+% ---------------------------------------------------------------------
+\begin{frame}{Reducción de $rfr$, Reflexión Diagonal y Lazos Monocromáticos}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep8pt
+    \item \textbf{Reducción de $w = r f r$ en $\Dih_4$:} Usando $r f = f r^3$ en los dos primeros símbolos (o $fr = r^3 f$ al final):
+    \[
+      w = (r f) r = (f r^3) r = f r^4 = f e = f \qquad (a = 1,\; b = 0).
+    \]
+    \item \textbf{Invariantes de $M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$:}
+    $M^T M = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}^2 = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I$, $\det M = -1$ y $\Tr M = 0$. Al intercambiar $(x,y) \mapsto (y,x)$ fija la recta $y = x$: es la reflexión diagonal $f r^3$ del cuadrado.
+    \item \textbf{Lazo cerrado monocromático:} Seguir $k$ flechas consecutivas de color $g$ desde un nodo $x$ lleva a $g^k \cdot x = x$; por cancelación, el ciclo cerrado codifica la relación $\eqbox{g^k = e}$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 3 (A): EXPERIMENTO - ROTACIONES FRENTE A REFLEXIONES
 % ---------------------------------------------------------------------
 \begin{frame}{Cerradura en Rotaciones frente a Reflexiones del Triángulo}
@@ -49,6 +66,20 @@
     \item[(b)] \textbf{Choque de espejos:} Calcula $f \cdot (fr)$ y $(fr) \cdot (fr^2)$ usando $rf = fr^2$. ¿Pertenecen al conjunto $\mathcal{R}_-$? ¿Está la identidad $e$ en $\mathcal{R}_-$?
     \item[(c)] \textbf{Espejo mínimo:} Examina el par $H = \{e, f\}$. ¿Cumple cerradura, existencia de identidad e inversos?
     \item[(d)] \textbf{Hipótesis:} ¿Qué condiciones exactas necesita un subconjunto $H \subseteq G$ para funcionar como un grupo autónomo por derecho propio?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A1': RESOLUCIÓN EXPLÍCITA - SUBGRUPOS EN D3
+% ---------------------------------------------------------------------
+\begin{frame}{Cálculo de Clausura en Rotaciones y Espejos de $\Dih_3$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Productos e inversos en $\mathcal{R}_+ = \{e, r, r^2\}$:} $r \cdot r^2 = r^3 = e \in \mathcal{R}_+$, $r^2 \cdot r^2 = r^4 = r \in \mathcal{R}_+$; inversos: $e^{-1}=e$, $r^{-1}=r^2$, $(r^2)^{-1}=r$. Ningún resultado abandona $\mathcal{R}_+$.
+    \item[(b)] \textbf{Choque de espejos en $\mathcal{R}_- = \{f, fr, fr^2\}$:} $f\cdot(fr) = f^2 r = r \notin \mathcal{R}_-$ y $(fr)\cdot(fr^2) = f(rf)r^2 = f(fr^2)r^2 = r^4 = r \notin \mathcal{R}_-$. Además, el neutro $e$ ($\det I = +1$) no pertenece a $\mathcal{R}_-$.
+    \item[(c)] \textbf{Par $H = \{e, f\}$:} Contiene a $e$, es cerrado ($e^2=e$, $ef=fe=f$, $f^2=e$) y cada elemento es su propio inverso ($e^{-1}=e$, $f^{-1}=f$). Sí funciona como grupo autónomo.
+    \item[(d)] \textbf{Condiciones mínimas:} $H \neq \emptyset$ debe contener la identidad $e$, ser cerrado bajo producto ($a,b\in H \implies ab\in H$) y contener los inversos ($a\in H \implies a^{-1}\in H$).
   \end{enumerate}
 \end{frame}
 
@@ -109,6 +140,20 @@
     \item[(b)] \textbf{Búsqueda inversa:} En cualquier fila de una tabla de grupo, ¿por qué todo elemento $y \in G$ debe aparecer al menos una vez y como máximo una vez?
     \item[(c)] \textbf{Simetría diagonal:} Compara en $\Dih_3$ las celdas $(r, f)$ (producto $rf$) y $(f, r)$ (producto $fr$). ¿Es simétrica la tabla de $\Dih_3$ respecto a la diagonal principal?
     \item[(d)] \textbf{Regla visual:} Si particionamos la tabla de $\Dih_3$ ordenando primero $\Cyc_3$ y luego $\mathcal{R}_-$, ¿qué colores ocupan los cuatro bloques $3\times 3$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A2': RESOLUCIÓN EXPLÍCITA - TABLAS DE CAYLEY
+% ---------------------------------------------------------------------
+\begin{frame}{Estructura de Filas, Simetría Diagonal y Bloques en $\Cyc_4$ y $\Dih_3$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Filas en $\Cyc_4$:} Ninguna fila puede repetir entradas. Completando módulo $4$: fila de $r^2 \to (r^2, r^3, e, r)$ y fila de $r^3 \to (r^3, e, r, r^2)$.
+    \item[(b)] \textbf{Existencia y unicidad:} Para todo $y \in G$, la ecuación $g x = y$ tiene solución $x = g^{-1}y \in G$ (aparece al menos una vez); si $g x_1 = g x_2$, multiplicar por $g^{-1}$ obliga a $x_1 = x_2$ (aparece a lo sumo una vez).
+    \item[(c)] \textbf{Asimetría en $\Dih_3$:} La entrada fila $r$, col. $f$ es $rf = fr^2$, distinta de fila $f$, col. $r$ que vale $fr$. La tabla de $\Dih_3$ \textbf{no} es simétrica respecto a la diagonal principal.
+    \item[(d)] \textbf{Partición por bloques de $\Dih_3$:} Los bloques diagonales $\Cyc_3\times\Cyc_3$ y $\mathcal{R}_-\times\mathcal{R}_-$ caen íntegramente en $\Cyc_3$ (naranja); los bloques cruzados $\Cyc_3\times\mathcal{R}_-$ y $\mathcal{R}_-\times\Cyc_3$ caen en $\mathcal{R}_-$ (azul).
   \end{enumerate}
 \end{frame}
 
@@ -198,6 +243,25 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE A3': RESOLUCIÓN EXPLÍCITA - RELOJ Z6
+% ---------------------------------------------------------------------
+\begin{frame}{Órbitas en $\Cyc_6$ y Suma Modular en el Reloj $\Z_6$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Órbitas visitadas desde $e$:}
+    \begin{itemize}\itemsep2pt
+      \item Por $r^2$: $e \to r^2 \to r^4 \to e$ ($3$ elementos).
+      \item Por $r^3$: $e \to r^3 \to e$ ($2$ elementos).
+      \item Por $r^5$: $e \to r^5 \to r^4 \to r^3 \to r^2 \to r \to e$ (visita los $6$ elementos).
+    \end{itemize}
+    \item[(b)] \textbf{Suma en reloj:} Como $r^6 = e$, multiplicar $r^a \cdot r^b = r^{a+b}$ equivale a la suma modular $(a + b) \bmod 6$ sobre $\{0, 1, 2, 3, 4, 5\}$.
+    \item[(c)] \textbf{Inverso en $\Z_6$:} $4 + 2 = 6 \equiv 0 \pmod 6$, de modo que el inverso de $r^4$ es $r^2$ ($r^4 \cdot r^2 = r^6 = e$).
+    \item[(d)] \textbf{Causa aritmética:} Los pasos $k = 1$ y $k = 5$ no comparten factores mayores que $1$ con $6$ ($\gcd(k, 6) = 1$); en cambio, $2, 3, 4$ comparten los divisores $2$ o $3$ con $6$ y cierran antes.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 8 (B): RESOLUCIÓN - C_n Y Z_n
 % ---------------------------------------------------------------------
 \begin{frame}{Grupos Cíclicos $\Cyc_n$ y Suma Modular $\Z_n$}
@@ -255,6 +319,20 @@
     \item[(b)] \textbf{Salto $k=3$:} Traza la secuencia $0 \to 3 \to 6 \to 1 \to \dots$ hasta regresar a $0$. ¿Quedó algún vértice sin visitar? ¿Qué figura geométrica dibujaste?
     \item[(c)] \textbf{Salto $k=6$:} ¿Qué polígono aparece al saltar de $6$ en $6$? ¿Cómo se compara con $k=2$?
     \item[(d)] \textbf{Fórmula:} Relaciona el número de vértices visitados (el orden de $r^k$) con $n = 8$ y $\gcd(k, 8)$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A4': RESOLUCIÓN EXPLÍCITA - ESTRELLAS EN C8
+% ---------------------------------------------------------------------
+\begin{frame}{Conteo de Vértices Visitados en Saltos Modulares de $\Cyc_8$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Saltos $k=1$ y $k=4$:} Con $k=1$ recorremos $0\to 1\to\dots\to 7\to 0$ ($8$ vértices); con $k=4$ oscilamos $0\to 4\to 0$ ($2$ vértices).
+    \item[(b)] \textbf{Salto $k=3$:} La secuencia $0 \to 3 \to 6 \to 1 \to 4 \to 7 \to 2 \to 5 \to 0$ visita todos los $8$ vértices sin omitir ninguno y dibuja el octagrama estrellado $\{8/3\}$.
+    \item[(c)] \textbf{Salto $k=6$:} Recorre $0 \to 6 \to 4 \to 2 \to 0$, formando el mismo cuadrado de $4$ vértices que $k=2$, pero recorrido en sentido contrario ($6 \equiv -2 \pmod 8$).
+    \item[(d)] \textbf{Fórmula exacta:} El número de vértices distintos visitados es $\eqbox{\operatorname{ord}(r^k) = \frac{8}{\gcd(k, 8)}}$ (vale $8, 4, 8, 2$ para $k=1,2,3,4$).
   \end{enumerate}
 \end{frame}
 
@@ -319,6 +397,20 @@
     \item[(b)] \textbf{Deformación prohibida:} En el cuadrado numerado $1,2,3,4$ en sentido antihorario, considera el reordenamiento que intercambia únicamente $1 \leftrightarrow 2$ y deja quietos a $3$ y $4$. ¿Qué sucede con la distancia entre las esquinas $1$ y $3$?
     \item[(c)] \textbf{Comparación $3$ vs. $4$:} ¿Por qué todo reordenamiento de $\{1, 2, 3\}$ sí corresponde a una isometría rígida de $\Dih_3$, pero solo $8$ de los $24$ de $\{1, 2, 3, 4\}$ pertenecen a $\Dih_4$?
     \item[(d)] \textbf{Abstracción:} Si olvidamos la métrica y conservamos únicamente las biyecciones de $\{1,\dots,n\}$, ¿cumplen las cuatro reglas de un grupo?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A5': RESOLUCIÓN EXPLÍCITA - RIGIDEZ VS S_n
+% ---------------------------------------------------------------------
+\begin{frame}{Conteo Factorial de Biyecciones y Ruptura Métrica en el Cuadrado}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep7pt
+    \item[(a)] \textbf{Conteo libre sin métrica:} Hay $3! = 3\times 2\times 1 = 6$ reordenamientos para $\{1,2,3\}$ y $4! = 4\times 3\times 2\times 1 = 24$ para $\{1,2,3,4\}$.
+    \item[(b)] \textbf{Ruptura al intercambiar $1 \leftrightarrow 2$:} Originalmente $1$ y $3$ ocupan una diagonal a distancia $\sqrt{2}\,\ell$. Tras el intercambio, la nueva posición de $1$ queda adyacente a $3$ a distancia de lado $\ell \neq \sqrt{2}\,\ell$: el cuadrado se cruza en reloj de arena.
+    \item[(c)] \textbf{Triángulo vs. cuadrado:} En el triángulo equilátero los tres pares de vértices son lados iguales ($\ell$), por lo que las $6$ biyecciones son isometrías ($\Dih_3 = \Sym_3$). En el cuadrado, preservar lados vs. diagonales reduce de $24$ a $8$ ($\Dih_4 \subsetneq \Sym_4$).
+    \item[(d)] \textbf{Estructura de grupo:} Sí. Componer dos biyecciones da otra biyección (cerradura y asociatividad), existe la identidad $\id$ y toda biyección admite una función inversa única.
   \end{enumerate}
 \end{frame}
 
@@ -392,6 +484,26 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE A6': RESOLUCIÓN EXPLÍCITA - DOS FILAS Y CICLOS
+% ---------------------------------------------------------------------
+\begin{frame}{Órbitas de $\sigma$ y Productos Derecha-a-Izquierda $(1\;2)(2\;3)$ vs. $(2\;3)(1\;2)$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Órbitas de $\sigma$:} $1\mapsto 4\mapsto 2\mapsto 1$ forma $(1\;4\;2)$, $3\mapsto 6\mapsto 3$ forma $(3\;6)$ y $5\mapsto 5$ queda fijo. En ciclos disjuntos: $\sigma = (1\;4\;2)(3\;6)$.
+    \item[(b)] \textbf{Producto $\alpha\beta = (1\;2)(2\;3)$ (primero $\beta$, luego $\alpha$):}
+    $1 \xrightarrow{(2\;3)} 1 \xrightarrow{(1\;2)} 2$, \quad
+    $2 \xrightarrow{(2\;3)} 3 \xrightarrow{(1\;2)} 3$, \quad
+    $3 \xrightarrow{(2\;3)} 2 \xrightarrow{(1\;2)} 1$ \quad $\implies (1\;2)(2\;3) = (1\;2\;3)$.
+    \item[(c)] \textbf{Orden invertido $\beta\alpha = (2\;3)(1\;2)$ (primero $\alpha$, luego $\beta$):}
+    $1 \xrightarrow{(1\;2)} 2 \xrightarrow{(2\;3)} 3$, \quad
+    $3 \xrightarrow{(1\;2)} 3 \xrightarrow{(2\;3)} 2$, \quad
+    $2 \xrightarrow{(1\;2)} 1 \xrightarrow{(2\;3)} 1$ \quad $\implies (2\;3)(1\;2) = (1\;3\;2) \neq (1\;2\;3)$.
+    \item[(d)] \textbf{Inversión de un ciclo:} Invertir las flechas invierte el orden: $(a_1\;a_2\;a_3)^{-1} = (a_3\;a_2\;a_1) = (a_1\;a_3\;a_2)$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 14 (B): RESOLUCIÓN - CICLOS DISJUNTOS Y DERECHA-A-IZQUIERDA
 % ---------------------------------------------------------------------
 \begin{frame}{Compresión en Ciclos Disjuntos y Composición Derecha-a-Izquierda}
@@ -454,6 +566,24 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE A7': RESOLUCIÓN EXPLÍCITA - CICLOS DISJUNTOS Y ORDEN
+% ---------------------------------------------------------------------
+\begin{frame}{Conmutatividad de Órbitas Disjuntas y Cálculo de Potencias}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Conmutatividad de $\alpha=(1\;2)$ y $\gamma=(3\;4\;5)$:} Tanto $\alpha\gamma$ como $\gamma\alpha$ envían $1\leftrightarrow 2$ y rotan $3\to 4\to 5\to 3$, porque ninguna etiqueta es tocada por ambos ciclos a la vez ($\alpha\gamma = \gamma\alpha$).
+    \item[(b)] \textbf{Potencias de $\sigma = \alpha\gamma$:} Como $\alpha\gamma = \gamma\alpha$, vale $\sigma^m = \alpha^m \gamma^m$:
+    \[
+      \sigma^2 = \gamma^2, \quad \sigma^3 = \alpha, \quad \sigma^4 = \gamma, \quad \sigma^5 = \alpha\gamma^2, \quad \sigma^6 = \alpha^6 \gamma^6 = e\cdot e = e.
+    \]
+    El menor entero positivo que devuelve $e$ es $m = 6$.
+    \item[(c)] \textbf{Solapamiento:} $\operatorname{ord}(1\;2) = \operatorname{ord}(2\;3) = 2$, pero su producto $(1\;2\;3)$ tiene orden $3$ (no $2$).
+    \item[(d)] \textbf{Regla del $\operatorname{mcm}$:} Para ciclos disjuntos, $\sigma^m = e$ exige que $\ell_j \mid m$ simultáneamente para cada longitud, luego $\operatorname{ord}(\sigma) = \operatorname{mcm}(\ell_1, \dots, \ell_r)$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 16 (B): RESOLUCIÓN - ORDEN VIA MCM
 % ---------------------------------------------------------------------
 \begin{frame}{Conmutatividad y Orden de Productos de Ciclos Disjuntos}
@@ -509,6 +639,23 @@
     \item[(b)] \textbf{Producto de transposiciones disjuntas:} Factoriza $\sigma = (1\;2\;3)(4\;5)$ en transposiciones. ¿Cuántas usaste en total?
     \item[(c)] \textbf{Redundancia:} Inserta $(1\;3)(1\;3) = e$ o reordena intercambios para escribir $(1\;2\;3)$ como producto de $4$ transposiciones en vez de $2$.
     \item[(d)] \textbf{Conjetura:} ¿Puede variar la \emph{cantidad} de transposiciones, pero acaso la \emph{paridad} (par vs. impar) de esa cantidad parece cambiar?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A8': RESOLUCIÓN EXPLÍCITA - TRANSPOSICIONES
+% ---------------------------------------------------------------------
+\begin{frame}{Factorización Explícita de Ciclos en Transposiciones y Paridad}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Evaluación derecha-a-izquierda:} En $(1\;2)(2\;3)(3\;4)$: $1\to 1\to 1\to 2$, $2\to 2\to 3\to 3$, $3\to 4\to 4\to 4$, $4\to 3\to 2\to 1$, exactamente $(1\;2\;3\;4)$. Igualmente $(1\;4)(1\;3)(1\;2)$ da $1\to 2\to 3\to 4\to 1$, coincidiendo con $(1\;2\;3\;4)$.
+    \item[(b)] \textbf{Descomposición de $\sigma = (1\;2\;3)(4\;5)$:}
+    \[
+      \sigma = (1\;2)(2\;3)(4\;5) \qquad (\text{usa } 2 + 1 = 3 \text{ transposiciones}).
+    \]
+    \item[(c)] \textbf{Redundancia con $4$ factores:} Insertando $(1\;3)(1\;3) = e$: $(1\;2\;3) = (1\;2)(2\;3)(1\;3)(1\;3)$ ($4$ transposiciones).
+    \item[(d)] \textbf{Invariancia de paridad:} La longitud $m$ puede crecer añadiendo pares $2, 4, 6, \dots$, pero la \textbf{paridad} ($m \bmod 2$) permanece idéntica en todas las descomposiciones probadas.
   \end{enumerate}
 \end{frame}
 
@@ -573,6 +720,21 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE A9': RESOLUCIÓN EXPLÍCITA - POLINOMIO DELTA
+% ---------------------------------------------------------------------
+\begin{frame}{Cambio de Signo en $\Delta(x_1, x_2, x_3)$ y Conteo de Cruces}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Transposición adyacente $(1\;2)$:}
+    $(x_2-x_1)(x_3-x_1)(x_3-x_2) \longmapsto (x_1-x_2)(x_3-x_2)(x_3-x_1) = -\Delta(x_1, x_2, x_3)$.
+    \item[(b)] \textbf{Transposición lejana $(1\;3)$:} Cambian los \textbf{tres} factores: $(x_2-x_3) = -(x_3-x_2)$, $(x_1-x_3) = -(x_3-x_1)$ y $(x_1-x_2) = -(x_2-x_1)$, dando $(-1)^3 \Delta = -\Delta$.
+    \item[(c)] \textbf{Cruces en $\sigma = (1\;2\;3)$:} Al conectar $1\to 2$, $2\to 3$ y $3\to 1$, el hilo $3\to 1$ cruza necesariamente tanto al hilo $1\to 2$ como al $2\to 3$: hay $2$ cruces inevitables (número par).
+    \item[(d)] \textbf{Imposibilidad de cambio de paridad:} Como cada transposición multiplica $\Delta$ por $-1$, si $\sigma$ admitiera $m$ par y $m'$ impar se cumpliría $+\Delta = \sigma\cdot\Delta = -\Delta$, lo cual obligaría a $\Delta \equiv 0$, imposible.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 20 (B): RESOLUCIÓN - BUENA DEFINICIÓN DEL SIGNO
 % ---------------------------------------------------------------------
 \begin{frame}{El Polinomio Alternante y la Ley Multiplicativa del Signo}
@@ -633,6 +795,25 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
+% SLIDE A10': RESOLUCIÓN EXPLÍCITA - MATRICES P_sigma
+% ---------------------------------------------------------------------
+\begin{frame}{Construcción Explícita de $P_{(1\;2)}$, $P_{(2\;3)}$ y su Determinante}
+  \vspace{0.04cm}
+  \scriptsize
+  \begin{enumerate}\itemsep5.5pt
+    \item[(a)] \textbf{Matrices por columnas $P_\sigma\hat{e}_j = \hat{e}_{\sigma(j)}$:}
+    \[
+      P_{(2\;3)} = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 0 & 1 \\ 0 & 1 & 0 \end{pmatrix}, \qquad
+      P_{(1\;2)} = \begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1 \end{pmatrix}.
+    \]
+    \item[(b)] \textbf{Producto matricial:}
+    $P_{(1\;2)} P_{(2\;3)} = \begin{pmatrix} 0 & 0 & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix} = P_{(1\;2\;3)}$ (sus columnas son $\hat{e}_2, \hat{e}_3, \hat{e}_1$).
+    \item[(c)] \textbf{Ortogonalidad:} $P_{(1\;2\;3)}^T P_{(1\;2\;3)} = I$; sus columnas son los vectores unitarios mutuamente ortogonales $\{\hat{e}_1, \hat{e}_2, \hat{e}_3\}$ reordenados, luego preserva toda longitud en $\R^3$.
+    \item[(d)] \textbf{Determinantes:} $\det P_{(2\;3)} = -1 = \sgn(2\;3)$, $\det P_{(1\;2)} = -1 = \sgn(1\;2)$ y $\det P_{(1\;2\;3)} = +1 = \sgn(1\;2\;3)$: coincide exactamente con $\sgn(\sigma)$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
 % SLIDE 22 (B): RESOLUCIÓN - MATRICES P_sigma Y DETERMINANTE
 % ---------------------------------------------------------------------
 \begin{frame}{Matrices de Permutación $P_\sigma$ y el Determinante como Detector de Paridad}
@@ -665,8 +846,7 @@
         \end{align*}}
         \vspace{1pt}
         Determinantes: $\det P_{(1\;2)} = \det P_{(2\;3)} = -1$,\\[-1pt]
-        y $\det P_{(1\;2\;3)} = +1$.\\[2pt]
-        \emph{(Base del símbolo antisimétrico $\epsilon_{ijk}$ en \texttt{M01}).}
+        y $\det P_{(1\;2\;3)} = +1$.
       \end{block}
     \end{column}
   \end{columns}
@@ -685,6 +865,20 @@
     \item[(b)] \textbf{Falla de las impares:} ¿Pertenece $e$ a $\mathcal{I}_n$? Si $\alpha, \beta \in \mathcal{I}_n$, ¿en qué bando cae $\alpha\beta$? Compara este resultado con $\mathcal{R}_- \subset \Dih_3$.
     \item[(c)] \textbf{Emparejamiento exacto:} Toma las $3$ permutaciones pares de $\Sym_3$, $\{e, (1\;2\;3), (1\;3\;2)\}$, y multiplica cada una a la izquierda por $(1\;2)$. ¿Qué obtienes?
     \item[(d)] \textbf{Conteo:} ¿Qué fracción exacta de $\Sym_n$ ocupa $\Alt_n$ para cualquier $n \ge 2$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A11': RESOLUCIÓN EXPLÍCITA - GRUPO ALTERNANTE A_n
+% ---------------------------------------------------------------------
+\begin{frame}{Verificación de Subgrupo en $\Alt_n$ y Falla de las Permutaciones Impares}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Axiomas en $\Alt_n$:} $\sgn(e) = +1 \implies e \in \Alt_n$; si $\sigma, \tau \in \Alt_n$, $\sgn(\sigma\tau) = (+1)(+1) = +1 \in \Alt_n$; además $1 = \sgn(\sigma\sigma^{-1}) = \sgn(\sigma)\sgn(\sigma^{-1}) \implies \sgn(\sigma^{-1}) = +1$. Sí es subgrupo.
+    \item[(b)] \textbf{Falla de $\mathcal{I}_n$:} $e \notin \mathcal{I}_n$ y para $\alpha,\beta \in \mathcal{I}_n$, $\sgn(\alpha\beta) = (-1)(-1) = +1$, por lo que su producto escapa hacia $\Alt_n$ (análogo exacto a $\mathcal{R}_- \subset \Dih_3$).
+    \item[(c)] \textbf{Emparejamiento en $\Sym_3$:} $(1\;2)e = (1\;2)$, $(1\;2)(1\;2\;3) = (1\;3)$ y $(1\;2)(1\;3\;2) = (2\;3)$: recorre exactamente las $3$ permutaciones impares de $\Sym_3$.
+    \item[(d)] \textbf{Fracción exacta:} La biyección $\Phi(\sigma) = (1\;2)\sigma$ parte $\Sym_n$ en dos mitades iguales, luego $|\Alt_n| = \frac{1}{2}|\Sym_n| = \frac{n!}{2}$.
   \end{enumerate}
 \end{frame}
 
@@ -743,6 +937,20 @@
     \item[(b)] \textbf{Giros arista--arista:} Toma la recta que une el punto medio de la arista $1\text{--}2$ con el de la opuesta $3\text{--}4$, y gira el tetraedro $180^\circ$. ¿Qué permutación resulta y cuál es su signo?
     \item[(c)] \textbf{Espejo espacial:} Si aplicas una reflexión respecto al plano mediador de la arista $1\text{--}2$ (contiene a $3$ y $4$), ¿qué permutación induce? ¿Puede ejecutarse mediante una rotación física continua en $\R^3$?
     \item[(d)] \textbf{Censo total:} Suma la identidad, los giros del inciso (a) y los de (b). ¿Con qué grupo de orden $12$ coinciden?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE A12': RESOLUCIÓN EXPLÍCITA - TETRAEDRO EN R3
+% ---------------------------------------------------------------------
+\begin{frame}{Censo de Rotaciones Vértice--Cara y Arista--Arista del Tetraedro}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Giros vértice--cara de $\pm 120^\circ$:} Fijar el vértice $1$ induce los $3$-ciclos $(2\;3\;4)$ y $(2\;4\;3)$. Sobre los $4$ ejes vértice--cara se obtienen $4 \times 2 = 8$ ciclos de longitud $3$, todos con $\sgn = (-1)^{3-1} = +1$.
+    \item[(b)] \textbf{Giros arista--arista de $180^\circ$:} El eje que une los puntos medios de $1\text{--}2$ y $3\text{--}4$ produce la doble transposición $(1\;2)(3\;4)$, con $\sgn = (-1)(-1) = +1$; hay $3$ de estos giros.
+    \item[(c)] \textbf{Espejo espacial:} El plano mediador de $1\text{--}2$ que contiene a $3$ y $4$ induce la transposición $(1\;2)$ ($\sgn = -1$). No puede ejecutarse mediante una rotación continua en $\R^3$ porque invierte la orientación del espacio ($\det = -1$).
+    \item[(d)] \textbf{Censo total:} $1 + 8 + 3 = 12 = 4!/2$: coinciden exactamente con el grupo alternante $\Alt_4$.
   \end{enumerate}
 \end{frame}
 

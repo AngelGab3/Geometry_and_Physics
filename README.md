@@ -29,9 +29,9 @@ Programa abierto y progresivo en física teórica, geometría moderna, computaci
 
 ## Galería y Sistema Editorial
 
-### Pares de Deducción Activa (Beamer 16:9)
+### Cadencia de Tres Tiempos (Beamer 16:9)
 
-Cada bloque teórico se organiza en pares consecutivos: una **Slide A** de lienzo limpio donde se conjetura y deduce en cuaderno antes de introducir definiciones, seguida de una **Slide B** con la formalización rigurosa, ecuaciones destacadas y diagramas en TikZ.
+Cada bloque teórico se organiza en tres diapositivas consecutivas: una **Slide A** de lienzo limpio donde se conjetura y deduce en cuaderno antes de introducir definiciones, una **Slide A'** con la resolución explícita inciso por inciso tras el intento, y una **Slide B** con la formalización rigurosa, ecuaciones destacadas y diagramas en TikZ.
 
 <table align="center">
   <tr>
@@ -132,7 +132,7 @@ La estructura de directorios en `Modulo_00` a `Modulo_06` alberga el desarrollo 
 | **1 · Grupos y Compleja** | **Tristan Needham**, *Visual Complex Analysis* | *Amplitwist*, esfera de Riemann, campos de Pólya y Cauchy por geometría de flujo. |
 | **1 · Formas y Cálculo** | **Jon Pierre Fortney**, *A Visual Introduction to Differential Forms* | Pilas de láminas, panales de 2-formas, tubos de flujo y estrella de Hodge. |
 | **1 · Formas y Cálculo** | **David Bachman**, *A Geometric Approach to Differential Forms* | 1-formas como medidores de proyección y Stokes por cancelación en celdas. |
-| **1 · Clásica y EM** | **Kai S. Lam**, *Fundamental Principles of Classical Mechanics* | Variedades de configuración, flujos, conexiones y geometría simpléctica. |
+| **1 · Clásica y EM** | **Kai S. Lam**, *Fundamental Principles of Classical Mechanics* | Álgebra exterior, marcos móviles de Cartan, fases gauge clásicas (Foucault / cuerpo deformable), variedades simplécticas, Darboux y toros KAM. |
 | **1 · Clásica y EM** | **William L. Burke**; **F. W. Hehl & Y. N. Obukhov** | Electromagnetismo pre-métrico mediante formas ordinarias y torcidas ($dF=0$, $dG=J$). |
 | **2 · Cuántica** | **Kai S. Lam**, *Non-Relativistic Quantum Theory* | Espacios de Hilbert, grupos $SU(2)/SU(n)$ y fases geométricas de Berry y Aharonov-Bohm. |
 | **2 · Cuántica** | **Ingemar Bengtsson & Karol Życzkowski**, *Geometry of Quantum States* | Espacios proyectivos $\mathbb{C}P^n$, esfera de Bloch, Fubini-Study, Bures y entrelazamiento. |

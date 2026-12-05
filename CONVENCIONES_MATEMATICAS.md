@@ -20,6 +20,7 @@
 1. **Espacio Afín y Transformaciones:**
    - Par afín $(A, V, +)$ con traslación libre y transitiva: $Q - P \in V$.
    - **Transformaciones activas por defecto:** $\vec{v}' = R\vec{v}$ rota el objeto físico respecto a ejes fijos; cuando se use punto de vista pasivo (cambio de base), se indicará explícitamente ($[v'] = R^T[v]$).
+   - **Alerta frente a Kai S. Lam (*Classical Mechanics*, Cap. 1, Ecs. 1.6–1.10):** Lam introduce rotaciones inicialmente en forma *pasiva* sobre la base ($e_i = a_i{}^j e'_j$), coloca en $(a_j{}^i)$ el índice *inferior* como fila y el *superior* como columna, y multiplica vectores fila por la izquierda. En este programa mantenemos siempre el **punto de vista activo sobre vectores columna** ($\vec{v}' = A\vec{v}$), con índice superior como fila e índice inferior como columna ($A^i{}_j$).
 2. **Derivada Total y Matriz Jacobiana (Pérez de la Rosa):**
    - Para $f: U \subseteq \R^n \to \R^m$ diferenciable en $a \in U$, la derivada $Df(a): \R^n \to \R^m$ es la **aplicación lineal** que aproxima localmente a $f$:
      $$f(a + h) = f(a) + Df(a)\,h + o(\|h\|), \qquad \bigl(Df(a)\bigr)^i{}_j = \left.\frac{\partial f^i}{\partial x^j}\right|_a.$$
@@ -43,11 +44,13 @@
    - Para 1-formas $\alpha, \beta$ y vectores $u, v$:
      $$(\alpha \wedge \beta)(u, v) = \alpha(u)\beta(v) - \alpha(v)\beta(u).$$
      En coordenadas cartesianas de $\R^2$: $(\extd x \wedge \extd y)(u, v) = u^x v^y - u^y v^x$, representada matricialmente por $J_0 = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}$.
-   - En general para $k$ 1-formas: $(\alpha^1 \wedge \dots \wedge \alpha^k)(v_1, \dots, v_k) = \det\bigl[\alpha^i(v_j)\bigr]$ (convención de Spivak / Bachman / Fortney).
+   - En general para $k$ 1-formas: $(\alpha^1 \wedge \dots \wedge \alpha^k)(v_1, \dots, v_k) = \det\bigl[\alpha^i(v_j)\bigr]$ (convención de Spivak / Bachman / Fortney). En particular, para cualquier transformación lineal $A: V \to V$ ($\dim V = n$) y $\phi \in \Lambda^n(V^*)$, el *pullback* satisface la definición intrínseca de determinante $A^*\phi = (\det A)\,\phi$ (**Lam**, Cap. 2, Ec. 2.47).
+   - **Alerta frente a Kai S. Lam (Cap. 2 y Cap. 39, Ec. 39.3):** Lam incluye un factor $\frac{1}{r!}$ al evaluar $r$-formas sobre vectores, por ejemplo $(\alpha \wedge \beta)(\xi, \eta) = \frac{1}{2}\bigl(\alpha(\xi)\beta(\eta) - \alpha(\eta)\beta(\xi)\bigr)$. Al traducir desarrollos de Lam a este curso se omite el factor $\frac{1}{k!}$.
 3. **Derivada Exterior y Contracción:**
    - $\extd(\alpha \wedge \beta) = \extd\alpha \wedge \beta + (-1)^{\deg\alpha}\,\alpha \wedge \extd\beta$, con $\extd^2 = 0$.
    - Contracción interior: $(\iprod_X \omega)(Y_1, \dots, Y_{k-1}) = \omega(X, Y_1, \dots, Y_{k-1})$.
    - Fórmula mágica de Cartan: $\Lie_X \omega = \extd(\iprod_X \omega) + \iprod_X(\extd\omega)$.
+   - **Marcos móviles y conexión gauge clásica (Lam Caps. 4, 9, 24):** Para un marco móvil $\vec{e}' = g\,\vec{e}$ con $\extd\vec{e} = \omega\,\vec{e}$, la matriz de 1-formas de conexión transforma como $\omega' = (\extd g)g^{-1} + g\,\omega\,g^{-1}$ (si el marco es ortonormal, $\omega^T = -\omega$).
 4. **Estrella de Hodge ($\hodge$):**
    - Definida en dimensión $n$ por $\alpha \wedge \hodge\beta = \langle \alpha, \beta \rangle_g\,\mathrm{vol}_g$, donde $\mathrm{vol}_g = \sqrt{|\det g|}\,\extd x^1 \wedge \dots \wedge \extd x^n$.
    - En $\R^2$ euclidiano: $\hodge\extd x = \extd y$, $\hodge\extd y = -\extd x$ ($\hodge^2 = -1$ en 1-formas).
@@ -65,7 +68,7 @@
 | Objeto | Convención Oficial | Notas de Coherencia |
 | :--- | :--- | :--- |
 | **1-forma de Liouville** | $\canform = \sum_{i=1}^n p_i\,\extd q^i$ | Vive en el fibrado cotangente $\TstarQ$. |
-| **2-forma simpléctica** | $\sympform = -\extd\canform = \sum_{i=1}^n \extd q^i \wedge \extd p_i$ | Matriz simpléctica canónica en base $(q, p)$: $J = \begin{pmatrix} 0 & I \\ -I & 0 \end{pmatrix}$. |
+| **2-forma simpléctica** | $\sympform = -\extd\canform = \sum_{i=1}^n \extd q^i \wedge \extd p_i$ | Matriz simpléctica canónica en base $(q, p)$: $J = \begin{pmatrix} 0 & I \\ -I & 0 \end{pmatrix}$. *Ojo con Lam (Cap. 39, Ec. 39.1):* define $\omega_{\text{Lam}} = \extd p_i \wedge \extd q^i = -\sympform$ (además del factor $\frac{1}{2}$ en evaluación); aquí fijamos el signo de Arnold para que $\sympform = \extd q \wedge \extd p$ coincida en $\R^2$ con la orientación $\extd x \wedge \extd y$. |
 | **Campo hamiltoniano $X_H$** | $\iprod_{X_H}\sympform = \extd H$ | Produce exactamente $\dot{q}^i = \frac{\partial H}{\partial p_i}$, $\dot{p}_i = -\frac{\partial H}{\partial q^i}$. |
 | **Corchete de Poisson** | $\poisson{f}{g} \equiv \sympform(X_f, X_g) = X_f[g] = -X_g[f]$ | En coordenadas canónicas: $\sum_i \left(\frac{\partial f}{\partial q^i}\frac{\partial g}{\partial p_i} - \frac{\partial f}{\partial p_i}\frac{\partial g}{\partial q^i}\right)$, y $\dot{f} = \poisson{f}{H}$. |
 | **1-forma de Poincaré-Cartan** | $\poincarecartan = \sum_{i=1}^n p_i\,\extd q^i - H(q, p, t)\,\extd t$ | Las trayectorias físicas pertenecen al núcleo $\iprod_{\dot{\gamma}}(\extd\poincarecartan) = 0$. |

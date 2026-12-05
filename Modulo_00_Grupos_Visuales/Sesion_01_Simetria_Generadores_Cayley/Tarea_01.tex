@@ -19,7 +19,7 @@
 \end{itemize}
 
 % =============================================================================
-\manualsection{Parte A: Construcción Visual y Cartografía de Cayley (30\%)}
+\manualsection[Parte A: Construcción Visual y Cayley]{Parte A: Construcción Visual y Cartografía de Cayley (30\%)}
 
 \begin{problembox}{Problema 1: Simetría Quiral frente a Diédrica en Sistemas Cuaternarios}
 Considera dos sistemas planos centrados en el origen: una placa cuadrada rígida con vértices $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$, $V_4=(1,-1)$, y un rotor quiral plano de cuatro aspas curvadas en sentido antihorario, como se muestra en la figura:
@@ -76,7 +76,7 @@ Considera el grupo diédrico $\Dih_5$ de orden $|\Dih_5| = 10$ de un pentágono 
 \end{problembox}
 
 % =============================================================================
-\manualsection{Parte B: Estructura Algebraica, Relaciones y Demostración (30\%)}
+\manualsection[Parte B: Estructura y Demostración]{Parte B: Estructura Algebraica, Relaciones y Demostración (30\%)}
 
 \begin{problembox}{Problema 3: Involuciones Diédricas y Elementos Centrales en $\Dih_3$ frente a $\Dih_4$}
 En todo grupo diédrico $\Dih_n = \langle r, f \mid r^n = e,\; f^2 = e,\; r f = f r^{n-1} \rangle$:
@@ -96,25 +96,25 @@ En todo grupo diédrico $\Dih_n = \langle r, f \mid r^n = e,\; f^2 = e,\; r f = 
 \end{problembox}
 
 % =============================================================================
-\manualsection{Parte C: Transformaciones Lineales e Invariantes en $\R^2$ (25\%)}
+\manualsection[Parte C: Transformaciones Lineales en R2]{Parte C: Transformaciones Lineales e Invariantes en $\R^2$ (25\%)}
 
-\begin{problembox}[navyaccent]{Problema 5: Deformaciones del Cuadrado Unitario e Invertibilidad en $\R^2$}
-Considera tres transformaciones lineales $\R^2 \to \R^2$ representadas en la base canónica por las matrices:
-\[
-    A = \begin{pmatrix} \frac{3}{5} & -\frac{4}{5} \\[3pt] \frac{4}{5} & \frac{3}{5} \end{pmatrix}, \qquad
-    B = \begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}, \qquad
-    P = \begin{pmatrix} \frac{1}{2} & \frac{1}{2} \\[3pt] \frac{1}{2} & \frac{1}{2} \end{pmatrix}.
-\]
+\begin{problembox}[navyaccent]{Problema 5: Construcción por Columnas, Rigidez e Invertibilidad en $\R^2$}
+Considera tres transformaciones lineales $T_A, T_B, T_P : \R^2 \to \R^2$ definidas geométricamente en la base canónica $\hat{e}_1 = (1, 0)^T$, $\hat{e}_2 = (0, 1)^T$:
+\begin{itemize}\itemsep1pt
+    \item $T_A$ envía $\hat{e}_1 \mapsto \bigl(\frac{3}{5},\; \frac{4}{5}\bigr)^T$ y $\hat{e}_2 \mapsto \bigl(-\frac{4}{5},\; \frac{3}{5}\bigr)^T$;
+    \item $T_B$ (cizallamiento horizontal) envía todo punto $(x, y)^T$ a $(x + y,\; y)^T$;
+    \item $T_P$ (proyección diagonal) envía todo punto $(x, y)^T$ a $\bigl(\frac{x+y}{2},\; \frac{x+y}{2}\bigr)^T$.
+\end{itemize}
 \begin{enumerate}[label=(\alph*)]
-    \item Dibuja la imagen del cuadrado unitario $[0, 1] \times [0, 1]$ bajo $A$, $B$ y $P$. Calcula el área orientada de cada figura transformada y compárala con el determinante de cada matriz.
-    \item Calcula $A^T A$, $B^T B$ y $P^2$. ¿Cuáles de estas tres transformaciones preservan las longitudes de todo vector $\vec{v} \in \R^2$?
-    \item Analiza los conjuntos $\{A^k \mid k \in \Z\}$, $\{B^k \mid k \in \Z\}$ y $\{P^k \mid k \in \N\}$ bajo el producto matricial. Determina cuáles satisfacen todos los axiomas de grupo (escribiendo las inversas explícitas cuando existan) y señala exactamente qué axioma falla en los demás.
-    \item Para cada matriz, halla todos los vectores no nulos $\vec{v} \in \R^2$ y escalares reales $\lambda \in \R$ que satisfacen $M\vec{v} = \lambda\vec{v}$, e interpreta geométricamente su significado en el plano.
+    \item Usa la receta por columnas $M_T = \bigl[\, T(\hat{e}_1) \;\big|\; T(\hat{e}_2) \,\bigr]$ para construir las matrices $A$, $B$ y $P$, y dibuja la imagen del cuadrado unitario con vértices $(0,0), (1,0), (1,1), (0,1)$ bajo cada una de las tres transformaciones.
+    \item Calcula los productos matriciales $AB$ y $BA$, así como los determinantes $\det A$, $\det B$, $\det P$ y $\det(AB)$. Comprueba explícitamente que $AB \neq BA$ y que $\det(AB) = (\det A)(\det B)$.
+    \item Calcula $A^T A$, $B^T B$ y $P^2$. Identifica cuál de las tres transformaciones es una isometría rígida del plano, y calcula la longitud euclidiana $\|B\hat{e}_2\|$ para explicar por qué $\det B = +1$ no garantiza preservar longitudes cuando $B^T B \neq I$.
+    \item Analiza los conjuntos $\{A^k \mid k \in \Z\}$, $\{B^k \mid k \in \Z\}$ (calculando primero $B^2$ y $B^3$ para deducir $B^k$ y su inversa $B^{-k}$) y $\{P^k \mid k \in \N_{\ge 1}\}$ bajo el producto matricial. Determina cuáles cumplen los axiomas de grupo (indicando neutro e inversas) y qué axiomas fallan cuando $\det M = 0$.
 \end{enumerate}
 \end{problembox}
 
 % =============================================================================
-\manualsection{Parte D: Exploración Computacional en \texttt{Lab\_01.ipynb} (15\%)}
+\manualsection[Parte D: Lab\_01.ipynb]{Parte D: Exploración Computacional en \texttt{Lab\_01.ipynb} (15\%)}
 
 \begin{problembox}[pureblack]{Problema 6: Predicción Escrita y Clasificación en \texttt{Lab\_01.ipynb}}
 Abre el laboratorio \texttt{Lab\_01.ipynb} siguiendo la regla de registrar tu predicción antes de ejecutar cada bloque \texttt{\# TODO}.

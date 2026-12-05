@@ -6,7 +6,7 @@
 
 ## Hilo Conductor
 
-1. **S01 — Simetría, Generadores y Grafos de Cayley:** Acciones reversibles, orden y composición derecha-a-izquierda, $D_3$ y $D_4$, presentación por generadores y relaciones, y cartografía de grafos de Cayley.
+1. **S01 — Simetría, Generadores y Grafos de Cayley:** Construcción visual de matrices $2\times 2$ por columnas, producto matricial y determinante operativo, acciones reversibles, composición derecha-a-izquierda, $D_3$ y $D_4$, presentación por generadores y relaciones, y cartografía de grafos de Cayley.
 2. **S02 — Grupos Cíclicos $C_n$, $S_n$ y Paridad:** Notación cíclica, transposiciones y signo $\operatorname{sgn}: S_n \to \{\pm 1\}$.
 3. **S03 — Subgrupos, Clases Laterales y Lagrange:** Partición del grafo de Cayley y $|H| \mid |G|$.
 4. **S04 — Subgrupos Normales y Grupos Cociente:** Colapso de nodos cuando $gH = Hg$.

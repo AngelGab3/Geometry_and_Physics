@@ -85,38 +85,142 @@ Sea $\mathcal{A}$ una colección de transformaciones aplicadas a las configuraci
 \end{infobox}
 
 % =====================================================================
-\manualsection[2. Composición Derecha-a-Izquierda y Matrices]{2. El Orden de Ejecución: Composición Derecha-a-Izquierda y Matrices $2\times 2$}
+\manualsection[2. Transformaciones Lineales y Matrices 2x2]{2. Arsenal Lineal en $\R^2$: Construcción de Matrices, Composición y Determinante}
+
+Para traducir cualquier movimiento del plano en un objeto manipulable mediante cálculo exacto, expresamos todo punto o vector $\vec{v} \in \R^2$ como combinación de la base canónica $\hat{e}_1 = \binom{1}{0}$ y $\hat{e}_2 = \binom{0}{1}$:
+\[
+    \vec{v} = \begin{pmatrix} x \\ y \end{pmatrix} = x\,\hat{e}_1 + y\,\hat{e}_2.
+\]
+Una transformación $T : \R^2 \to \R^2$ es \term{lineal} cuando preserva sumas y múltiplos escalares:
+\[
+    T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v}), \qquad T(c\,\vec{v}) = c\,T(\vec{v}) \qquad (\vec{u},\vec{v} \in \R^2,\; c \in \R).
+\]
+Geométricamente, una transformación lineal mantiene fijo el origen ($T(\vec{0})=\vec{0}$) y envía cuadrículas de rectas paralelas equiespaciadas en nuevas rectas paralelas equiespaciadas. Gracias a esta propiedad, al evaluar $T$ sobre $\vec{v}$ obtenemos:
+\[
+    T\begin{pmatrix} x \\ y \end{pmatrix} = T(x\,\hat{e}_1 + y\,\hat{e}_2) = x\,T(\hat{e}_1) + y\,T(\hat{e}_2).
+\]
+¡No necesitamos conocer el destino de los infinitos puntos del plano! Basta observar a dónde viajan los dos vectores base $\hat{e}_1$ y $\hat{e}_2$.
+
+\begin{infobox}[navyaccent]{Receta de Construcción por Columnas y Acción Matriz-Vector}
+Si $T(\hat{e}_1) = \binom{a}{c}$ y $T(\hat{e}_2) = \binom{b}{d}$, representamos $T$ mediante la matriz $2\times 2$ cuyas columnas son exactamente esas dos imágenes:
+\[
+    \eqbox{M_T = \Bigl[\, T(\hat{e}_1) \;\Big|\; T(\hat{e}_2) \,\Bigr] = \begin{pmatrix} a & b \\ c & d \end{pmatrix}, \qquad M_T \begin{pmatrix} x \\ y \end{pmatrix} = x\begin{pmatrix} a \\ c \end{pmatrix} + y\begin{pmatrix} b \\ d \end{pmatrix} = \begin{pmatrix} a x + b y \\ c x + d y \end{pmatrix}.}
+\]
+\end{infobox}
+
+Con esta receta deducimos de inmediato las matrices de las transformaciones planas elementales sin memorizarlas:
+\begin{itemize}
+    \item \textbf{Identidad ($I$) y proyecciones:} La acción nula deja fijos $\hat{e}_1 \mapsto \binom{1}{0}$ y $\hat{e}_2 \mapsto \binom{0}{1}$, luego $I = \binom{1\;\;0}{0\;\;1}$. En cambio, la proyección sobre el eje $x$, $P_x(x,y)=(x,0)$, envía $\hat{e}_1 \mapsto \binom{1}{0}$ y colapsa $\hat{e}_2 \mapsto \binom{0}{0}$, dando $P_x = \binom{1\;\;0}{0\;\;0}$.
+    \item \textbf{Reflexiones coordenadas ($F_x$ y $F_y$):} Reflejar respecto al eje horizontal $x$ deja quieto a $\hat{e}_1$ e invierte a $\hat{e}_2 \mapsto -\hat{e}_2$; reflejar respecto al eje vertical $y$ invierte a $\hat{e}_1 \mapsto -\hat{e}_1$ y fija a $\hat{e}_2$:
+    \[
+        F_x = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad F_y = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}.
+    \]
+    \item \textbf{Rotación antihoraria de ángulo $\alpha$ ($R(\alpha)$):} Girar la base sobre la circunferencia unitaria lleva a $\hat{e}_1$ al punto $(\cos\alpha, \sin\alpha)^T$ y a $\hat{e}_2$ un ángulo $\alpha + 90^\circ$, cuyas coordenadas son $(-\sin\alpha, \cos\alpha)^T$:
+    \[
+        \eqbox{R(\alpha) = \begin{pmatrix} \cos\alpha & -\sin\alpha \\[3pt] \sin\alpha & \cos\alpha \end{pmatrix}.}
+    \]
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Panel (a): Espejo horizontal Fx
+    \begin{scope}[xshift=-4.3cm]
+        \draw[-{Stealth[length=2mm]}, graymuted!75] (-1.7,0) -- (1.9,0) node[right, font=\scriptsize] {$x$};
+        \draw[-{Stealth[length=2mm]}, graymuted!75] (0,-1.65) -- (0,1.65) node[above, font=\scriptsize] {$y$};
+        \draw[dashed, navyaccent, line width=1.0pt] (-1.55,0) -- (1.7,0);
+        \fill[orangeacc!10] (0,0) rectangle (1.15,1.15);
+        \fill[navyaccent!10] (0,0) rectangle (1.15,-1.15);
+        \draw[-{Stealth[length=2.3mm]}, blackmain, line width=1.4pt] (0,0) -- (1.15,0) node[above right=-1pt, font=\scriptsize\bfseries] {$\hat{e}_1=F_x(\hat{e}_1)$};
+        \draw[-{Stealth[length=2.3mm]}, orangeacc, line width=1.4pt] (0,0) -- (0,1.15) node[above right=0pt, font=\scriptsize\bfseries] {$\hat{e}_2$};
+        \draw[-{Stealth[length=2.3mm]}, navyaccent, line width=1.4pt] (0,0) -- (0,-1.15) node[below right=0pt, font=\scriptsize\bfseries] {$F_x(\hat{e}_2)=\binom{0}{-1}$};
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.15) {(a) Reflexión horizontal $F_x$\\[-1pt]\scriptsize\color{graymuted}Columna 1 fija; columna 2 invertida};
+    \end{scope}
+
+    % Panel (b): Rotacion R(alpha)
+    \begin{scope}[xshift=4.3cm]
+        \draw[-{Stealth[length=2mm]}, graymuted!75] (-1.75,0) -- (1.85,0) node[right, font=\scriptsize] {$x$};
+        \draw[-{Stealth[length=2mm]}, graymuted!75] (0,-1.55) -- (0,1.75) node[above, font=\scriptsize] {$y$};
+        \draw[graymuted!45, thin] (0,0) circle (1.25);
+        \draw[-{Stealth[length=2mm]}, graymuted, dashed, line width=1.0pt] (0,0) -- (1.25,0) node[below right=-1pt, font=\scriptsize] {$\hat{e}_1$};
+        \draw[-{Stealth[length=2mm]}, graymuted, dashed, line width=1.0pt] (0,0) -- (0,1.25) node[above right=-1pt, font=\scriptsize] {$\hat{e}_2$};
+        % angulo alpha = 35 deg
+        \draw[-{Stealth[length=2.3mm]}, orangeacc, line width=1.4pt] (0,0) -- (1.024,0.717) node[above right=-1pt, font=\scriptsize\bfseries] {$R(\alpha)\hat{e}_1=\binom{\cos\alpha}{\sin\alpha}$};
+        \draw[-{Stealth[length=2.3mm]}, navyaccent, line width=1.4pt] (0,0) -- (-0.717,1.024) node[above left=-1pt, font=\scriptsize\bfseries] {$R(\alpha)\hat{e}_2=\binom{-\sin\alpha}{\cos\alpha}$};
+        \draw[-{Stealth[length=1.7mm]}, orangeacc, thick] (0.58,0) arc (0:35:0.58);
+        \node[font=\tiny\bfseries, color=orangeacc] at (0.76,0.22) {$\alpha$};
+        \draw[-{Stealth[length=1.7mm]}, navyaccent, thick] (0,0.58) arc (90:125:0.58);
+        \node[font=\tiny\bfseries, color=navyaccent] at (-0.22,0.78) {$\alpha$};
+        \node[font=\footnotesize\bfseries, align=center] at (0,-2.15) {(b) Rotación plana $R(\alpha)$\\[-1pt]\scriptsize\color{graymuted}Mantiene el ángulo recto y la longitud};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+¿Cómo definimos el producto de dos matrices $2\times 2$ para que corresponda al encadenamiento de dos transformaciones lineales? Supongamos que aplicamos \textbf{primero} $T$ (con matriz $B = \binom{p\;\;q}{r\;\;s}$) y \textbf{después} $S$ (con matriz $A = \binom{a\;\;b}{c\;\;d}$). La transformación compuesta envía todo vector $\vec{v}$ en $A(B\vec{v})$. Evaluando la composición sobre los vectores base obtenemos las dos columnas de la matriz producto $A B$:
+\[
+    A(B\hat{e}_1) = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p \\ r \end{pmatrix} = \begin{pmatrix} a p + b r \\ c p + d r \end{pmatrix}, \qquad
+    A(B\hat{e}_2) = \begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} q \\ s \end{pmatrix} = \begin{pmatrix} a q + b s \\ c q + d s \end{pmatrix}.
+\]
+Por consiguiente, la regla del \term{producto matricial} queda determinada unívocamente por la composición funcional:
+\[
+    \eqbox{\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} = \begin{pmatrix} a p + b r & a q + b s \\ c p + d r & c q + d s \end{pmatrix}, \qquad (A B)\vec{v} = A(B\vec{v}).}
+\]
+
+Para clasificar qué transformaciones actúan como movimientos rígidos e invertibles, necesitamos dos operaciones adicionales sobre $M = \binom{a\;\;b}{c\;\;d}$: su \term{transpuesta} $M^T = \binom{a\;\;c}{b\;\;d}$ (que intercambia filas y columnas), su \term{traza} $\Tr M = a + d$ (suma diagonal) y su \term{determinante} $2\times 2$:
+\[
+    \eqbox{\det\begin{pmatrix} a & b \\ c & d \end{pmatrix} = a d - b c, \qquad \Tr\begin{pmatrix} a & b \\ c & d \end{pmatrix} = a + d.}
+\]
+Por cálculo algebraico directo sobre sus cuatro entradas se verifican de inmediato tres propiedades operativas:
+\begin{enumerate}
+    \item $\det(M^T) = ad - cb = \det M$.
+    \item \textbf{Multiplicatividad:} $\det(A B) = (ap+br)(cq+ds) - (aq+bs)(cp+dr) = (ad-bc)(ps-qr) = (\det A)(\det B)$.
+    \item \textbf{Invertibilidad explícita:} Si $\det M \neq 0$, la matriz admite una inversa única dada por
+    \[
+        M^{-1} = \frac{1}{ad - bc}\begin{pmatrix} d & -b \\ -c & a \end{pmatrix}, \qquad M M^{-1} = M^{-1} M = I.
+    \]
+\end{enumerate}
+
+\begin{intuitionbox}{Rigidez Ortogonal ($M^T M = I$) y Lectura Operativa de $\det M$}
+Una matriz $M$ cuyas columnas $\vec{c}_1, \vec{c}_2$ forman vectores unitarios y perpendiculares entre sí satisface $\vec{c}_i \cdot \vec{c}_j = \delta_{ij}$, lo cual se resume exactamente en la ecuación de rigidez $\eqbox{M^T M = I}$ (y por tanto $M^{-1} = M^T$). Al tomar el determinante en ambos lados,
+\[
+    1 = \det I = \det(M^T M) = \det(M^T)\det(M) = (\det M)^2 \implies \det M = \pm 1.
+\]
+En esta sesión operaremos $\det M = ad - bc$ como un detector práctico de tres regímenes en $\R^2$:
+\begin{itemize}
+    \item $\det M = 0$: las columnas son colineales y la transformación aplasta el plano sobre una recta o punto (como $P_x$), destruyendo información de forma irreversible.
+    \item $\det M = +1$ (con $M^T M = I$): mantiene el giro antihorario de $\hat{e}_1$ hacia $\hat{e}_2$ (corresponde a una \textbf{rotación} $R(\alpha)$, cuya traza es $\Tr R(\alpha) = 2\cos\alpha$).
+    \item $\det M = -1$ (con $M^T M = I$): invierte el sentido de giro entre las imágenes de $\hat{e}_1$ y $\hat{e}_2$ como un espejo (corresponde a una \textbf{reflexión}; como veremos, $F_x R(\alpha)$ siempre cumple $\det = -1$ y $\Tr = 0$).
+\end{itemize}
+\end{intuitionbox}
+
+% =====================================================================
+\manualsection[3. Composición Derecha-a-Izquierda en D3]{3. El Orden de Ejecución: Composición Derecha-a-Izquierda en el Triángulo Equilátero}
 
 Para convertir las acciones sobre el triángulo equilátero en álgebra exacta, fijamos sus vértices en el plano cartesiano $\R^2$ sobre la circunferencia unitaria, en sentido antihorario comenzando sobre el eje positivo $x$:
 \[
     V_1 = (1, 0), \qquad V_2 = \left(-\frac{1}{2},\; \frac{\sqrt{3}}{2}\right), \qquad V_3 = \left(-\frac{1}{2},\; -\frac{\sqrt{3}}{2}\right).
 \]
-Consideremos dos movimientos activos elementales respecto a ejes fijos en el plano:
+Aplicando la receta de construcción de la Sección 2, consideremos dos movimientos activos elementales respecto a ejes fijos en el plano:
 \begin{itemize}
-    \item \term{$r$}: rotación antihoraria de $\alpha = 120^\circ = \frac{2\pi}{3}$ alrededor del origen, representada por la matriz de rotación plana:
+    \item \term{$r$}: rotación antihoraria de $\alpha = 120^\circ = \frac{2\pi}{3}$ alrededor del origen, representada por la matriz:
     \[
         R = R(120^\circ) = \begin{pmatrix} \cos 120^\circ & -\sin 120^\circ \\[3pt] \sin 120^\circ & \cos 120^\circ \end{pmatrix} = \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} \\[4pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} \end{pmatrix}.
     \]
     Observa que $R V_1 = V_2$, $R V_2 = V_3$ y $R V_3 = V_1$.
-    \item \term{$f$}: reflexión especular respecto al eje horizontal $x$ (que pasa por $V_1$ y corta perpendicularmente al lado opuesto $V_2 V_3$), representada por la matriz:
-    \[
-        F = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}.
-    \]
-    Esta reflexión deja fijo a $V_1$ ($F V_1 = V_1$) e intercambia los vértices $V_2$ y $V_3$ ($F V_2 = V_3$, $F V_3 = V_2$).
+    \item \term{$f$}: reflexión especular respecto al eje horizontal $x$ (que pasa por $V_1$ y corta perpendicularmente al lado opuesto $V_2 V_3$), representada por la matriz $F = F_x = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$. Esta reflexión deja fijo a $V_1$ ($F V_1 = V_1$) e intercambia los vértices $V_2$ y $V_3$ ($F V_2 = V_3$, $F V_3 = V_2$).
 \end{itemize}
-Ambas matrices satisfacen la condición de rigidez ortogonal $M^T M = I$, con $\det R = +1$ (preserva la orientación antihoraria de la placa) y $\det F = -1$ (invierte la orientación, volteando la cara de la placa).
+Ambas matrices satisfacen $M^T M = I$, con $\det R = +1$ y $\det F = -1$.
 
 \begin{infobox}[navyaccent]{Convención Oficial: Composición de Derecha a Izquierda}
-Como toda acción geométrica es una función que transforma vectores columna $\vec{v} \in \R^2$, la composición de dos transformaciones se lee estrictamente \term{de derecha a izquierda}:
+Como toda acción geométrica actúa sobre vectores columna $\vec{v} \in \R^2$ y el producto de matrices cumple $(A B)\vec{v} = A(B\vec{v})$, la composición de dos transformaciones se lee estrictamente \term{de derecha a izquierda}:
 \[
     \eqbox{(g \cdot h)(\vec{v}) = g\bigl(h(\vec{v})\bigr), \qquad (M_g M_h)\vec{v} = M_g (M_h \vec{v}).}
 \]
-En consecuencia, la expresión algebraica \termb{$f r$} significa: \textbf{aplica primero la rotación $r$ y después la reflexión $f$}. En algunos textos visuales informales de teoría de grupos las secuencias de movimientos se escriben de izquierda a derecha; aquí mantendremos siempre la convención derecha-a-izquierda para que toda palabra simbólica coincida sin ambigüedad con el producto de matrices $F R$.
+En consecuencia, la expresión algebraica \termb{$f r$} significa: \textbf{aplica primero la rotación $r$ y después la reflexión $f$}, en total coherencia con el producto de matrices $F R$.
 \end{infobox}
 
 ¿Importa el orden en que combinamos un giro $r$ y una reflexión $f$? Comparemos explícitamente $f r$ frente a $r f$ sobre los vértices y mediante multiplicación matricial.
 
-\begin{examplebox}{Ejemplo 2.1: No Conmutatividad de $r$ y $f$ en el Triángulo Equilátero}
+\begin{examplebox}{Ejemplo 3.1: No Conmutatividad de $r$ y $f$ en el Triángulo Equilátero}
 \textbf{1. Seguimiento de vértices ($1, 2, 3$):}
 \begin{itemize}
     \item \textbf{Acción $f r$ (primero $r$, luego $f$):}
@@ -237,11 +341,11 @@ Como $R^2 = R(240^\circ) = R(-120^\circ) = \begin{pmatrix} -1/2 & \sqrt{3}/2 \\ 
 \end{center}
 
 % =====================================================================
-\manualsection[3. Definición Formal de Grupo y Obstrucciones]{3. De las Acciones a los Axiomas: Definición Formal de Grupo y Obstrucciones}
+\manualsection[4. Definición Formal de Grupo y Obstrucciones]{4. De las Acciones a los Axiomas: Definición Formal de Grupo y Obstrucciones}
 
 Al abstraer las cuatro reglas operativas de la Sección 1 y la composición asociativa de transformaciones, obtenemos la estructura algebraica fundamental que unifica tanto simetrías discretas de polígonos como multiplicaciones de matrices ortogonales.
 
-\begin{theorembox}{Definición 3.1 (Grupo, Orden y Conmutatividad)}
+\begin{theorembox}{Definición 4.1 (Grupo, Orden y Conmutatividad)}
 Un \textbf{grupo} es un par $(G, \cdot)$ formado por un conjunto no vacío $G$ y una operación binaria $\cdot : G \times G \to G$ (escrita abreviadamente $gh \equiv g \cdot h$) que satisface los cuatro axiomas siguientes:
 \begin{enumerate}
     \item \textbf{Cerradura:} Para todos $g, h \in G$, se cumple $gh \in G$.
@@ -254,7 +358,7 @@ Si $G$ tiene un número finito de elementos, su cardinalidad \term{$|G|$} se den
 
 La asociatividad está garantizada automáticamente siempre que los elementos de $G$ representen transformaciones o funciones bajo composición: en efecto, $\bigl((f \circ g) \circ h\bigr)(x) = (f \circ g)(h(x)) = f(g(h(x))) = \bigl(f \circ (g \circ h)\bigr)(x)$. A partir de los cuatro axiomas se deducen de inmediato cuatro propiedades estructurales universales.
 
-\begin{theorembox}{Proposición 3.1 (Unicidad, Cancelación e Inversión de Productos)}
+\begin{theorembox}{Proposición 4.1 (Unicidad, Cancelación e Inversión de Productos)}
 En todo grupo $(G, \cdot)$ se cumplen las propiedades siguientes:
 \begin{enumerate}
     \item \textbf{Unicidad del neutro:} Si $e$ y $e'$ satisfacen el axioma del elemento neutro, entonces $e = e e' = e'$.
@@ -274,7 +378,7 @@ En todo grupo $(G, \cdot)$ se cumplen las propiedades siguientes:
 
 La ley $(gh)^{-1} = h^{-1}g^{-1}$ tiene una lectura operativa inmediata: para deshacer la secuencia «primero $h$, luego $g$», debemos deshacer primero el último paso ($g^{-1}$) y después el primero ($h^{-1}$). Asimismo, los axiomas de grupo permiten detectar de inmediato qué subcolecciones de simetrías forman una estructura cerrada y cuáles se rompen.
 
-\begin{examplebox}{Ejemplo 3.1: Obstrucción de Cerradura en las Reflexiones del Triángulo}
+\begin{examplebox}{Ejemplo 4.1: Obstrucción de Cerradura en las Reflexiones del Triángulo}
 Las seis simetrías del triángulo equilátero integran el \textbf{grupo diédrico $\Dih_3$} de orden $|\Dih_3| = 6$:
 \[
     \Dih_3 = \{e,\; r,\; r^2,\; f,\; fr,\; fr^2\}.
@@ -291,11 +395,11 @@ Consideremos tres subconjuntos distintos de $\Dih_3$:
 \end{examplebox}
 
 % =====================================================================
-\manualsection[4. Generadores, Rango y Presentación de Dn]{4. Generadores, Rango, Relaciones y Presentación de $\Dih_3$ y $\Dih_4$}
+\manualsection[5. Generadores, Rango y Presentación de Dn]{5. Generadores, Rango, Relaciones y Presentación de $\Dih_3$ y $\Dih_4$}
 
 No fue necesario memorizar las seis transformaciones de $\Dih_3$ por separado: a partir de dos movimientos básicos ($r$ y $f$), toda la colección emergió mediante composiciones repetidas. Formalizamos esta idea de compresión algebraica.
 
-\begin{infobox}[orangeacc]{Definición 4.1 (Conjunto Generador y Rango de un Grupo)}
+\begin{infobox}[orangeacc]{Definición 5.1 (Conjunto Generador y Rango de un Grupo)}
 Sea $G$ un grupo y $S \subseteq G$ un subconjunto. El conjunto generado por $S$, denotado \term{$\langle S \rangle$}, está formado por el neutro $e$ y todos los productos finitos (llamados \emph{palabras}) de elementos de $S$ y sus inversos $S^{-1}$. Decimos que $S$ \textbf{genera} a $G$ si $G = \langle S \rangle$.
 
 El \term{rango} de un grupo $G$ es la cardinalidad mínima de un subconjunto generador $S$ tal que $\langle S \rangle = G$.
@@ -303,7 +407,7 @@ El \term{rango} de un grupo $G$ es la cardinalidad mínima de un subconjunto gen
 
 ¿Por qué necesitamos al menos dos generadores para describir las simetrías de un triángulo equilátero, a pesar de que podemos escribir todas ellas con $r$ y $f$? El teorema siguiente demuestra la obstrucción exacta que impide reducir el rango a $1$.
 
-\begin{theorembox}{Teorema 4.1 (Rango $1$ Implica Conmutatividad)}
+\begin{theorembox}{Teorema 5.1 (Rango $1$ Implica Conmutatividad)}
 Si un grupo $G$ está generado por un solo elemento, $G = \langle a \rangle$ (grupo \textbf{cíclico}), entonces $G$ es necesariamente \textbf{abeliano}. En consecuencia, todo grupo no abeliano tiene $\operatorname{rango}(G) \ge 2$.
 
 \medskip
@@ -372,22 +476,22 @@ La relación $r f = f r^{n-1}$ (equivalente a $f r = r^{n-1} f$ o $f r f = r^{-1
 \end{tikzpicture}
 \end{center}
 
-\begin{examplebox}{Ejemplo 4.1: Reducción de Palabras a Forma Normal en $\Dih_4$}
+\begin{examplebox}{Ejemplo 5.1: Reducción de Palabras a Forma Normal en $\Dih_4$ e Invariantes $(\det, \Tr)$}
 Simplifiquemos la palabra de siete pasos $w = r^2 f r^3 f r \in \Dih_4$ (aplicada de derecha a izquierda) usando únicamente $r^4 = e$, $f^2 = e$ y la regla de cruce $r^k f = f r^{-k}$:
 \begin{align*}
     w &= r^2 f r^3 (f r) = r^2 f r^3 (r^3 f) \qquad \text{(pues $f r = r^{-1} f = r^3 f$)} \\
       &= r^2 f r^6 f = r^2 f r^2 f \qquad\qquad\;\;\; \text{(pues $r^6 = r^4 r^2 = r^2$)} \\
       &= r^2 (r^2 f) f = r^4 f^2 = e \cdot e = e.
 \end{align*}
-Esta secuencia aparentemente compleja de siete movimientos devuelve el cuadrado exactamente a su posición inicial.
+Esta secuencia aparentemente compleja de siete movimientos devuelve el cuadrado exactamente a su posición inicial. Además, combinando los invariantes de la Sección 2 se distingue cada familia matricial de $\Dih_4$: todas las rotaciones $R(\alpha)$ tienen $\det = +1$ y traza $2\cos\alpha$ ($+2$ para $e$, $0$ para $r, r^3$ y $-2$ para $r^2$), mientras que toda reflexión $F_x R(\alpha) = \binom{\cos\alpha\;\;-\sin\alpha}{-\sin\alpha\;\;-\cos\alpha}$ posee $\det = -1$ y $\Tr = \cos\alpha - \cos\alpha = 0$.
 \end{examplebox}
 
 % =====================================================================
-\manualsection[5. Grafos de Cayley]{5. Cartografía Algebraica: Construcción Paso a Paso de Grafos de Cayley}
+\manualsection[6. Grafos de Cayley]{6. Cartografía Algebraica: Construcción Paso a Paso de Grafos de Cayley}
 
-Una lista de elementos o una tabla de multiplicar muestran resultados aislados, pero no revelan la arquitectura global de los caminos de un grupo. Para construir el mapa completo de un grupo a partir de sus generadores, comenzamos con un ejemplo de cuatro estados: un rectángulo no cuadrado que admite dos volteos, horizontal ($h$) y vertical ($v$), conmutativos ($hv = vh$, $h^2=v^2=e$). Su mapa de configuraciones coincide punto por punto con el mapa de dos interruptores independientes en una pared: el grupo de cuatro elementos de Klein $V_4 = \{e, h, v, hv\}$. Si borramos los dibujos particulares del rectángulo o de los interruptores y conservamos solo los nodos y las flechas de colores, obtenemos un \term{grafo de Cayley}.
+Una lista de elementos o una tabla de multiplicar muestran resultados aislados, pero no revelan la arquitectura global de los caminos de un grupo. Para construir el mapa completo de un grupo a partir de sus generadores, comenzamos con un ejemplo de cuatro estados: un rectángulo no cuadrado centrado en el origen con lados en proporción $2:1$ que admite dos volteos, horizontal ($h = F_y$) y vertical ($v = F_x$), conmutativos ($hv = vh = -I$, $h^2 = v^2 = e$). Su mapa de configuraciones coincide punto por punto con el mapa de dos interruptores independientes en una pared: el grupo de cuatro elementos de Klein $V_4 = \{e, h, v, hv\}$. Si borramos los dibujos particulares del rectángulo o de los interruptores y conservamos solo los nodos y las flechas de colores, obtenemos un \term{grafo de Cayley}.
 
-\begin{infobox}[orangeacc]{Definición 5.1 (Grafo de Cayley bajo Acción Izquierda)}
+\begin{infobox}[orangeacc]{Definición 6.1 (Grafo de Cayley bajo Acción Izquierda)}
 Sea $G$ un grupo y $S \subseteq G$ un conjunto generador ($G = \langle S \rangle$). El \textbf{grafo de Cayley} $\operatorname{Cay}(G, S)$ se construye con las reglas siguientes:
 \begin{enumerate}
     \item \textbf{Vértices:} Cada elemento $x \in G$ corresponde a un nodo único del grafo.

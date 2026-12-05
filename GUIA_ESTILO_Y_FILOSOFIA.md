@@ -39,8 +39,8 @@
 
 | Minutos | Bloque | Protocolo Operativo y Mecanismo Cognitivo |
 | :---: | :--- | :--- |
-| `00–12` | **Recuperación en Frío** | *Slide 2* sin apuntes: 1 pregunta de la sesión anterior, 1 de hace 3–4 semanas y 1 traducción dibujo $\leftrightarrow$ ecuación. Quien estudia anota su **confianza (`1–3`)** antes de verificar (*retrieval practice* + *hypercorrection effect*). |
-| `12–52` | **Mitad Ultradiana I (`G → C → F`)** | *Productive Failure* (*Slide A*): predecir o intentar antes de ver la definición formal (*Slide B*). Todo objeto axiomático denso llega después de un contraejemplo o caso que «rompa» la intuición ingenua (inspiración García Ariza). Antes de proyectar TikZ, se dibuja la propia conjetura en cuaderno. |
+| `00–12` | **Recuperación en Frío** | *Slide 2* sin apuntes (en S01 explora intuición geométrica en coordenadas; desde S02 recupera sesiones previas) seguida inmediatamente de *Slide 3* con la resolución explícita de las 3 preguntas para contrastar la confianza anotada (`1–3`) (*retrieval practice* + *hypercorrection effect*). |
+| `12–52` | **Mitad Ultradiana I (`G → C → F`)** | Secuencia en tres tiempos: *Slide A* (*Productive Failure*: predecir o intentar en cuaderno antes de ver definiciones) $\to$ *Slide A'* (resolución explícita paso a paso tras el intento) $\to$ *Slide B* (formalización / definición / teorema). Todo objeto axiomático denso llega después de un contraejemplo o caso que «rompa» la intuición ingenua (inspiración García Ariza). Antes de proyectar TikZ, se dibuja la propia conjetura en cuaderno. |
 | `52–60` | **Corte Neurobiológico** | **2 minutos de reposo despierto sin pantallas ni conversación** (facilita *replay* hipocampal por *sharp-wave ripples*) + 6 minutos de descanso físico. |
 | `60–100` | **Mitad Ultradiana II + `Lab_XX.ipynb`** | Segunda cadena de deducción + trabajo en notebook semi-resuelto. **Regla obligatoria:** formular una predicción verbal o escrita en la celda Markdown **antes** de ejecutar (`Shift+Enter`) cada bloque `# TODO`. |
 | `100–115` | **Pizarrón Invertido (*Efecto Protégé*)** | Quien aprende pasa al pizarrón sin notas y explica al tutor la construcción central de la sesión; el tutor plantea 2 preguntas socráticas de frontera (*«¿qué ocurre si hay un agujero?»*, *«¿dónde entró la métrica?»*). |
@@ -61,11 +61,13 @@ Para consolidar la memoria a largo plazo entre sesiones semanales sin saturar la
   `\documentclass[10pt,aspectratio=169]{beamer}` con `\usepackage{../../Common/course_slides}` y `\usepackage{../../Common/course_macros}` (y `\setcoursetitle{...}` a partir de la Etapa 2).
 * **Arquitectura fija de diapositivas:**
   - **Slide 1:** Portada limpia.
-  - **Slide 2:** Preguntas de apertura (*canvas* limpio, `\begin{enumerate}\itemsep14pt ... \end{enumerate}`, sin cajas).
-  - **Slides intermedias por pares (`Slide A → Slide B`):**
-    - *Slide A (Experimento en Cuaderno):* Título 100% disciplinar, *canvas* limpio (sin encapsular las instrucciones en `block`), micro-andamiaje gradual `(a) → (b) → (c) → (d)` (caso concreto $\to$ contraejemplo/fallo guiado $\to$ cálculo con huecos $\to$ conjetura).
-    - *Slide B (Resolución y Teoría):* Desarrollo riguroso, bloques minimalistas `tcolorbox` solo para definiciones/teoremas/síntesis, ecuaciones clave con `\eqbox{...}`, diagramas TikZ limpios con `\slidefig{...}{...}`.
-  - **Última Slide:** Auditoría de cierre (*canvas* limpio con 3 preguntas de reconstrucción).
+  - **Slide 2:** Preguntas de apertura en frío (*canvas* limpio, `\begin{enumerate}\itemsep12pt ... \end{enumerate}`, sin cajas).
+  - **Slide 3:** Resolución explícita de las 3 preguntas de apertura (título 100% disciplinar, respuestas `1–3` paso a paso para verificación inmediata tras el intento).
+  - **Bloques intermedios en tres tiempos (`Slide A → Slide A' → Slide B`):**
+    - *Slide A (Exploración en Cuaderno):* Título 100% disciplinar, *canvas* limpio (sin encapsular las instrucciones en `block`), micro-andamiaje gradual `(a) → (b) → (c) → (d)` (caso concreto $\to$ contraejemplo/fallo guiado $\to$ cálculo con huecos $\to$ conjetura).
+    - *Slide A' (Resolución Explícita del Intento):* Título 100% disciplinar (jamás *"Respuestas"* o *"Solución"*), desarrollo explícito inciso por inciso `(a)–(d)` mostrando los cálculos, contraejemplos o cadenas exactas recién intentadas por quien estudia antes de abstraer.
+    - *Slide B (Formalización y Síntesis):* Definiciones formales, teoremas o leyes generales en bloques minimalistas `tcolorbox`, ecuaciones clave con `\eqbox{...}`, y diagramas TikZ limpios con `\slidefig{...}{...}`.
+  - **Última Slide:** Auditoría de cierre (*canvas* limpio con 3 preguntas de reconstrucción y frontera abierta).
 * **Calidad tipográfica:**
   - **0 errores** y **0 advertencias de `Overfull \vbox`** tras **doble compilación** con `pdflatex`.
   - Nunca usar acentos vectoriales sobre letras griegas (`\vec{\varepsilon}` falla en fuentes Beamer; usar `\vec{e}` o matrices).

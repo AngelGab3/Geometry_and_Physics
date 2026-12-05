@@ -31,7 +31,7 @@
   \vspace{0.25cm}
   \begin{enumerate}\itemsep12pt
     \item La transformación $F_x$ refleja cada punto $(x, y) \in \R^2$ respecto al eje horizontal $x$. ¿Qué coordenadas obtienes para $F_x(x, y)$ y qué ocurre al aplicar $F_x$ dos veces seguidas?
-    \item Si giramos el plano $90^\circ$ en sentido antihorario alrededor del origen, ¿a qué puntos van a dar los vectores unitarios $\hat{e}_1 = (1, 0)^T$ y $\hat{e}_2 = (0, 1)^T$?
+    \item Si giramos el plano $90^\circ$ en sentido antihorario alrededor del origen, ¿a qué puntos van a dar los vectores $\hat{e}_1 = \binom{1}{0}$ y $\hat{e}_2 = \binom{0}{1}$ de longitud $1$?
     \item Dibuja un rectángulo no cuadrado de dimensiones $2 \times 1$ centrado en el origen con vértices $1, 2, 3, 4$. ¿Qué movimientos rígidos devuelven exactamente su misma silueta y por qué falla el giro de $90^\circ$?
   \end{enumerate}
 \end{frame}
@@ -141,6 +141,9 @@
           = \begin{pmatrix} a x + b y \\ c x + d y \end{pmatrix}.
         \]
       \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \textbf{Abreviaturas:} $(x, y)^T \equiv \binom{x}{y}$ (transposición fila$\leftrightarrow$columna) y $\diag(a, d) \equiv \binom{a\;\;0}{0\;\;d}$.
     \end{column}
     \begin{column}{0.43\textwidth}
       \slidefig{%
@@ -207,18 +210,18 @@
 % ---------------------------------------------------------------------
 % SLIDE 9 (B2): FORMALIZACIÓN - PRODUCTO, RIGIDEZ Y DETERMINANTE OPERATIVO
 % ---------------------------------------------------------------------
-\begin{frame}{Producto Matricial, Rigidez $M^T M = I$ y Determinante Operativo}
+\begin{frame}{Producto Matricial, Matriz Ortogonal y Determinante Operativo}
   \begin{columns}[c]
     \begin{column}{0.54\textwidth}
-      \begin{block}{Multiplicación Matricial y Rigidez Ortogonal}
+      \begin{block}{Multiplicación Matricial y Matriz Ortogonal}
         \scriptsize
         Exigir $(AB)\vec{v} = A(B\vec{v})$ fija la regla fila por columna:
         \[
           \eqbox{\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} = \begin{pmatrix} ap+br & aq+bs \\ cp+dr & cq+ds \end{pmatrix}}
         \]
-        Cuando las columnas de $M$ son unitarias y perpendiculares, $M$ preserva distancias y ángulos:
+        Con producto punto $\vec{u}\cdot\vec{v}=u_1 v_1 + u_2 v_2$ y norma $\|\vec{v}\|=\sqrt{\vec{v}\cdot\vec{v}}$, una matriz $M=[\,\vec{c}_1\mid \vec{c}_2\,]$ es \term{ortogonal} ($M \in \Orth(2)$) si sus columnas son unitarias ($\|\vec{c}_i\|=1$) y perpendiculares ($\vec{c}_1\cdot\vec{c}_2=0$), lo que equivale a preservar longitudes y ángulos (\textbf{isometría lineal}):
         \[
-          \eqbox{M^T M = I \implies M^{-1} = M^T}
+          \eqbox{M^T M = I \iff M^{-1} = M^T}
         \]
       \end{block}
     \end{column}
@@ -226,11 +229,11 @@
       \begin{block}{Detector Operativo $\det M = ad - bc$}
         \scriptsize
         Como $\det(AB) = (\det A)(\det B)$ y $\det(M^T) = \det M$,\\
-        en toda isometría $(\det M)^2 = \det(M^T M) = 1$:
-        \begin{itemize}\itemsep3pt
+        si $M^T M = I$ entonces $(\det M)^2 = 1$:
+        \begin{itemize}\itemsep2.5pt
           \item $\det M = 0$: colapso irreversible (aplasta $\R^2$, sin inversa).
-          \item $\det M = +1$ ($M^T M=I$): preserva el sentido de $\hat{e}_1\to\hat{e}_2$ (\textbf{rotación}).
-          \item $\det M = -1$ ($M^T M=I$): invierte el sentido como un espejo (\textbf{reflexión}).
+          \item $\det M = +1$ ($M^T M=I$): \textbf{isometría propia} (preserva el sentido $\hat{e}_1\to\hat{e}_2$, es \textbf{rotación}).
+          \item $\det M = -1$ ($M^T M=I$): \textbf{isometría impropia} (invierte orientación como espejo, es \textbf{reflexión}).
         \end{itemize}
       \end{block}
     \end{column}
@@ -243,7 +246,7 @@
 \begin{frame}{Invariancia Geométrica frente a Quiralidad en el Plano}
   \vspace{0.05cm}
   \footnotesize
-  Considera tres objetos centrados en el origen: un triángulo equilátero, un rotor de $3$ aspas curvadas en sentido antihorario y una hoja triangular sujeta a la dilatación $T(\vec{v}) = 2\vec{v}$. Trabaja en tu cuaderno:
+  Considera tres objetos centrados en el origen: un triángulo equilátero, un rotor \textbf{quiral} de $3$ aspas curvadas en sentido antihorario (cuya imagen reflejada no coincide consigo misma por giros) y una hoja triangular sujeta a la dilatación $T(\vec{v}) = 2\vec{v}$. Trabaja en tu cuaderno:
   \vspace{0.18cm}
   \begin{enumerate}\itemsep7pt
     \item[(a)] \textbf{Giro de $120^\circ$:} ¿Cuáles de los dos objetos de tres puntas ocupan exactamente el mismo lugar geométrico tras rotarlos $120^\circ$?
@@ -275,17 +278,17 @@
     \begin{column}{0.53\textwidth}
       \begin{block}{Condiciones Operativas de la Simetría}
         \scriptsize
-        Una colección $\mathcal{A}$ de transformaciones sobre configuraciones válidas forma un sistema cerrado de simetrías cuando cumple:
-        \begin{enumerate}\itemsep1.5pt
-          \item \textbf{Repertorio fijo:} Lista admisible que preserva distancias y silueta.
+        Una transformación $T:\R^2\to\R^2$ es una \term{isometría} si preserva distancias ($d(T(P),T(Q)) = d(P,Q) = \|P-Q\|$). Un conjunto $\mathcal{A}$ de simetrías cumple:
+        \begin{enumerate}\itemsep1pt
+          \item \textbf{Repertorio fijo:} Isometrías que devuelven la misma silueta.
           \item \textbf{Determinismo:} Mismo estado inicial y misma acción $\implies$ mismo estado final.
           \item \textbf{Reversibilidad:} Toda acción $g$ posee inversa $g^{-1}$ ($g \cdot g^{-1} = e$, acción nula).
           \item \textbf{Cerradura:} Toda secuencia consecutiva de acciones válidas pertenece a $\mathcal{A}$.
         \end{enumerate}
       \end{block}
-      \vspace{0.06cm}
+      \vspace{0.04cm}
       \scriptsize
-      \textbf{Contraste clave:} El rotor quiral solo admite giros ($3$ acciones), mientras que el triángulo equilátero admite giros y reflexiones ($6$ acciones).
+      \textbf{Quiralidad frente a simetría bilateral:} Un objeto es \term{quiral} si carece de reflexiones (su imagen especular es distinta); el triángulo admite espejo y es \textbf{aquiral}.
     \end{column}
     \begin{column}{0.44\textwidth}
       \slidefig{%
@@ -581,7 +584,7 @@
         \[
           f \cdot (fr) = f^2 r = r \notin \mathcal{R}.
         \]
-        \item \textbf{Orden del elemento:} $\operatorname{ord}(g)$ es el menor $m \ge 1$ tal que $g^m = e$ ($\operatorname{ord}(r)=3$, $\operatorname{ord}(fr^k)=2$).
+        \item \textbf{Orden e involución:} $\operatorname{ord}(g)$ es el menor $m \ge 1$ con $g^m = e$ ($\operatorname{ord}(r)=3$). Un elemento con $g^2 = e$ ($g^{-1}=g$, p. ej. toda reflexión $fr^k$ de orden $2$) es una \term{involución}.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -660,7 +663,7 @@
 \begin{frame}{Cota de Rigidez y Ejes de Simetría del Cuadrado}
   \vspace{0.05cm}
   \footnotesize
-  Considera el cuadrado con vértices $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$ y $V_4=(1,-1)$. Existen $4! = 24$ reordenamientos posibles de $\{1, 2, 3, 4\}$. Analiza en tu cuaderno:
+  Considera el cuadrado con vértices $V_1=(1,1)$, $V_2=(-1,1)$, $V_3=(-1,-1)$ y $V_4=(1,-1)$. Existen $4! = 4\cdot 3\cdot 2\cdot 1 = 24$ \textbf{permutaciones} (reordenamientos uno-a-uno) posibles de $\{1, 2, 3, 4\}$. Analiza en tu cuaderno:
   \vspace{0.18cm}
   \begin{enumerate}\itemsep7pt
     \item[(a)] \textbf{Conteo rígido:} Si $V_1$ se envía a cualquiera de los $4$ vértices, ¿a cuántos vértices distintos puede ir su vecino $V_2$ sin romper la distancia de lado? ¿Cuántas simetrías rígidas hay en total?
@@ -1054,9 +1057,9 @@
 \begin{frame}{Clasificación de Isometrías Planas por $(\det M, \Tr M)$}
   \begin{columns}[c]
     \begin{column}{0.55\textwidth}
-      \begin{block}{Invariantes de las Isometrías Planas ($\Orth(2)$)}
+      \begin{block}{Invariantes del Grupo Ortogonal Plano $\Orth(2)$}
         \scriptsize
-        Toda simetría lineal que preserva longitudes y ángulos cumple:
+        El conjunto de matrices que preservan longitudes y ángulos es $\Orth(2) = \{M \in \R^{2\times 2} \mid M^T M = I\}$, y en él siempre ocurre:
         \[
           \eqbox{M^T M = I \implies (\det M)^2 = 1 \implies \det M = \pm 1}
         \]

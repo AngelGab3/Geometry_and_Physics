@@ -23,6 +23,8 @@ Consideremos tres objetos bidimensionales centrados en el origen: un triángulo 
     \item Si ahora reflejamos ambos respecto a un eje horizontal que pasa por el centro, el triángulo equilátero vuelve a superponerse exactamente sobre sí mismo, pero las aspas del rotor quedan curvadas en sentido contrario. El rotor admite simetría rotacional pura, mientras que el triángulo equilátero admite simetrías rotacionales y bilaterales.
 \end{itemize}
 
+Esta diferencia precisa dos conceptos fundamentales sobre la geometría de un objeto: una figura plana (o espacial) es \term{quiral} (del griego \emph{cheir}, «mano») cuando \textbf{no} puede superponerse con su imagen reflejada en un espejo mediante puras rotaciones y traslaciones dentro de su espacio, es decir, carece por completo de ejes de reflexión (como una mano izquierda frente a una derecha, o el rotor cuyas aspas invierten su curvatura al reflejarse). En cambio, si la figura admite al menos una reflexión especular como simetría (como el triángulo equilátero), se dice que posee \term{simetría bilateral} (o que es \termb{aquiral}).
+
 \begin{center}
 \begin{tikzpicture}[scale=0.95]
     % Panel izquierdo: Rotor quiral (C3)
@@ -64,12 +66,20 @@ Consideremos tres objetos bidimensionales centrados en el origen: un triángulo 
 
 Para estudiar con precisión estos movimientos sin perder de vista qué ocurrió con cada parte del objeto, imaginamos la figura trazada sobre una placa rígida con sus vértices numerados ($1, 2, 3$), encajada dentro de un molde fijo en la mesa.
 
-\begin{intuitionbox}{Configuraciones frente a Acciones de Simetría}
+\begin{intuitionbox}{Configuraciones, Distancia Euclidiana e Isometrías}
+Dado cualquier par de puntos $P = (x_1, y_1)$ y $Q = (x_2, y_2)$ del plano $\R^2$, su \term{distancia euclidiana} está dada por el teorema de Pitágoras:
+\[
+    d(P, Q) = \sqrt{(x_1 - x_2)^2 + (y_1 - y_2)^2}.
+\]
+Una transformación $T : \R^2 \to \R^2$ se denomina \term{isometría} (o \emph{movimiento rígido}) si conserva la distancia euclidiana entre todo par de puntos del plano:
+\[
+    d\bigl(T(P), T(Q)\bigr) = d(P, Q) \qquad \text{para todos } P, Q \in \R^2.
+\]
 \begin{itemize}
     \item Una \term{configuración} es una forma particular en que las etiquetas numeradas $1, 2, 3$ quedan dispuestas dentro del molde fijo del plano.
-    \item Una \termb{acción de simetría} es un movimiento rígido del plano (una isometría que conserva distancias entre todo par de puntos) capaz de llevar la placa de una configuración válida a otra indistinguible en silueta.
+    \item Una \termb{acción de simetría} de un objeto es una isometría del plano capaz de llevar la figura exactamente sobre la misma región que ocupaba al inicio (llevando una configuración válida a otra indistinguible en silueta).
 \end{itemize}
-¿Por qué descartamos transformaciones como duplicar el tamaño del triángulo ($\vec{v}\mapsto 2\vec{v}$) o proyectar todos sus vértices sobre el eje $x$? Porque la dilatación altera la región ocupada (no deja invariante al triángulo), y la proyección destruye información de manera irreversible: no existe ninguna regla determinista que reconstruya la altura original de cada punto a partir de su sombra sobre una recta.
+¿Por qué descartamos transformaciones como duplicar el tamaño del triángulo ($\vec{v}\mapsto 2\vec{v}$) o proyectar todos sus vértices sobre el eje $x$? Porque la dilatación duplica las distancias (no es isometría y altera la región ocupada), y la proyección destruye información de manera irreversible: no existe ninguna regla determinista que reconstruya la altura original de cada punto a partir de su sombra sobre una recta.
 \end{intuitionbox}
 
 Al destilar qué exige físicamente cualquier colección de simetrías válidas sobre una configuración rígida, emergen cuatro condiciones operativas elementales:
@@ -87,11 +97,11 @@ Sea $\mathcal{A}$ una colección de transformaciones aplicadas a las configuraci
 % =====================================================================
 \manualsection[2. Transformaciones Lineales y Matrices 2x2]{2. Arsenal Lineal en $\R^2$: Construcción de Matrices, Composición y Determinante}
 
-Para traducir cualquier movimiento del plano en un objeto manipulable mediante cálculo exacto, expresamos todo punto o vector $\vec{v} \in \R^2$ como combinación de la base canónica $\hat{e}_1 = \binom{1}{0}$ y $\hat{e}_2 = \binom{0}{1}$:
+Para traducir cualquier movimiento del plano en un objeto manipulable mediante cálculo exacto, expresamos todo punto o vector $\vec{v} \in \R^2$ como vector columna en la base canónica $\hat{e}_1 = \binom{1}{0}$ y $\hat{e}_2 = \binom{0}{1}$:
 \[
     \vec{v} = \begin{pmatrix} x \\ y \end{pmatrix} = x\,\hat{e}_1 + y\,\hat{e}_2.
 \]
-Una transformación $T : \R^2 \to \R^2$ es \term{lineal} cuando preserva sumas y múltiplos escalares:
+Para ahorrar espacio vertical en texto corrido, escribiremos de forma compacta \term{$(x, y)^T \equiv \binom{x}{y}$}, donde el superíndice de transposición $T$ intercambia filas y columnas. Una transformación $T : \R^2 \to \R^2$ es \term{lineal} cuando preserva sumas y múltiplos escalares:
 \[
     T(\vec{u} + \vec{v}) = T(\vec{u}) + T(\vec{v}), \qquad T(c\,\vec{v}) = c\,T(\vec{v}) \qquad (\vec{u},\vec{v} \in \R^2,\; c \in \R).
 \]
@@ -111,9 +121,9 @@ Si $T(\hat{e}_1) = \binom{a}{c}$ y $T(\hat{e}_2) = \binom{b}{d}$, representamos 
 Con esta receta deducimos de inmediato las matrices de las transformaciones planas elementales sin memorizarlas:
 \begin{itemize}
     \item \textbf{Identidad ($I$) y proyecciones:} La acción nula deja fijos $\hat{e}_1 \mapsto \binom{1}{0}$ y $\hat{e}_2 \mapsto \binom{0}{1}$, luego $I = \binom{1\;\;0}{0\;\;1}$. En cambio, la proyección sobre el eje $x$, $P_x(x,y)=(x,0)$, envía $\hat{e}_1 \mapsto \binom{1}{0}$ y colapsa $\hat{e}_2 \mapsto \binom{0}{0}$, dando $P_x = \binom{1\;\;0}{0\;\;0}$.
-    \item \textbf{Reflexiones coordenadas ($F_x$ y $F_y$):} Reflejar respecto al eje horizontal $x$ deja quieto a $\hat{e}_1$ e invierte a $\hat{e}_2 \mapsto -\hat{e}_2$; reflejar respecto al eje vertical $y$ invierte a $\hat{e}_1 \mapsto -\hat{e}_1$ y fija a $\hat{e}_2$:
+    \item \textbf{Reflexiones coordenadas ($F_x$ y $F_y$):} Reflejar respecto al eje horizontal $x$ deja quieto a $\hat{e}_1$ e invierte a $\hat{e}_2 \mapsto -\hat{e}_2$; reflejar respecto al eje vertical $y$ invierte a $\hat{e}_1 \mapsto -\hat{e}_1$ y fija a $\hat{e}_2$. Usando la notación de matriz diagonal \term{$\diag(a, d) \equiv \binom{a\;\;0}{0\;\;d}$}, estas matrices toman la forma:
     \[
-        F_x = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad F_y = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}.
+        F_x = \diag(1, -1) = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad F_y = \diag(-1, 1) = \begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix} \qquad \bigl(\text{así } I = \diag(1, 1)\bigr).
     \]
     \item \textbf{Rotación antihoraria de ángulo $\alpha$ ($R(\alpha)$):} Girar la base sobre la circunferencia unitaria lleva a $\hat{e}_1$ al punto $(\cos\alpha, \sin\alpha)^T$ y a $\hat{e}_2$ un ángulo $\alpha + 90^\circ$, cuyas coordenadas son $(-\sin\alpha, \cos\alpha)^T$:
     \[
@@ -179,16 +189,28 @@ Por cálculo algebraico directo sobre sus cuatro entradas se verifican de inmedi
     \]
 \end{enumerate}
 
-\begin{intuitionbox}{Rigidez Ortogonal ($M^T M = I$) y Lectura Operativa de $\det M$}
-Una matriz $M$ cuyas columnas $\vec{c}_1, \vec{c}_2$ forman vectores unitarios y perpendiculares entre sí satisface $\vec{c}_i \cdot \vec{c}_j = \delta_{ij}$, lo cual se resume exactamente en la ecuación de rigidez $\eqbox{M^T M = I}$ (y por tanto $M^{-1} = M^T$). Al tomar el determinante en ambos lados,
+\begin{theorembox}{Definición 2.1 (Producto Punto, Norma, Matriz Ortogonal y Grupo $\Orth(2)$)}
+\begin{enumerate}
+    \item \textbf{Producto punto y ortogonalidad:} Dados dos vectores $\vec{u} = \binom{u_1}{u_2}$ y $\vec{v} = \binom{v_1}{v_2}$ en $\R^2$, su \term{producto punto} (o \emph{producto escalar}) es el número real $\vec{u}\cdot\vec{v} = \vec{u}^T\vec{v} = u_1 v_1 + u_2 v_2$. Dos vectores se llaman \term{ortogonales} (o perpendiculares, $\vec{u} \perp \vec{v}$) cuando $\vec{u}\cdot\vec{v} = 0$.
+    \item \textbf{Norma euclidiana y vector unitario:} La \term{longitud (o norma) euclidiana} de un vector $\vec{v} \in \R^2$ es $\|\vec{v}\| = \sqrt{\vec{v}\cdot\vec{v}} = \sqrt{v_1^2 + v_2^2}$ (de modo que $d(P, Q) = \|P - Q\|$). Un \term{vector unitario} es aquel cuya norma vale $\|\vec{v}\| = 1$.
+    \item \textbf{Matriz ortogonal:} Una matriz real $M = [\,\vec{c}_1 \mid \vec{c}_2\,]$ de $2\times 2$ se denomina \term{matriz ortogonal} si sus dos columnas son unitarias ($\vec{c}_1\cdot\vec{c}_1 = \vec{c}_2\cdot\vec{c}_2 = 1$) y mutuamente ortogonales ($\vec{c}_1\cdot\vec{c}_2 = 0$), condición que equivale exactamente a la identidad matricial:
+    \[
+        \eqbox{M^T M = \begin{pmatrix} \vec{c}_1^T \\ \vec{c}_2^T \end{pmatrix} \begin{pmatrix} \vec{c}_1 & \vec{c}_2 \end{pmatrix} = \begin{pmatrix} \vec{c}_1\cdot\vec{c}_1 & \vec{c}_1\cdot\vec{c}_2 \\[2pt] \vec{c}_2\cdot\vec{c}_1 & \vec{c}_2\cdot\vec{c}_2 \end{pmatrix} = \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix} = I \iff M^{-1} = M^T.}
+    \]
+    \item \textbf{Isometrías lineales y $\Orth(2)$:} Toda matriz ortogonal satisface $(M\vec{u})\cdot(M\vec{v}) = (M\vec{u})^T(M\vec{v}) = \vec{u}^T(M^T M)\vec{v} = \vec{u}\cdot\vec{v}$ y por tanto preserva normas ($\|M\vec{v}\| = \|\vec{v}\|$), distancias y ángulos: representa una \term{isometría lineal} de $\R^2$ (movimiento rígido que fija el origen). El conjunto de todas las matrices ortogonales $2\times 2$ se denota \term{$\Orth(2) = \{M \in \R^{2\times 2} \mid M^T M = I\}$}.
+\end{enumerate}
+\end{theorembox}
+
+\begin{intuitionbox}{Lectura Operativa de $\det M$: Colapso, Isometrías Propias e Impropias}
+Al tomar el determinante en ambos lados de $M^T M = I$, la regla multiplicativa obliga:
 \[
     1 = \det I = \det(M^T M) = \det(M^T)\det(M) = (\det M)^2 \implies \det M = \pm 1.
 \]
 En esta sesión operaremos $\det M = ad - bc$ como un detector práctico de tres regímenes en $\R^2$:
 \begin{itemize}
     \item $\det M = 0$: las columnas son colineales y la transformación aplasta el plano sobre una recta o punto (como $P_x$), destruyendo información de forma irreversible.
-    \item $\det M = +1$ (con $M^T M = I$): mantiene el giro antihorario de $\hat{e}_1$ hacia $\hat{e}_2$ (corresponde a una \textbf{rotación} $R(\alpha)$, cuya traza es $\Tr R(\alpha) = 2\cos\alpha$).
-    \item $\det M = -1$ (con $M^T M = I$): invierte el sentido de giro entre las imágenes de $\hat{e}_1$ y $\hat{e}_2$ como un espejo (corresponde a una \textbf{reflexión}; como veremos, $F_x R(\alpha)$ siempre cumple $\det = -1$ y $\Tr = 0$).
+    \item $\det M = +1$ con $M \in \Orth(2)$ (\term{isometría propia}): mantiene el giro antihorario de $\hat{e}_1$ hacia $\hat{e}_2$ y corresponde a una \textbf{rotación} $R(\alpha)$ (con traza $\Tr R(\alpha) = 2\cos\alpha$).
+    \item $\det M = -1$ con $M \in \Orth(2)$ (\term{isometría impropia}): invierte el sentido de giro entre las imágenes de $\hat{e}_1$ y $\hat{e}_2$ como un espejo y corresponde a una \textbf{reflexión} (como veremos, $F_x R(\alpha)$ siempre cumple $\det = -1$ y $\Tr = 0$).
 \end{itemize}
 \end{intuitionbox}
 
@@ -345,7 +367,7 @@ Como $R^2 = R(240^\circ) = R(-120^\circ) = \begin{pmatrix} -1/2 & \sqrt{3}/2 \\ 
 
 Al abstraer las cuatro reglas operativas de la Sección 1 y la composición asociativa de transformaciones, obtenemos la estructura algebraica fundamental que unifica tanto simetrías discretas de polígonos como multiplicaciones de matrices ortogonales.
 
-\begin{theorembox}{Definición 4.1 (Grupo, Orden y Conmutatividad)}
+\begin{theorembox}{Definición 4.1 (Grupo, Orden, Involución y Conmutatividad)}
 Un \textbf{grupo} es un par $(G, \cdot)$ formado por un conjunto no vacío $G$ y una operación binaria $\cdot : G \times G \to G$ (escrita abreviadamente $gh \equiv g \cdot h$) que satisface los cuatro axiomas siguientes:
 \begin{enumerate}
     \item \textbf{Cerradura:} Para todos $g, h \in G$, se cumple $gh \in G$.
@@ -353,7 +375,7 @@ Un \textbf{grupo} es un par $(G, \cdot)$ formado por un conjunto no vacío $G$ y
     \item \textbf{Elemento neutro:} Existe $e \in G$ tal que $e g = g e = g$ para todo $g \in G$.
     \item \textbf{Elemento inverso:} Para cada $g \in G$ existe $g^{-1} \in G$ tal que $g g^{-1} = g^{-1} g = e$.
 \end{enumerate}
-Si $G$ tiene un número finito de elementos, su cardinalidad \term{$|G|$} se denomina \textbf{orden del grupo}. El \term{orden de un elemento} $g \in G$, denotado $\operatorname{ord}(g)$, es el menor entero positivo $m \ge 1$ tal que $g^m = e$ (si existe). Un grupo es \textbf{abeliano} (o conmutativo) si $gh = hg$ para todo par $g, h \in G$; en caso contrario se denomina \textbf{no abeliano}.
+Si $G$ tiene un número finito de elementos, su cardinalidad \term{$|G|$} se denomina \textbf{orden del grupo}. El \term{orden de un elemento} $g \in G$, denotado $\operatorname{ord}(g)$, es el menor entero positivo $m \ge 1$ tal que $g^m = e$ (si existe). Un elemento $g \in G$ que satisface $g^2 = e$ (equivalentemente $g^{-1} = g$: aplicarlo dos veces seguidas restituye el inicio) se denomina \term{involución} (o transformación \emph{involutiva}); en particular, todo elemento de orden $2$ —como cualquier reflexión $f r^k$— es una involución no trivial. Un grupo es \textbf{abeliano} (o conmutativo) si $gh = hg$ para todo par $g, h \in G$; en caso contrario se denomina \textbf{no abeliano}.
 \end{theorembox}
 
 La asociatividad está garantizada automáticamente siempre que los elementos de $G$ representen transformaciones o funciones bajo composición: en efecto, $\bigl((f \circ g) \circ h\bigr)(x) = (f \circ g)(h(x)) = f(g(h(x))) = \bigl(f \circ (g \circ h)\bigr)(x)$. A partir de los cuatro axiomas se deducen de inmediato cuatro propiedades estructurales universales.
@@ -422,7 +444,7 @@ Estudiemos ahora el \textbf{grupo diédrico $\Dih_n$} del polígono regular de $
 \[
     V_1 = (1, 1), \qquad V_2 = (-1, 1), \qquad V_3 = (-1, -1), \qquad V_4 = (1, -1).
 \]
-A diferencia del triángulo equilátero —donde todo reordenamiento de los $3$ vértices era una simetría rígida ($|\Dih_3| = 6 = 3!$)—, para el cuadrado existen $4! = 24$ permutaciones posibles de los cuatro vértices, pero solo \textbf{ocho} conservan las distancias entre lados y diagonales. ¿Por qué exactamente ocho?
+A diferencia del triángulo equilátero —donde todo reordenamiento biyectivo (uno-a-uno) o \term{permutación} de las etiquetas $\{1, 2, 3\}$ era una simetría rígida, dando $|\Dih_3| = 6 = 3! = 3\cdot 2\cdot 1$—, para el cuadrado existen $4! = 4\cdot 3\cdot 2\cdot 1 = 24$ permutaciones posibles de las cuatro etiquetas $\{1, 2, 3, 4\}$, pero solo \textbf{ocho} conservan las distancias entre lados y diagonales. ¿Por qué exactamente ocho?
 \begin{enumerate}
     \item El vértice $1$ puede enviarse a cualquiera de los $4$ vértices del cuadrado.
     \item Como las distancias deben preservarse, el vecino $2$ (a distancia lado $2$ de $V_1$, no a distancia diagonal $2\sqrt{2}$) solo puede enviarse a uno de los \textbf{dos} vértices adyacentes a la imagen de $1$.
@@ -492,7 +514,7 @@ Esta secuencia aparentemente compleja de siete movimientos devuelve el cuadrado 
 Una lista de elementos o una tabla de multiplicar muestran resultados aislados, pero no revelan la arquitectura global de los caminos de un grupo. Para construir el mapa completo de un grupo a partir de sus generadores, comenzamos con un ejemplo de cuatro estados: un rectángulo no cuadrado centrado en el origen con lados en proporción $2:1$ que admite dos volteos, horizontal ($h = F_y$) y vertical ($v = F_x$), conmutativos ($hv = vh = -I$, $h^2 = v^2 = e$). Su mapa de configuraciones coincide punto por punto con el mapa de dos interruptores independientes en una pared: el grupo de cuatro elementos de Klein $V_4 = \{e, h, v, hv\}$. Si borramos los dibujos particulares del rectángulo o de los interruptores y conservamos solo los nodos y las flechas de colores, obtenemos un \term{grafo de Cayley}.
 
 \begin{infobox}[orangeacc]{Definición 6.1 (Grafo de Cayley bajo Acción Izquierda)}
-Sea $G$ un grupo y $S \subseteq G$ un conjunto generador ($G = \langle S \rangle$). El \textbf{grafo de Cayley} $\operatorname{Cay}(G, S)$ se construye con las reglas siguientes:
+Un \term{grafo dirigido} es una red formada por puntos llamados \emph{vértices} (o \emph{nodos}) conectados por flechas orientadas llamadas \emph{aristas dirigidas}. Sea $G$ un grupo y $S \subseteq G$ un conjunto generador ($G = \langle S \rangle$). El \textbf{grafo de Cayley} $\operatorname{Cay}(G, S)$ es el grafo dirigido construido con las reglas siguientes:
 \begin{enumerate}
     \item \textbf{Vértices:} Cada elemento $x \in G$ corresponde a un nodo único del grafo.
     \item \textbf{Aristas dirigidas por acción izquierda:} Para cada nodo $x \in G$ y cada generador $g \in S$, dibujamos una flecha con el color asignado a $g$ desde el nodo $x$ hacia el nodo \termb{$g \cdot x$}:
@@ -500,7 +522,7 @@ Sea $G$ un grupo y $S \subseteq G$ un conjunto generador ($G = \langle S \rangle
         x \xrightarrow{\;\;g\;\;} g \cdot x.
     \]
     Así, partir desde $e$ siguiendo primero la flecha de $r$ y luego la de $f$ conduce exactamente a $f \cdot (r \cdot e) = f r$, en total coherencia con nuestra composición derecha-a-izquierda.
-    \item \textbf{Convención para involuciones:} Cuando un generador satisface $g^2 = e$ ($g = g^{-1}$, como una reflexión $f$), la flecha de ida $x \to f x$ y la de vuelta $f x \to f^2 x = x$ conectan el mismo par de nodos, por lo que se representan como una arista bidireccional en azul marino (\texttt{navyaccent}); las rotaciones de orden $n \ge 3$ se trazan como flechas dirigidas en naranja (\texttt{orangeacc}).
+    \item \textbf{Convención para involuciones:} Cuando un generador es una involución ($g^2 = e$, luego $g = g^{-1}$, como una reflexión $f$), la flecha de ida $x \to f x$ y la de vuelta $f x \to f^2 x = x$ conectan el mismo par de nodos, por lo que se representan como una arista bidireccional en azul marino (\texttt{navyaccent}); las rotaciones de orden $n \ge 3$ se trazan como flechas dirigidas en naranja (\texttt{orangeacc}).
 \end{enumerate}
 \end{infobox}
 
@@ -577,7 +599,7 @@ Construyamos paso a paso $\operatorname{Cay}(\Dih_3, \{r, f\})$ siguiendo estric
 Todo grafo de Cayley codifica propiedades algebraicas en propiedades geométricas visibles a simple vista:
 \begin{itemize}
     \item \textbf{Regularidad y homogeneidad:} De todo vértice entra y sale exactamente una flecha por cada generador. Si borráramos las etiquetas de los nodos, todos los vértices lucen estructuralmente equivalentes (\emph{transitividad de vértices}): no existe ningún centro privilegiado.
-    \item \textbf{Relaciones como lazos cerrados:} Recorrer cualquier camino cerrado que regresa a su vértice de partida equivale a una palabra igual a la identidad ($w = e$). Por ejemplo, en $\operatorname{Cay}(\Dih_3, \{r,f\})$, el cuadrilátero $e \xrightarrow{r} r \xrightarrow{f} fr \xrightarrow{r} f \xrightarrow{f} e$ ilustra visualmente la identidad $(fr)^2 = f r f r = e$.
+    \item \textbf{Relaciones como lazos cerrados:} Un \term{camino} es una sucesión continua de flechas que parte de un nodo; cuando el camino regresa a su nodo de partida forma un \term{lazo cerrado} (o \emph{ciclo}), el cual equivale a una palabra igual a la identidad ($w = e$). Por ejemplo, en $\operatorname{Cay}(\Dih_3, \{r,f\})$, el cuadrilátero $e \xrightarrow{r} r \xrightarrow{f} fr \xrightarrow{r} f \xrightarrow{f} e$ ilustra visualmente la identidad $(fr)^2 = f r f r = e$.
     \item \textbf{Elección de generadores:} Un mismo grupo posee diferentes grafos de Cayley según qué conjunto generador $S$ elijamos. En $\Dih_4$, escoger $\{r, f\}$ produce dos cuadrados concéntricos con orientaciones opuestas, mientras que escoger dos reflexiones adyacentes $\{f_1, f_2\} = \{f, fr\}$ despliega un octágono alternado de aristas bidireccionales.
 \end{itemize}
 

@@ -208,33 +208,63 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% SLIDE 9 (B2): FORMALIZACIÓN - PRODUCTO, RIGIDEZ Y DETERMINANTE OPERATIVO
+% SLIDE 9 (B2a): FORMALIZACIÓN - PRODUCTO MATRICIAL Y DET OPERATIVO
 % ---------------------------------------------------------------------
-\begin{frame}{Producto Matricial, Matriz Ortogonal y Determinante Operativo}
+\begin{frame}{Producto Matricial y Detector Operativo $\det M = ad - bc$}
   \begin{columns}[c]
-    \begin{column}{0.54\textwidth}
-      \begin{block}{Multiplicación Matricial y Matriz Ortogonal}
+    \begin{column}{0.52\textwidth}
+      \begin{block}{Multiplicación Matricial (Composición)}
         \scriptsize
         Exigir $(AB)\vec{v} = A(B\vec{v})$ fija la regla fila por columna:
         \[
           \eqbox{\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} p & q \\ r & s \end{pmatrix} = \begin{pmatrix} ap+br & aq+bs \\ cp+dr & cq+ds \end{pmatrix}}
         \]
-        Con producto punto $\vec{u}\cdot\vec{v}=u_1 v_1 + u_2 v_2$ y norma $\|\vec{v}\|=\sqrt{\vec{v}\cdot\vec{v}}$, una matriz $M=[\,\vec{c}_1\mid \vec{c}_2\,]$ es \term{ortogonal} ($M \in \Orth(2)$) si sus columnas son unitarias ($\|\vec{c}_i\|=1$) y perpendiculares ($\vec{c}_1\cdot\vec{c}_2=0$), lo que equivale a preservar longitudes y ángulos (\textbf{isometría lineal}):
+        \vspace{2pt}
+        Para $\det M = ad - bc$ se verifican operativamente:
         \[
-          \eqbox{M^T M = I \iff M^{-1} = M^T}
+          \det(AB) = (\det A)(\det B), \qquad \det(M^T) = \det M.
         \]
       \end{block}
     \end{column}
-    \begin{column}{0.43\textwidth}
-      \begin{block}{Detector Operativo $\det M = ad - bc$}
+    \begin{column}{0.45\textwidth}
+      \begin{block}{Detector Operativo en $\R^2$}
         \scriptsize
-        Como $\det(AB) = (\det A)(\det B)$ y $\det(M^T) = \det M$,\\
-        si $M^T M = I$ entonces $(\det M)^2 = 1$:
-        \begin{itemize}\itemsep2.5pt
-          \item $\det M = 0$: colapso irreversible (aplasta $\R^2$, sin inversa).
-          \item $\det M = +1$ ($M^T M=I$): \textbf{isometría propia} (preserva el sentido $\hat{e}_1\to\hat{e}_2$, es \textbf{rotación}).
-          \item $\det M = -1$ ($M^T M=I$): \textbf{isometría impropia} (invierte orientación como espejo, es \textbf{reflexión}).
+        Cuando las columnas preservan distancias ($M^T M = I$), se cumple $(\det M)^2 = \det(M^T M) = 1$:
+        \begin{itemize}\itemsep4pt
+          \item $\det M = 0$: \textbf{colapso irreversible} (aplasta $\R^2$, sin inversa).
+          \item $\det M = +1$ ($M^T M = I$): \textbf{isometría propia} (preserva el sentido $\hat{e}_1 \to \hat{e}_2$, es \textbf{rotación}).
+          \item $\det M = -1$ ($M^T M = I$): \textbf{isometría impropia} (invierte orientación como espejo, es \textbf{reflexión}).
         \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 10 (B2b): FORMALIZACIÓN - PRODUCTO PUNTO, NORMA Y O(2)
+% ---------------------------------------------------------------------
+\begin{frame}{Producto Punto, Norma y Matrices Ortogonales $\Orth(2)$}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Métrica Euclidiana en $\R^2$}
+        \scriptsize
+        Para $\vec{u}=\binom{u_1}{u_2}$ y $\vec{v}=\binom{v_1}{v_2}$ en $\R^2$:
+        \begin{itemize}\itemsep3.5pt
+          \item \textbf{Producto punto:} $\vec{u}\cdot\vec{v} = \vec{u}^T\vec{v} = u_1 v_1 + u_2 v_2$.
+          \item \textbf{Ortogonales ($\vec{u}\perp\vec{v}$):} cuando $\vec{u}\cdot\vec{v} = 0$.
+          \item \textbf{Norma y distancia:} $\|\vec{v}\| = \sqrt{\vec{v}\cdot\vec{v}} = \sqrt{v_1^2+v_2^2}$, con $d(P,Q) = \|P-Q\|$.
+          \item \textbf{Vector unitario:} aquel con $\|\vec{v}\| = 1$.
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \begin{block}{Matriz Ortogonal e Isometría Lineal}
+        \scriptsize
+        $M = [\,\vec{c}_1 \mid \vec{c}_2\,]$ es \term{ortogonal} si sus columnas son unitarias y ortogonales ($\|\vec{c}_i\|=1$, $\vec{c}_1\cdot\vec{c}_2=0$), lo que equivale a:
+        \[
+          \eqbox{M^T M = I \iff M^{-1} = M^T}
+        \]
+        Preserva normas ($\|M\vec{v}\|=\|\vec{v}\|$) y ángulos (\textbf{isometría lineal}). El grupo ortogonal plano es $\Orth(2) = \{M \in \R^{2\times 2} \mid M^T M = I\}$.
       \end{block}
     \end{column}
   \end{columns}
@@ -552,40 +582,70 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% SLIDE 21 (B6): FORMALIZACIÓN - AXIOMÁTICA DE GRUPO Y LEY DE INVERSIÓN
+% SLIDE 22 (B6a): FORMALIZACIÓN - AXIOMÁTICA, ORDEN, INVOLUCIÓN Y ABELIANIDAD
 % ---------------------------------------------------------------------
-\begin{frame}{Axiomática Formal de Grupo, Cancelación y Ley $(gh)^{-1}=h^{-1}g^{-1}$}
+\begin{frame}{Axiomática Formal de Grupo, Orden, Involución y Abelianidad}
   \begin{columns}[c]
-    \begin{column}{0.53\textwidth}
+    \begin{column}{0.51\textwidth}
       \begin{block}{Definición Formal de Grupo $(G, \cdot)$}
         \scriptsize
         Conjunto no vacío $G$ con operación asociativa $(gh)k = g(hk)$ que cumple:
-        \begin{enumerate}\itemsep1pt
+        \begin{enumerate}\itemsep2pt
           \item \textbf{Cerradura:} $g, h \in G \implies gh \in G$.
           \item \textbf{Neutro único $e$:} $eg = ge = g$.
           \item \textbf{Inverso único $g^{-1}$:} $g g^{-1} = g^{-1} g = e$.
         \end{enumerate}
       \end{block}
       \vspace{0.06cm}
-      \begin{block}{Ley de Inversión y Cancelación}
+      \scriptsize
+      \textbf{Orden:} $|G|$ es la cardinalidad del grupo; $\operatorname{ord}(g)$ es el menor entero $m \ge 1$ tal que $g^m = e$ ($\operatorname{ord}(r)=3$).
+    \end{column}
+    \begin{column}{0.46\textwidth}
+      \begin{block}{Involuciones y Grupos Abelianos}
         \scriptsize
+        \begin{itemize}\itemsep4.5pt
+          \item \textbf{Involución:} Todo $g \in G$ con $g^2 = e$ ($g^{-1} = g$: aplicarlo dos veces restituye el inicio), p. ej. cada reflexión $fr^k$ de orden $2$.
+          \item \textbf{Grupo abeliano (conmutativo):} Satisface
+          \[
+            \eqbox{g h = h g \qquad \forall\, g, h \in G}
+          \]
+          (como $\Cyc_3$ y $\{e, f\}$). Si falla al menos un par se llama \textbf{no abeliano} (como $\Dih_3$, pues $fr \neq rf$).
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 23 (B6b): FORMALIZACIÓN - CANCELACIÓN, INVERSIÓN Y OBSTRUCCIÓN EN R
+% ---------------------------------------------------------------------
+\begin{frame}{Leyes de Cancelación, Inversión $(gh)^{-1}$ y Obstrucción en $\mathcal{R}$}
+  \begin{columns}[c]
+    \begin{column}{0.50\textwidth}
+      \begin{block}{Cancelación e Inversión de Productos}
+        \scriptsize
+        De la unicidad de $e$ y $g^{-1}$, multiplicar por $a^{-1}$ garantiza las \textbf{leyes de cancelación}:
+        \[
+          ax = ay \implies x = y, \qquad xa = ya \implies x = y.
+        \]
+        Para deshacer «primero $h$, luego $g$» se invierte el orden (\emph{calcetines y zapatos}):
         \[
           \eqbox{(gh)^{-1} = h^{-1} g^{-1}}
         \]
-        Multiplicar por $a^{-1}$ implica $ax = ay \implies x = y$ y $xa = ya \implies x = y$.
       \end{block}
     \end{column}
-    \begin{column}{0.44\textwidth}
-      \scriptsize
-      \textbf{Por qué $\mathcal{R} = \{f, fr, fr^2\}$ falla como grupo:}\\[4pt]
-      \begin{itemize}\itemsep5pt
-        \item \textbf{Sin neutro:} $e$ tiene $\det(+1)$, ausente en $\mathcal{R}$.
-        \item \textbf{Sin cerradura:} dos reflexiones ($\det = -1$) producen una rotación ($\det = +1$):
-        \[
-          f \cdot (fr) = f^2 r = r \notin \mathcal{R}.
-        \]
-        \item \textbf{Orden e involución:} $\operatorname{ord}(g)$ es el menor $m \ge 1$ con $g^m = e$ ($\operatorname{ord}(r)=3$). Un elemento con $g^2 = e$ ($g^{-1}=g$, p. ej. toda reflexión $fr^k$ de orden $2$) es una \term{involución}.
-      \end{itemize}
+    \begin{column}{0.47\textwidth}
+      \begin{block}{Por qué $\mathcal{R} = \{f, fr, fr^2\}$ Falla como Grupo}
+        \scriptsize
+        \begin{itemize}\itemsep4.5pt
+          \item \textbf{Sin neutro:} $e$ corresponde a la matriz identidad ($\det = +1$), ausente en $\mathcal{R}$.
+          \item \textbf{Sin cerradura:} Componer dos reflexiones ($\det = -1$) produce una rotación ($\det = +1$):
+          \[
+            f \cdot (fr) = f^2 r = r \notin \mathcal{R}.
+          \]
+          \item \textbf{Contraste:} $\Cyc_3 = \{e, r, r^2\}$ y $\{e, f\}$ sí contienen a $e$ y cierran bajo composición.
+        \end{itemize}
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
@@ -625,34 +685,55 @@
 \end{frame}
 
 % ---------------------------------------------------------------------
-% SLIDE 24 (B7): FORMALIZACIÓN - GENERADORES Y RANGO
+% SLIDE 26 (B7a): FORMALIZACIÓN - GENERADORES, RANGO Y GRUPO CÍCLICO Cn
 % ---------------------------------------------------------------------
-\begin{frame}{Conjuntos Generadores, Rango y Obstrucción No Abeliana}
+\begin{frame}{Conjuntos Generadores, Rango y Grupo Cíclico $\Cyc_n$}
   \begin{columns}[c]
-    \begin{column}{0.54\textwidth}
+    \begin{column}{0.46\textwidth}
       \begin{block}{Subconjunto Generador y Rango}
         \scriptsize
-        $\langle S \rangle$ es el conjunto de todas las palabras finitas en $S \cup S^{-1}$. El \term{rango} de $G$ es el menor tamaño de un conjunto $S$ tal que $\langle S \rangle = G$.
-      \end{block}
-      \vspace{0.06cm}
-      \begin{block}{Teorema: Rango $1$ $\implies$ Grupo Abeliano}
-        \scriptsize
-        Si $G = \langle a \rangle$, para cualesquiera $x = a^m$, $y = a^k$:
-        \[
-          \eqbox{x y = a^m a^k = a^{m+k} = a^k a^m = y x.}
-        \]
-        Como $\Dih_3$ es no abeliano ($fr \neq rf$), $\operatorname{rango}(\Dih_3) = 2 < |\Dih_3| = 6$.
+        Dado $S \subseteq G$, el subconjunto generado $\langle S \rangle$ reúne a $e$ y a todas las \emph{palabras} (productos finitos) formadas con $S \cup S^{-1}$.\\[4pt]
+        Decimos que $S$ genera a $G$ si $G = \langle S \rangle$. El \term{rango} de $G$ es la cardinalidad mínima de un conjunto generador $S$.
       \end{block}
     \end{column}
-    \begin{column}{0.43\textwidth}
-      \scriptsize
-      \textbf{Generación alternativa por dos espejos:}\\[4pt]
-      Con $f_1 = f$ y $f_2 = fr$, usando $r f = f r^2$:
-      \begin{align*}
-        f_1 f_2 &= f(fr) = r, \\
-        f_2 f_1 &= (fr)f = f(rf) = f(fr^2) = r^2 = r^{-1}.
-      \end{align*}
-      Así $\{f, fr\}$ genera exactamente todas las rotaciones y reflexiones de $\Dih_3$ con otro conjunto minimal de rango $2$.
+    \begin{column}{0.51\textwidth}
+      \begin{block}{Grupo Cíclico y Familia $\Cyc_n$}
+        \scriptsize
+        Un grupo generado por un único elemento ($G = \langle a \rangle$, $\operatorname{rango}(G) \le 1$) se denomina \term{grupo cíclico}. Si su orden es finito $n \ge 1$ se denota:
+        \[
+          \eqbox{\Cyc_n = \{e, r, \dots, r^{n-1}\} = \langle r \mid r^n = e \rangle}
+        \]
+        ($|\Cyc_n| = n$). Modela las $n$ rotaciones ($360^\circ/n$) de un rotor quiral de $n$ aspas ($\Cyc_2, \Cyc_3, \Cyc_4$).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 27 (B7b): FORMALIZACIÓN - TEOREMA RANGO 1 Y DOS ESPEJOS EN D3
+% ---------------------------------------------------------------------
+\begin{frame}{Obstrucción No Abeliana ($\operatorname{rango} \ge 2$) y Dos Espejos en $\Dih_3$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Teorema: Todo Grupo Cíclico es Abeliano}
+        \scriptsize
+        Si $G = \langle a \rangle$, todo par de elementos se escribe como $x = a^m$, $y = a^k$ ($m, k \in \Z$), luego:
+        \[
+          \eqbox{x y = a^m a^k = a^{m+k} = a^{k+m} = a^k a^m = y x.}
+        \]
+        Por tanto, todo grupo no abeliano tiene $\operatorname{rango}(G) \ge 2$. Como $\Dih_3$ cumple $fr \neq rf$, su rango es $\operatorname{rango}(\Dih_3) = 2 < |\Dih_3| = 6$.
+      \end{block}
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \begin{block}{Generación Alternativa por Dos Espejos}
+        \scriptsize
+        Con $f_1 = f$ y $f_2 = fr$, usando $rf = fr^2$:
+        \begin{align*}
+          f_1 f_2 &= f(fr) = r, \\
+          f_2 f_1 &= (fr)f = f(rf) = f(fr^2) = r^2 = r^{-1}.
+        \end{align*}
+        Así $\{f, fr\}$ genera todas las rotaciones y reflexiones de $\Dih_3$ como otro conjunto minimal de rango $2$.
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}

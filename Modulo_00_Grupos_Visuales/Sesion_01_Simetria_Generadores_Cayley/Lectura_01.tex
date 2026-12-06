@@ -427,10 +427,20 @@ Sea $G$ un grupo y $S \subseteq G$ un subconjunto. El conjunto generado por $S$,
 El \term{rango} de un grupo $G$ es la cardinalidad mínima de un subconjunto generador $S$ tal que $\langle S \rangle = G$.
 \end{infobox}
 
+\begin{infobox}[navyaccent]{Definición 5.2 (Grupo Cíclico y Familia $\Cyc_n$)}
+Un grupo $G$ es un \term{grupo cíclico} si puede generarse a partir de un único elemento $a \in G$, es decir, $G = \langle a \rangle$ ($\operatorname{rango}(G) \le 1$, donde todo elemento es una potencia entera $a^k$ con $k \in \Z$).
+
+Cuando un grupo cíclico tiene orden finito $n \ge 1$ (generado por un elemento $r$ que cumple $r^n = e$ como menor potencia positiva), se denomina \textbf{grupo cíclico de orden $n$} y se denota \term{$\Cyc_n$}:
+\[
+    \eqbox{\Cyc_n = \{e,\; r,\; r^2,\; \dots,\; r^{n-1}\} = \langle r \mid r^n = e \rangle \qquad (|\Cyc_n| = n).}
+\]
+Geométricamente, $\Cyc_n$ ($n \ge 2$) describe exactamente el conjunto de las $n$ rotaciones puras (múltiplos de $360^\circ / n$) que dejan invariante a un rotor quiral de $n$ aspas, como $\Cyc_2 = \{e, f\}$, $\Cyc_3 = \{e, r, r^2\}$ y $\Cyc_4 = \{e, r, r^2, r^3\}$.
+\end{infobox}
+
 ¿Por qué necesitamos al menos dos generadores para describir las simetrías de un triángulo equilátero, a pesar de que podemos escribir todas ellas con $r$ y $f$? El teorema siguiente demuestra la obstrucción exacta que impide reducir el rango a $1$.
 
 \begin{theorembox}{Teorema 5.1 (Rango $1$ Implica Conmutatividad)}
-Si un grupo $G$ está generado por un solo elemento, $G = \langle a \rangle$ (grupo \textbf{cíclico}), entonces $G$ es necesariamente \textbf{abeliano}. En consecuencia, todo grupo no abeliano tiene $\operatorname{rango}(G) \ge 2$.
+Todo grupo cíclico $G = \langle a \rangle$ (en particular toda la familia $\Cyc_n$) es necesariamente \textbf{abeliano}. En consecuencia, todo grupo no abeliano tiene $\operatorname{rango}(G) \ge 2$.
 
 \medskip
 \noindent\emph{Demostración:} Si $G = \langle a \rangle$, cualquier elemento de $G$ es una potencia entera $a^k$ con $k \in \Z$ (donde $a^0 = e$ y $a^{-m} = (a^{-1})^m$). Dados dos elementos arbitrarios $x = a^m$ e $y = a^k$ en $G$, se cumple:

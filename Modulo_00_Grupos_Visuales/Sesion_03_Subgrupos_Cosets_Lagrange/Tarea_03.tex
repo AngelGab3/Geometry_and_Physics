@@ -1,0 +1,104 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+
+\begin{document}
+\linespread{1.02}\selectfont
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{6pt}
+\color{blackmain}
+
+\assignmentheader{MÓDULO 00}{SESIÓN 03}{Tarea 03: Subgrupos, Clases Laterales y el Teorema de Lagrange}
+
+\noindent\textbf{Ritmo sugerido:}
+\begin{itemize}\itemsep2pt
+  \item \textbf{Día +1 (15 min):} Resumen visual de una página a mano y $5$ tarjetas conceptuales.
+  \item \textbf{Día +3 (35 min):} Partes A y B (retículo de $\Dih_4$, clases laterales en $\Sym_3$ y $\Sym_4$, equivalencias, índices y falla en $\Alt_4$).
+  \item \textbf{Día +5 (30 min):} Partes C y D (síntesis matricial en $\R^3$ y laboratorio \texttt{Lab\_03.ipynb}). Registra tu confianza ($1\text{--}3$) antes de verificar cada problema.
+\end{itemize}
+
+% =============================================================================
+\manualsection[Parte A: Retículos y Clases Laterales (30\%)]{Parte A: Retículos de Subgrupos y Clases Laterales (30\%)}
+
+\begin{problembox}{Problema 1: Retículo Completo de $\Dih_4$ y Partición del Grafo de Cayley}
+Considera el grupo del cuadrado $\Dih_4 = \langle r, f \mid r^4 = f^2 = e,\; r f = f r^3 \rangle$ de orden $8$ y su grafo de Cayley bajo acción izquierda ($x \xrightarrow{g} g\cdot x$):
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+    % Anillo exterior C4 (radio 2.05) y anillo interior (radio 1.02) en orientacion antihoraria
+    \foreach \k/\lbl in {0/$e$, 1/$r$, 2/$r^2$, 3/$r^3$} {
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (O\k) at ({135+\k*90}:2.05) {\lbl};
+    }
+    \foreach \k/\lbl in {0/$f$, 1/$fr$, 2/$fr^2$, 3/$fr^3$} {
+        \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=18pt, inner sep=1pt, font=\scriptsize\bfseries] (I\k) at ({135+\k*90}:1.02) {\lbl};
+    }
+\end{tikzpicture}
+\end{center}
+
+\emph{(Nota: el diagrama superior muestra únicamente los $8$ nodos de $\Dih_4$ en orientación antihoraria para que sobre él traces las flechas y colorees los bloques que pide el problema).}
+\begin{enumerate}[label=(\alph*)]
+    \item Enumera los $10$ subgrupos de $\Dih_4$ clasificados por orden ($1, 2, 4, 8$) y dibuja su diagrama de Hasse completo, señalando explícitamente qué subgrupo de orden $2$ es común a los tres subgrupos de orden $4$.
+    \item Calcula todas las clases laterales izquierdas ($gH$) y derechas ($Hg$) en $\Dih_4$ para los tres subgrupos $K_0 = \{e, f\}$, $Z = \{e, r^2\}$ y $V_4^{(0)} = \{e, r^2, f, fr^2\}$. ¿En cuáles de los tres casos coincide la partición izquierda con la derecha?
+    \item Dibuja sobre copias del esquema de $8$ vértices las flechas de $\operatorname{Cay}(\Dih_4, \{r, f\})$ ($r$ en naranja, $f$ en azul marino) y encierra los bloques que resultan al borrar: (i) todas las flechas $r$ (clases de $K_0$), y (ii) todas las aristas $f$ (clases de $\Cyc_4$). Verifica qué tipo de clase lateral (izquierda o derecha) corresponde a dichas componentes conexas.
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 2: Clases Laterales en $\Sym_3$ y las Tres Clases de $\Dih_4$ en $\Sym_4$}
+\begin{enumerate}[label=(\alph*)]
+    \item En $\Sym_3$, considera $H = \langle (1\;2\;3) \rangle = \Alt_3$ y $K = \langle (1\;2) \rangle = \{e, (1\;2)\}$. Enlista las clases laterales izquierdas y derechas de ambos subgrupos siguiendo nuestra composición derecha-a-izquierda.
+    \item Reordena las filas y columnas de la tabla de Cayley de $\Sym_3$ según las clases izquierdas de $K$ (colocando primero $\{e, (1\;2)\}$, luego $(1\;3)K$ y después $(2\;3)K$), colorea las entradas según la clase lateral a la que pertenecen y explica por qué aparecen bloques de $2\times 2$ con mezcla de colores mientras que al ordenar por $H = \Alt_3$ cada bloque $3\times 3$ es monocromático.
+    \item Considera el subgrupo $\Dih_4 \le \Sym_4$ de orden $8$ correspondiente al cuadrado con vértices consecutivos $1\text{--}2\text{--}3\text{--}4$ (cuyas diagonales son $\{1,3\}$ y $\{2,4\}$, de modo que $\Dih_4 = \{e, (1\;2\;3\;4), (1\;3)(2\;4), (1\;4\;3\;2), (1\;4)(2\;3), (1\;3), (1\;2)(3\;4), (2\;4)\}$). Halla explícitamente los $8$ elementos de cada una de las tres clases laterales izquierdas $\Dih_4$, $(1\;2)\Dih_4$ y $(2\;3)\Dih_4$ dentro de $\Sym_4$, comprueba que forman una partición de las $24$ permutaciones de $\Sym_4$ e interpreta geométricamente las tres clases como las tres formas posibles de emparejar los vértices $\{1,2,3,4\}$ en diagonales opuestas.
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte B: Teoría y Límites de Lagrange (30\%)]{Parte B: Equivalencia Módulo $H$, Lagrange y Falla en $\Alt_4$ (30\%)}
+
+\begin{problembox}{Problema 3: Criterio en un Paso, Relación de Equivalencia y Torres de Índices}
+Sea $G$ un grupo y $H \le G$ un subgrupo.
+\begin{enumerate}[label=(\alph*)]
+    \item Demuestra el criterio de subgrupo en un solo paso: un subconjunto no vacío $H \subseteq G$ es un subgrupo de $G$ si y solo si $a b^{-1} \in H$ para todos $a, b \in H$.
+    \item Demuestra directamente que la relación $a \sim_R b \iff b a^{-1} \in H$ es una relación de equivalencia sobre $G$, y verifica que la clase de equivalencia de $a$ es exactamente la clase lateral derecha $H a$.
+    \item Si $K \le H \le G$ son subgrupos de un grupo finito $G$, demuestra mediante el Teorema de Lagrange que $[G : K] = [G : H] \cdot [H : K]$. Además, construye una descomposición explícita de las $6$ clases laterales izquierdas de $V_4 = \{e, (1\;2)(3\;4), (1\;3)(2\;4), (1\;4)(2\;3)\}$ dentro de $\Sym_4$ mostrando cómo cada una de las $2$ clases de $\Alt_4$ en $\Sym_4$ se subdivide exactamente en $3$ clases de $V_4$.
+\end{enumerate}
+\end{problembox}
+
+\begin{problembox}{Problema 4: Orden Primo, Aritmética Modular y Ausencia de Orden $6$ en $\Alt_4$}
+\begin{enumerate}[label=(\alph*)]
+    \item Demuestra que todo grupo finito $G$ cuyo orden $|G| = p$ sea un número primo es necesariamente cíclico (generado por cualquier elemento distinto de la identidad, como $\Cyc_p$) y no admite ningún subgrupo distinto de $\{e\}$ y $G$.
+    \item Para el primo $p = 11$, verifica que $\Z_{11}^\times = \{1, 2, \dots, 10\}$ bajo multiplicación módulo $11$ tiene orden $10$ y usa el Teorema de Lagrange para deducir el Pequeño Teorema de Fermat ($a^{p-1} \equiv 1 \pmod p$ si $p \nmid a$). Calcula el residuo exacto de $3^{100} \bmod 11$ sin calculadora.
+    \item Demuestra paso a paso por el Principio del Palomar que $\Alt_4$ (de orden $12$) \textbf{no} posee ningún subgrupo de orden $6$. Después, usando la clasificación de elementos de $\Alt_4$ ($1$ identidad, $8$ tres-ciclos y $3$ dobles transposiciones), enlista todos los subgrupos reales de $\Alt_4$ verificando que existen exactamente $10$ subgrupos en total ($1$ de orden $1$, $3$ de orden $2$, $4$ de orden $3$, $1$ de orden $4$ y $1$ de orden $12$).
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte C: Síntesis Transversal (25\%)]{Parte C: Integración y Síntesis Transversal (25\%)}
+
+\begin{problembox}[navyaccent]{Problema 5: Subgrupos y Particiones de un Sistema Ortogonal $3 \times 3$}
+Considera las dos matrices reales $3 \times 3$ siguientes actuando sobre vectores columna de $\R^3$:
+\[
+    R = \begin{pmatrix} -\frac{1}{2} & -\frac{\sqrt{3}}{2} & 0 \\[3pt] \frac{\sqrt{3}}{2} & -\frac{1}{2} & 0 \\[3pt] 0 & 0 & 1 \end{pmatrix}, \qquad
+    U = \begin{pmatrix} 1 & 0 & 0 \\[3pt] 0 & -1 & 0 \\[3pt] 0 & 0 & -1 \end{pmatrix}.
+\]
+\begin{enumerate}[label=(\alph*)]
+    \item Verifica que $R^T R = I$, $U^T U = I$ y $\det R = \det U = +1$. Calcula todas las matrices distintas que forman el grupo $\mathcal{G} = \langle R, U \rangle$, determina $|\mathcal{G}|$ y comprueba la relación entre $R U$ y $U R^2$.
+    \item Considera en $\R^3$ los tres vértices de un triángulo equilátero contenido en el plano $z = 0$: $\vec{v}_1 = (1, 0, 0)^T$, $\vec{v}_2 = (-\frac{1}{2}, \frac{\sqrt{3}}{2}, 0)^T$ y $\vec{v}_3 = (-\frac{1}{2}, -\frac{\sqrt{3}}{2}, 0)^T$, junto con los dos polos $\vec{p}_+ = (0, 0, 1)^T$ y $\vec{p}_- = (0, 0, -1)^T$ de un prisma triangular regular. Para cada matriz $M \in \mathcal{G}$, determina la permutación que induce sobre $\{1, 2, 3\}$ (en ciclos disjuntos), su signo en $\Sym_3$ y su acción sobre $\vec{p}_\pm$, explicando por qué matrices con $\det M = +1$ en $\R^3$ realizan en el plano $z=0$ tanto rotaciones como volteos del triángulo.
+    \item Determina todos los subgrupos de $\mathcal{G}$, traza su retículo de Hasse y compara las clases laterales izquierdas frente a las derechas para $H_1 = \{I, R, R^2\}$ y $H_2 = \{I, U\}$.
+\end{enumerate}
+\end{problembox}
+
+% =============================================================================
+\manualsection[Parte D: Lab\_03 (15\%)]{Parte D: Exploración Computacional en \texttt{Lab\_03.ipynb} (15\%)}
+
+\begin{problembox}[pureblack]{Problema 6: Predicción Escrita y Experimentos en \texttt{Lab\_03.ipynb}}
+Abre el cuaderno \texttt{Lab\_03.ipynb} y redacta tu predicción escrita en la celda Markdown correspondiente antes de ejecutar cada bloque \texttt{\# TODO}.
+\begin{enumerate}[label=(\alph*)]
+    \item En el Experimento 1, describe cómo se fragmenta el grafo de Cayley de $\Dih_4$ al colorear por las clases laterales de $\Cyc_4$, $V_4^{(0)}$ y $K_0 = \{e, f\}$, y explica qué diferencia geométrica observas en el tercer caso entre $g K_0$ y $K_0 g$.
+    \item En el Experimento 2, compara el mapa de calor $24 \times 24$ de $\Sym_4$ ordenado por $\Alt_4$ frente al ordenado por $\Dih_4$: reporta el tamaño y la pureza cromática de los bloques en ambos casos y relaciónalo con el resultado booleano de \texttt{cosets\_coincide}.
+    \item En el Experimento 3 y la cápsula final: (i) reporta el censo de subgrupos obtenido para $\Dih_4$ y $\Alt_4$, comentando la barra vacía en $d=6$; (ii) dada una coloración de los $4$ vértices del cuadrado con $2$ vértices adyacentes naranjas y $2$ azules, identifica el subgrupo $H \le \Dih_4$ que deja intacto el patrón y explica por qué el número de patrones distintos generados al rotar/reflejar el cuadrado es exactamente $[\Dih_4 : H] = 8/|H|$.
+\end{enumerate}
+\end{problembox}
+
+\end{document}

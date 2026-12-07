@@ -1,0 +1,543 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage{../../Common/course_notes}
+\usepackage{../../Common/course_macros}
+\usepackage{array}
+
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\textfloatsep}{10pt}
+\setlength{\intextsep}{8pt}
+\color{blackmain}
+
+\lectureheader{MÓDULO 00}{SESIÓN 03}{Subgrupos, Clases Laterales y el Teorema de Lagrange}{De los retículos de Hasse y el teselado del grafo de Cayley a la divisibilidad $|H| \mid |G|$ y la falla del recíproco en $\Alt_4$}
+
+% =====================================================================
+\manualsection[1. Anatomía de Subgrupos y Retículos]{1. Subgrupos Generados, Subgrupos «Ocultos» y Retículos de Hasse}
+
+Al estudiar $\Dih_3$, $\Cyc_{12}$ y $\Sym_4$ en la sesión anterior, observamos un fenómeno llamativo: los subgrupos encontrados tenían tamaños $1, 2, 3, 6$ dentro de un grupo de orden $6$; tamaños $1, 2, 3, 4, 6, 12$ dentro de orden $12$; y tamaño $12$ dentro de orden $24$. Nunca apareció un subgrupo de tamaño $4$ o $5$ dentro de $\Dih_3$, ni un subgrupo de tamaño $5$ o $7$ dentro de $\Sym_4$. Antes de descubrir qué ley geométrica prohíbe esos tamaños, necesitamos herramientas sistemáticas para detectar \emph{todos} los subgrupos de un grupo dado, incluidos aquellos que no saltan a la vista al mirar un solo grafo de Cayley.
+
+Recordemos que un subconjunto $H \subseteq G$ es un \term{subgrupo} ($H \le G$) cuando contiene a la identidad $e$, es cerrado bajo productos ($a, b \in H \implies ab \in H$) y contiene a cada inverso ($a \in H \implies a^{-1} \in H$). Diremos que $\{e\}$ es el \termb{subgrupo trivial} y que $H$ es un \termb{subgrupo propio} si $H \subsetneq G$. En la práctica, las tres condiciones de subgrupo pueden comprimirse en una sola verificación algebraica.
+
+\begin{theorembox}{Proposición 1.1 (Criterio de Subgrupo en un Solo Paso)}
+Un subconjunto no vacío $H \subseteq G$ es un subgrupo de $G$ si y solo si para todo par $a, b \in H$ se cumple $\eqbox{a b^{-1} \in H}$.
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+Si $H \le G$, dados $a, b \in H$ se tiene $b^{-1} \in H$ (por existencia de inversos) y luego $a b^{-1} \in H$ (por cerradura). Recíprocamente, supongamos $H \neq \emptyset$ y $ab^{-1} \in H$ para todos $a, b \in H$:
+\begin{enumerate}
+    \item \emph{Identidad:} Como $H \neq \emptyset$, existe al menos un $x \in H$. Aplicando la hipótesis con $a = b = x$, obtenemos $e = x x^{-1} \in H$.
+    \item \emph{Inversos:} Para cualquier $b \in H$, al saber ya que $e \in H$, aplicamos la hipótesis con $a = e$ y resulta $b^{-1} = e b^{-1} \in H$.
+    \item \emph{Cerradura:} Para cualesquiera $a, b \in H$, ya sabemos que $b^{-1} \in H$; aplicando la hipótesis a $a$ y $b^{-1}$ queda $a b = a(b^{-1})^{-1} \in H$. \hfill $\blacksquare$
+\end{enumerate}
+
+Además, como demostramos en la Sesión 02 para subconjuntos finitos no vacíos, cuando $|G| < \infty$ basta comprobar únicamente la cerradura bajo productos ($a, b \in H \implies ab \in H$), pues la finitud fuerza que alguna potencia de cada elemento retorne a $e$ y provea su inverso.
+
+\begin{infobox}[orangeacc]{Definición 1.2 (Subgrupo Generado por un Subconjunto)}
+Sea $S \subseteq G$ un subconjunto no vacío. El \term{subgrupo generado por $S$}, denotado $\langle S \rangle$, es el menor subgrupo de $G$ que contiene a $S$: está formado por todos los productos finitos de elementos de $S$ y de sus inversos (cuando $G$ es finito, bastan los productos finitos de elementos de $S$). En particular, para un solo elemento $g \in G$, $\langle g \rangle = \{e, g, g^2, \dots, g^{k-1}\}$ donde $k = \operatorname{ord}(g)$.
+\end{infobox}
+
+Para evitar pasar por alto subgrupos «ocultos» dentro de una figura, conviene construir el mapa completo de contenciones del grupo. En $\Dih_4 = \langle r, f \mid r^4 = f^2 = e,\; rf = fr^3 \rangle$ (el grupo del cuadrado de orden $8$), si solo miramos las potencias del generador $r$ vemos $\Cyc_4 = \{e, r, r^2, r^3\}$ y $\{e, r^2\}$; si solo miramos $f$ vemos $\{e, f\}$. Pero si combinamos el giro de $180^\circ$ ($r^2$) con la reflexión horizontal $f$, aparece un subgrupo de $4$ elementos que no corresponde ni a rotaciones puras ni a un único eje:
+\[
+    V_4^{(0)} = \langle r^2, f \rangle = \{e,\; r^2,\; f,\; f r^2\}.
+\]
+En efecto, $r^2$ conmuta con $f$ ($r^2 f = r(rf) = r(fr^3) = (rf)r^3 = f r^6 = f r^2$), todos sus elementos no triviales tienen orden $2$ y el producto de dos distintos da el tercero: $V_4^{(0)}$ reproduce exactamente la tabla del grupo del rectángulo (grupo de Klein $V_4$). De igual modo, al combinar $r^2$ con la reflexión diagonal $fr$ emerge una segunda copia de $V_4$:
+\[
+    V_4^{(1)} = \langle r^2, fr \rangle = \{e,\; r^2,\; f r,\; f r^3\}.
+\]
+Por otra parte, cada una de las cuatro reflexiones genera un subgrupo de orden $2$: $K_0 = \{e, f\}$, $K_1 = \{e, fr\}$, $K_2 = \{e, fr^2\}$ y $K_3 = \{e, fr^3\}$. La relación $rf = fr^3$ impide que dos reflexiones de ejes no perpendiculares cierren en tamaño menor que $8$: por ejemplo, $\langle f, fr \rangle$ contiene a $f(fr) = r$, luego genera todo $\Dih_4$.
+
+\begin{infobox}[navyaccent]{Definición 1.3 (Retículo de Subgrupos o Diagrama de Hasse)}
+El \term{retículo de subgrupos} (o \termb{diagrama de Hasse}) de un grupo finito $G$ es un diagrama jerárquico que organiza todos los subgrupos de $G$ por niveles verticales según su tamaño (orden):
+\begin{itemize}
+    \item El nodo inferior es el subgrupo trivial $\{e\}$ y el nodo superior es el grupo total $G$.
+    \item Se dibuja una arista ascendente entre $H_1$ y $H_2$ si $H_1 \subsetneq H_2$ y \textbf{no existe} ningún subgrupo intermedio $M$ con $H_1 \subsetneq M \subsetneq H_2$.
+\end{itemize}
+\end{infobox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+    % Panel izquierdo: reticulo de D3 (6 subgrupos)
+    \begin{scope}[xshift=-5.1cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0.35, 3.15) {Retículo de subgrupos de $\Dih_3$};
+        \node[font=\scriptsize, color=graymuted] at (-2.55, 2.35) {$|H|=6$};
+        \node[font=\scriptsize, color=graymuted] at (-2.55, 1.15) {$|H|=3$};
+        \node[font=\scriptsize, color=graymuted] at (-2.55, 0.25) {$|H|=2$};
+        \node[font=\scriptsize, color=graymuted] at (-2.55, -1.05) {$|H|=1$};
+
+        \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3.5pt] (D3) at (0.35, 2.35) {$\Dih_3$};
+        \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\scriptsize\bfseries, inner sep=3pt] (C3) at (-1.30, 1.15) {$\Cyc_3 = \{e,r,r^2\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.8pt] (F0) at (0.15, 0.25) {$\{e,f\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.8pt] (F1) at (1.35, 0.25) {$\{e,fr\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.8pt] (F2) at (2.65, 0.25) {$\{e,fr^2\}$};
+        \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3.5pt] (E3) at (0.35, -1.05) {$\{e\}$};
+
+        \draw[blackmain!80, thick] (E3)--(C3) (E3)--(F0) (E3)--(F1) (E3)--(F2);
+        \draw[blackmain!80, thick] (C3)--(D3) (F0)--(D3) (F1)--(D3) (F2)--(D3);
+    \end{scope}
+
+    % Panel derecho: reticulo de D4 (10 subgrupos)
+    \begin{scope}[xshift=3.4cm]
+        \node[font=\footnotesize\bfseries, color=blackmain] at (0, 3.15) {Retículo completo de $\Dih_4$ ($10$ subgrupos)};
+        \node[font=\scriptsize, color=graymuted] at (-3.85, 2.35) {$|H|=8$};
+        \node[font=\scriptsize, color=graymuted] at (-3.85, 1.22) {$|H|=4$};
+        \node[font=\scriptsize, color=graymuted] at (-3.85, 0.05) {$|H|=2$};
+        \node[font=\scriptsize, color=graymuted] at (-3.85, -1.05) {$|H|=1$};
+
+        \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3.5pt] (D4) at (0, 2.35) {$\Dih_4$};
+        \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\scriptsize\bfseries, inner sep=3pt] (V0) at (-2.15, 1.22) {$V_4^{(0)}$};
+        \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\scriptsize\bfseries, inner sep=3pt] (C4) at (0, 1.22) {$\Cyc_4$};
+        \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\scriptsize\bfseries, inner sep=3pt] (V1) at (2.15, 1.22) {$V_4^{(1)}$};
+
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.6pt] (K0) at (-2.85, 0.05) {$\{e,f\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.6pt] (K2) at (-1.50, 0.05) {$\{e,fr^2\}$};
+        \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\tiny\bfseries, inner sep=2.6pt] (Z) at (0, 0.05) {$\{e,r^2\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.6pt] (K1) at (1.50, 0.05) {$\{e,fr\}$};
+        \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2.6pt] (K3) at (2.85, 0.05) {$\{e,fr^3\}$};
+        \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3.5pt] (E4) at (0, -1.05) {$\{e\}$};
+
+        \draw[blackmain!80, thick] (E4)--(K0) (E4)--(K2) (E4)--(Z) (E4)--(K1) (E4)--(K3);
+        \draw[blackmain!80, thick] (K0)--(V0) (K2)--(V0) (Z)--(V0) (Z)--(C4) (Z)--(V1) (K1)--(V1) (K3)--(V1);
+        \draw[blackmain!80, thick] (V0)--(D4) (C4)--(D4) (V1)--(D4);
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Observa la geometría que revela el retículo de $\Dih_4$: el subgrupo $Z = \{e, r^2\}$ (el giro de $180^\circ$, que fija las dos diagonales y conmuta con todo el grupo) es el subgrupo común contenido en los tres subgrupos de orden $4$: $V_4^{(0)}$, $\Cyc_4$ y $V_4^{(1)}$. Por el contrario, ningún subgrupo de orden $2$ generado por una reflexión está contenido en $\Cyc_4$, porque sus elementos invierten la orientación del cuadrado ($\det F = -1$).
+
+% =====================================================================
+\manualsection[2. Partición del Grafo de Cayley y Clases Laterales]{2. Partición del Grafo de Cayley y Clases Laterales Izquierdas frente a Derechas}
+
+¿Qué sucede cuando observamos un subgrupo $H \le G$ directamente sobre el grafo de Cayley $\operatorname{Cay}(G, S)$? Recordemos de la Sesión 01 nuestra convención oficial: en $\operatorname{Cay}(G, S)$ cada flecha de color $s \in S$ que sale de un vértice $x \in G$ apunta al nodo $\eqbox{s \cdot x}$ (acción por la izquierda).
+
+Imaginemos que en $\operatorname{Cay}(\Dih_3, \{r, f\})$ borramos temporalmente las aristas azules de reflexión $f$ y conservamos únicamente las flechas naranjas del generador $r$ (que genera a $\Cyc_3 = \{e, r, r^2\}$). El grafo completo se fractura en exactamente \textbf{dos} triángulos desconectados entre sí:
+\begin{itemize}
+    \item El triángulo exterior $\{e, r, r^2\} = \Cyc_3 \cdot e$, cuyos nodos se alcanzan aplicando potencias de $r$ a la izquierda de $e$.
+    \item El triángulo interior $\{f, fr^2, fr\} = \Cyc_3 \cdot f$, obtenido porque $r\cdot f = fr^2$, $r\cdot(fr^2) = fr$ y $r\cdot(fr) = f$.
+\end{itemize}
+Ahora hagamos el experimento inverso: borremos las flechas naranjas de $r$ y conservemos solo las aristas azules de $f$ (que genera a $K = \{e, f\}$). El grafo de $\Dih_3$ se parte en \textbf{tres} parejas idénticas desconectadas:
+\[
+    \{e, f\} = K e, \qquad \{r, fr\} = K r, \qquad \{r^2, fr^2\} = K r^2.
+\]
+Nota por qué aparecen los productos con $g$ a la \emph{derecha} de $H$: en $\operatorname{Cay}(G, S)$, una flecha generada por $h \in H$ mueve el nodo $x$ a $h \cdot x$, de modo que la componente conectada de un nodo $g \in G$ al usar únicamente las flechas de $H$ es el conjunto $\{h g : h \in H\}$. Por otro lado, si en vez de restringir los caminos del grafo tomamos el subconjunto completo $H$ y lo \emph{trasladamos} rígidamente mediante la acción izquierda de $g$ ($h \mapsto g \cdot h$), obtenemos $\{g h : h \in H\}$. Esta distinción motiva las dos definiciones fundamentales de la sesión.
+
+\begin{infobox}[orangeacc]{Definición 2.1 (Clases Laterales Izquierdas y Derechas)}
+Sea $H \le G$ un subgrupo y sea $g \in G$ un elemento cualquiera.
+\begin{itemize}
+    \item La \term{clase lateral izquierda} (\emph{left coset}) de $H$ determinada por $g$ es el subconjunto
+    \[
+        \eqbox{g H = \{ g h : h \in H \}}.
+    \]
+    \item La \term{clase lateral derecha} (\emph{right coset}) de $H$ determinada por $g$ es el subconjunto
+    \[
+        \eqbox{H g = \{ h g : h \in H \}}.
+    \]
+\end{itemize}
+El elemento $g$ se denomina un \termb{representante} de la clase lateral $gH$ (o $Hg$). Cuando $g = e$, ambas clases coinciden con el propio subgrupo: $eH = He = H$.
+\end{infobox}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+    % Panel izquierdo: D3 particionado por C3 (borrar f)
+    \begin{scope}[xshift=-4.3cm]
+        \node[font=\footnotesize\bfseries] at (0, 2.65) {Partición de $\operatorname{Cay}(\Dih_3,\{r,f\})$ por $\Cyc_3$};
+        % Bloques de fondo concentricos limpios
+        \draw[draw=orangeacc, fill=orangebg, line width=1.1pt] (0,0) circle (2.15);
+        \draw[draw=orangeacc!80!black, fill=creambg, line width=1.1pt] (0,0) circle (1.16);
+        % Nodos
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (eA) at (90:1.72) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (rA) at (210:1.72) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (r2A) at (330:1.72) {$r^2$};
+        \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (fA) at (90:0.75) {$f$};
+        \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (frA) at (210:0.75) {$fr$};
+        \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2A) at (330:0.75) {$fr^2$};
+        % Flechas r conservadas
+        \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.3pt] (eA) to[bend right=15] (rA);
+        \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.3pt] (rA) to[bend right=15] (r2A);
+        \draw[-{Stealth[length=2mm]}, orangeacc, line width=1.3pt] (r2A) to[bend right=15] (eA);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, line width=1.1pt] (fA) to[bend left=12] (fr2A);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, line width=1.1pt] (fr2A) to[bend left=12] (frA);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc, line width=1.1pt] (frA) to[bend left=12] (fA);
+        % Aristas f borradas (punteadas muy tenues)
+        \draw[navyaccent!30, dashed, line width=0.8pt] (eA)--(fA) (rA)--(frA) (r2A)--(fr2A);
+        \node[font=\scriptsize, color=graymuted, align=center] at (0,-2.52) {$\Cyc_3 e = \{e,r,r^2\} = e\Cyc_3$\\[-1pt]$\Cyc_3 f = \{f,fr,fr^2\} = f\Cyc_3$};
+    \end{scope}
+
+    % Panel derecho: D3 particionado por K={e,f} (borrar r -> derechas) vs izquierdas
+    \begin{scope}[xshift=4.3cm]
+        \node[font=\footnotesize\bfseries] at (0, 2.65) {Partición de $\operatorname{Cay}(\Dih_3,\{r,f\})$ por $K=\{e,f\}$};
+        % Capsulas de clases derechas (aristas de f)
+        \draw[rounded corners=7pt, draw=navyaccent, fill=navyaccent!10, line width=1.1pt] (-0.36,0.42) rectangle (0.36,2.14);
+        \draw[rounded corners=7pt, draw=navyaccent, fill=navyaccent!10, line width=1.1pt, rotate around={120:(0,0)}] (-0.36,0.42) rectangle (0.36,2.14);
+        \draw[rounded corners=7pt, draw=navyaccent, fill=navyaccent!10, line width=1.1pt, rotate around={240:(0,0)}] (-0.36,0.42) rectangle (0.36,2.14);
+        % Nodos
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (eB) at (90:1.78) {$e$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (rB) at (210:1.78) {$r$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (r2B) at (330:1.78) {$r^2$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (fB) at (90:0.78) {$f$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (frB) at (210:0.78) {$fr$};
+        \node[circle, draw=blackmain, fill=creambg, thick, minimum size=17pt, inner sep=1pt, font=\scriptsize\bfseries] (fr2B) at (330:0.78) {$fr^2$};
+        % Aristas f conservadas
+        \draw[navyaccent, line width=1.4pt] (eB)--(fB) (rB)--(frB) (r2B)--(fr2B);
+        % Flechas r borradas (tenues)
+        \draw[-{Stealth[length=1.8mm]}, orangeacc!35, dashed] (eB) to[bend right=15] (rB);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc!35, dashed] (rB) to[bend right=15] (r2B);
+        \draw[-{Stealth[length=1.8mm]}, orangeacc!35, dashed] (r2B) to[bend right=15] (eB);
+        \node[font=\scriptsize, color=graymuted, align=center] at (0,-2.52) {Derechas: $Ke=\{e,f\},\; Kr=\{r,fr\},\; Kr^2=\{r^2,fr^2\}$\\[-1pt]\color{orangeacc!90!black}Izquierdas: $rK=\{r,fr^2\}\neq Kr$};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{examplebox}{Ejemplo 2.2: Comparación de Clases Izquierdas y Derechas en $\Dih_3$ y $\Dih_4$}
+\begin{enumerate}
+    \item \textbf{Subgrupo $\Cyc_3 = \{e, r, r^2\} \le \Dih_3$ (coincidencia total):}
+    Calculamos las clases laterales usando $rf = fr^2$ y $r^2 f = fr$:
+    \begin{align*}
+        e\Cyc_3 = r\Cyc_3 = r^2\Cyc_3 &= \{e, r, r^2\} = \Cyc_3 e = \Cyc_3 r = \Cyc_3 r^2, \\
+        f\Cyc_3 = (fr)\Cyc_3 = (fr^2)\Cyc_3 &= \{f, fr, fr^2\} = \{f, r^2 f, r f\} = \Cyc_3 f.
+    \end{align*}
+    Para todo $g \in \Dih_3$ se cumple $g\Cyc_3 = \Cyc_3 g$.
+
+    \item \textbf{Subgrupo $K = \{e, f\} \le \Dih_3$ (divergencia):}
+    Las tres clases laterales \emph{derechas} corresponden a las aristas radiales de $f$ en el grafo de Cayley:
+    \[
+        K e = K f = \{e, f\}, \qquad K r = K(fr) = \{r, fr\}, \qquad K r^2 = K(fr^2) = \{r^2, fr^2\}.
+    \]
+    En cambio, las clases laterales \emph{izquierdas} multiplican por la izquierda:
+    \[
+        e K = f K = \{e, f\}, \qquad r K = \{r, r f\} = \{r, fr^2\}, \qquad r^2 K = \{r^2, r^2 f\} = \{r^2, fr\}.
+    \]
+    Observa que $r K = \{r, fr^2\} \neq \{r, fr\} = K r$. Las particiones son geométricamente distintas.
+
+    \item \textbf{En el cuadrado $\Dih_4$ (con $rf = fr^3$):}
+    Para $V_4^{(0)} = \{e, r^2, f, fr^2\}$, tenemos $r V_4^{(0)} = \{r, r^3, rf, rfr^2\} = \{r, r^3, fr^3, fr\} = \{er, r^2 r, fr, fr^3\} = V_4^{(0)} r$: aquí las dos únicas clases laterales coinciden. En cambio, para $K_0 = \{e, f\}$ resulta $r K_0 = \{r, fr^3\} \neq \{r, fr\} = K_0 r$.
+\end{enumerate}
+\end{examplebox}
+
+El contraste entre $\Cyc_3$ y $K = \{e, f\}$ nos enseña una lección crucial: en un grupo no abeliano, trasladar $H$ por la izquierda ($gH$) no siempre coincide con trasladarlo por la derecha ($Hg$). Sin embargo, en \emph{ambos} casos ocurre algo extraordinario: las clases laterales cubren el grupo completo sin dejar ningún elemento fuera, sin traslaparse jamás y con exactamente el mismo tamaño. Demostraremos este hecho con total rigor en la siguiente sección.
+
+% =====================================================================
+\manualsection[3. Equivalencia y Partición Exacta]{3. Relación de Equivalencia, Biyecciones y Partición Exacta}
+
+Para formalizar por qué las clases laterales dividen a $G$ en compartimentos estancos sin superposiciones, recordemos el lenguaje básico de particiones sobre conjuntos.
+
+\begin{infobox}[navyaccent]{Definición 3.1 (Relación de Equivalencia y Partición)}
+Sea $X$ un conjunto no vacío.
+\begin{itemize}
+    \item Una \term{partición} de $X$ es una colección de subconjuntos no vacíos $\{B_i\}_{i \in I}$ que son disjuntos dos a dos ($B_i \cap B_j = \emptyset$ si $B_i \neq B_j$) y cuya unión cubre todo $X$ ($\bigcup_{i\in I} B_i = X$).
+    \item Una relación binaria $\sim$ sobre $X$ es una \term{relación de equivalencia} si para todo $a, b, c \in X$ cumple:
+    \begin{enumerate}
+        \item \emph{Reflexividad:} $a \sim a$.
+        \item \emph{Simetría:} si $a \sim b$, entonces $b \sim a$.
+        \item \emph{Transitividad:} si $a \sim b$ y $b \sim c$, entonces $a \sim c$.
+    \end{enumerate}
+    Para cada $a \in X$, su \termb{clase de equivalencia} es $[a] = \{x \in X : a \sim x\}$. Toda relación de equivalencia particiona $X$ en sus clases de equivalencia distintas.
+\end{itemize}
+\end{infobox}
+
+Ahora definamos una relación natural en cualquier grupo $G$ asociada a un subgrupo $H \le G$: diremos que dos elementos $a, b \in G$ son \emph{equivalentes por la izquierda módulo $H$}, escrito $a \equiv_L b \pmod H$, si el «desplazamiento relativo» que lleva $a$ a $b$ pertenece a $H$; es decir:
+\[
+    \eqbox{a \equiv_L b \pmod H \;\Longleftrightarrow\; a^{-1} b \in H.}
+\]
+(Por supuesto, la condición $a^{-1}b \in H$ equivale exactamente a decir que existe $h \in H$ tal que $b = a h$).
+
+\begin{theorembox}{Teorema 3.2 (Estructura de las Clases Laterales)}
+Sea $H \le G$ un subgrupo de $G$. Entonces:
+\begin{enumerate}
+    \item La relación $a \equiv_L b \pmod H$ definida por $a^{-1} b \in H$ es una relación de equivalencia en $G$, y la clase de equivalencia de $a \in G$ es exactamente la clase lateral izquierda $aH$. En consecuencia, las clases laterales izquierdas distintas forman una \textbf{partición} de $G$ (dos clases o son idénticas o son disjuntas: $aH = bH \iff a^{-1}b \in H$).
+    \item Para todo $g \in G$, la aplicación de traslación izquierda $\lambda_g : H \to gH$ dada por $\lambda_g(h) = g h$ es una \textbf{biyección}. Si $H$ es finito, todas las clases laterales izquierdas tienen exactamente la misma cardinalidad: $\eqbox{|gH| = |H|}$.
+    \item Los enunciados análogos valen para la relación $a \equiv_R b \pmod H \iff b a^{-1} \in H$ y las clases laterales derechas $Hg$, donde $|Hg| = |H|$. Además, la correspondencia $gH \mapsto H g^{-1}$ es una biyección entre el conjunto de clases laterales izquierdas y el conjunto de clases laterales derechas.
+\end{enumerate}
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+\textbf{(1)} Comprobemos los tres axiomas de equivalencia para $\equiv_L$:
+\begin{itemize}
+    \item \emph{Reflexividad:} Como $e \in H$, para todo $a \in G$ se tiene $a^{-1}a = e \in H$, luego $a \equiv_L a$.
+    \item \emph{Simetría:} Si $a^{-1}b \in H$, como $H$ contiene los inversos, $(a^{-1}b)^{-1} = b^{-1}(a^{-1})^{-1} = b^{-1}a \in H$, luego $b \equiv_L a$.
+    \item \emph{Transitividad:} Si $a^{-1}b \in H$ y $b^{-1}c \in H$, la cerradura de $H$ da $(a^{-1}b)(b^{-1}c) = a^{-1}c \in H$, luego $a \equiv_L c$.
+\end{itemize}
+La clase de equivalencia de $a$ es $[a] = \{x \in G : a^{-1}x \in H\} = \{x \in G : x = ah \text{ para algún } h \in H\} = aH$. Por ser clases de equivalencia, forman una partición de $G$ y $[a] = [b] \iff a \equiv_L b \iff a^{-1}b \in H$.
+
+\textbf{(2)} Por definición de $gH = \{gh : h \in H\}$, la función $\lambda_g : H \to gH$ dada por $\lambda_g(h) = gh$ es suprayectiva. Además es inyectiva por cancelación izquierda en el grupo: si $\lambda_g(h_1) = \lambda_g(h_2)$, entonces $g h_1 = g h_2$; multiplicando por $g^{-1}$ a la izquierda queda $h_1 = h_2$. Luego $\lambda_g$ es biyectiva (su inversa es $\lambda_{g^{-1}}: gH \to H$) y $|gH| = |H|$.
+
+\textbf{(3)} De forma simétrica, $b a^{-1} \in H$ es una relación de equivalencia cuyas clases son $Ha = \{ha : h \in H\}$ y $\rho_g(h) = hg$ biyecta $H$ con $Hg$. Finalmente, la asignación $\Psi(gH) = Hg^{-1}$ está bien definida porque
+\[
+    g_1 H = g_2 H \iff g_1^{-1} g_2 \in H \iff g_2^{-1}(g_1^{-1})^{-1} = g_2^{-1} g_1 = (g_1^{-1} g_2)^{-1} \in H \iff H g_1^{-1} = H g_2^{-1}.
+\]
+El mismo argumento leído al revés prueba que $\Psi$ es inyectiva, y como todo $Hk$ es imagen de $k^{-1}H$, también es suprayectiva. \hfill $\blacksquare$
+
+% =====================================================================
+\manualsection[4. El Teorema de Lagrange]{4. El Teorema de Lagrange, el Índice $[G:H]$ y Consecuencias Aritméticas}
+
+Una vez demostrado que las clases laterales particionan $G$ en bloques disjuntos de igual tamaño $|H|$, contar los elementos del grupo es simplemente sumar áreas de baldosas idénticas.
+
+\begin{infobox}[orangeacc]{Definición 4.1 (Índice de un Subgrupo)}
+Sea $H \le G$. El \term{índice} de $H$ en $G$, denotado $\eqbox{[G : H]}$, es el número de clases laterales izquierdas distintas de $H$ en $G$ (que, por el Teorema 3.2(3), coincide exactamente con el número de clases laterales derechas distintas).
+\end{infobox}
+
+\begin{theorembox}{Teorema 4.2 (Teorema de Lagrange)}
+Si $G$ es un grupo finito y $H \le G$ es cualquier subgrupo, entonces
+\[
+    \eqbox{|G| = [G : H] \cdot |H|.}
+\]
+En particular, el orden de todo subgrupo divide exactamente al orden del grupo: $|H| \mid |G|$ (y también $[G : H] \mid |G|$).
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+Por el Teorema 3.2(1), las $k = [G : H]$ clases laterales izquierdas distintas $g_1 H, \dots, g_k H$ forman una partición de $G$, es decir,
+\[
+    G = g_1 H \;\sqcup\; g_2 H \;\sqcup\; \dots \;\sqcup\; g_k H.
+\]
+Como son disjuntas dos a dos, la cardinalidad de la unión es la suma de las cardinalidades. Por el Teorema 3.2(2), cada bloque cumple $|g_i H| = |H|$, por lo que
+\[
+    |G| = \sum_{i=1}^{k} |g_i H| = \underbrace{|H| + |H| + \dots + |H|}_{k \text{ sumandos}} = k \cdot |H| = [G : H]\cdot |H|. \qquad \blacksquare
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+    % Teselado rectangular de G por cosets
+    \draw[rounded corners=4pt, draw=blackmain, fill=creambg, line width=1.1pt] (0, 0) rectangle (8.4, 2.2);
+    % Divisiones verticales: 4 baldosas de ancho 2.1
+    \fill[orangebg] (0, 0) rectangle (2.1, 2.2);
+    \fill[orangeacc!16] (2.1, 0) rectangle (4.2, 2.2);
+    \fill[navyaccent!10] (4.2, 0) rectangle (6.3, 2.2);
+    \fill[navyaccent!20] (6.3, 0) rectangle (8.4, 2.2);
+    \draw[blackmain, line width=1.1pt] (0, 0) rectangle (8.4, 2.2);
+    \draw[blackmain, thick] (2.1, 0) -- (2.1, 2.2) (4.2, 0) -- (4.2, 2.2) (6.3, 0) -- (6.3, 2.2);
+
+    \node[font=\footnotesize\bfseries, color=orangeacc!90!black] at (1.05, 1.45) {$eH = H$};
+    \node[font=\footnotesize\bfseries, color=orangeacc!90!black] at (3.15, 1.45) {$g_2 H$};
+    \node[font=\footnotesize\bfseries, color=navyaccent] at (5.25, 1.45) {$g_3 H$};
+    \node[font=\footnotesize\bfseries, color=navyaccent] at (7.35, 1.45) {$g_k H$};
+
+    % Puntos simbolicos de cardinalidad igual
+    \foreach \bx in {0.45, 2.55, 4.65, 6.75} {
+        \foreach \dx in {0.0, 0.6, 1.2} {
+            \fill[blackmain] (\bx+\dx, 0.65) circle (2pt);
+        }
+    }
+    % Llave de altura |H| y ancho [G:H]
+    \draw[<->, orangeacc, thick] (-0.35, 0) -- (-0.35, 2.2) node[midway, left=2pt, font=\footnotesize\bfseries] {$|H|$};
+    \draw[<->, navyaccent, thick] (0, -0.35) -- (8.4, -0.35) node[midway, below=2pt, font=\footnotesize\bfseries] {$k = [G:H]$ clases laterales disjuntas};
+    \node[font=\footnotesize\bfseries, color=blackmain] at (4.2, 2.60) {Teselado exacto de $G$: $|G| = [G:H] \cdot |H|$};
+\end{tikzpicture}
+\end{center}
+
+Cuando anidamos varios subgrupos en cadena, los índices se multiplican de forma idéntica a una torre de factores.
+
+\begin{theorembox}{Proposición 4.3 (Multiplicatividad de Índices en Cadena)}
+Si $K \le H \le G$ son subgrupos de un grupo finito $G$, entonces
+\[
+    \eqbox{[G : K] = [G : H] \cdot [H : K].}
+\]
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+Aplicando el Teorema de Lagrange tres veces se obtiene
+\[
+    [G : K] = \frac{|G|}{|K|} = \frac{|G|}{|H|} \cdot \frac{|H|}{|K|} = [G : H]\cdot [H : K].
+\]
+Geométricamente, cada una de las $[G:H]$ clases laterales $gH$ de $H$ en $G$ se subdivide a su vez en $[H:K]$ copias de $K$ (de la forma $g(hK) = (gh)K$). \hfill $\blacksquare$
+
+\begin{examplebox}{Ejemplo 4.4: Cadenas de Subgrupos en $\Sym_4$}
+En $\Sym_4$ ($|\Sym_4| = 24$), consideremos el subgrupo de las tres dobles transposiciones más la identidad,
+\[
+    V_4 = \{e,\; (1\;2)(3\;4),\; (1\;3)(2\;4),\; (1\;4)(2\;3)\},
+\]
+que es común tanto a $\Dih_4$ (corresponde a $\{e, r^2, f, fr^2\}$ o $\{e, r^2, fr, fr^3\}$ si reetiquetamos) como al grupo alternante $\Alt_4$ (las $3$ rotaciones de $180^\circ$ del tetraedro más $e$). Obtenemos dos cadenas distintas con el mismo producto total $[S_4 : V_4] = 24 / 4 = 6$:
+\[
+    \{e\} \le V_4 \le \Dih_4 \le \Sym_4 \implies [\Sym_4 : V_4] = [\Sym_4 : \Dih_4]\cdot[\Dih_4 : V_4] = 3 \cdot 2 = 6,
+\]
+\[
+    \{e\} \le V_4 \le \Alt_4 \le \Sym_4 \implies [\Sym_4 : V_4] = [\Sym_4 : \Alt_4]\cdot[\Alt_4 : V_4] = 2 \cdot 3 = 6.
+\]
+\end{examplebox}
+
+El Teorema de Lagrange tiene consecuencias inmediatas sobre elementos individuales, órdenes primos y aritmética modular.
+
+\begin{theorembox}{Corolario 4.5 (Orden de Elementos, Potencia $|G|$ y Grupos de Orden Primo)}
+Sea $G$ un grupo finito de orden $n = |G|$:
+\begin{enumerate}
+    \item Para todo elemento $g \in G$, $\eqbox{\operatorname{ord}(g) \mid |G|}$ y, por lo tanto, $\eqbox{g^{|G|} = e}$.
+    \item Si $|G| = p$ es un número primo, entonces $G$ es necesariamente cíclico (de la forma $\langle g \rangle$, con la misma estructura que $\Cyc_p$) y sus únicos subgrupos son $\{e\}$ y $G$.
+\end{enumerate}
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+\textbf{(1)} El subgrupo cíclico $H = \langle g \rangle$ tiene tamaño $|H| = \operatorname{ord}(g)$. Por el Teorema de Lagrange, $|H| = \operatorname{ord}(g)$ divide a $|G| = n$; es decir, existe un entero $m \ge 1$ con $n = m \cdot \operatorname{ord}(g)$. Por consiguiente,
+\[
+    g^{|G|} = g^{m \cdot \operatorname{ord}(g)} = \bigl(g^{\operatorname{ord}(g)}\bigr)^m = e^m = e.
+\]
+\textbf{(2)} Si $|G| = p$ es primo, sus únicos divisores positivos son $1$ y $p$. Luego todo subgrupo $H \le G$ tiene orden $1$ ($H = \{e\}$) o $p$ ($H = G$). Como $p \ge 2$, existe un elemento $g \in G$ con $g \neq e$, de modo que $|\langle g \rangle| = \operatorname{ord}(g) > 1$. Al dividir a $p$, necesariamente $\operatorname{ord}(g) = p$, así que $\langle g \rangle = G$. \hfill $\blacksquare$
+
+\begin{infobox}[navyaccent]{Aplicación Aritmética: El Grupo Multiplicativo $\Z_p^\times$ y el Pequeño Teorema de Fermat}
+Para cualquier número primo $p$, consideremos el conjunto de residuos no nulos módulo $p$:
+\[
+    \Z_p^\times = \{1, 2, \dots, p-1\}
+\]
+equipado con la multiplicación módulo $p$. Como $p$ es primo, el producto de dos elementos en $\{1,\dots,p-1\}$ nunca es divisible entre $p$ (si $p \mid ab$, entonces $p \mid a$ o $p \mid b$), por lo que cierra dentro de $\Z_p^\times$; la identidad es $1$; y fijado $a \in \Z_p^\times$, la aplicación $x \mapsto ax \bmod p$ es inyectiva en un conjunto finito (si $ax \equiv ay \pmod p$, entonces $p \mid a(x-y) \implies x=y$), luego también es suprayectiva y existe $b \in \Z_p^\times$ con $ab \equiv 1 \pmod p$. Por tanto, $\Z_p^\times$ es un grupo finito de orden $\eqbox{|\Z_p^\times| = p - 1}$.
+
+Aplicando directamente el Corolario 4.5(1) a cualquier $a \in \Z_p^\times$ (es decir, cualquier entero $a$ no múltiplo de $p$), obtenemos el \term{Pequeño Teorema de Fermat}:
+\[
+    \eqbox{a^{p-1} \equiv 1 \pmod p.}
+\]
+Por ejemplo, para $p = 7$ tenemos $|\Z_7^\times| = 6$, y así $2^{100} = 2^{6 \cdot 16 + 4} = (2^6)^{16}\cdot 2^4 \equiv 1^{16}\cdot 16 \equiv 2 \pmod 7$.
+\end{infobox}
+
+% =====================================================================
+\manualsection[5. El Límite de Lagrange en A4]{5. La Falla del Recíproco de Lagrange en el Tetraedro $\Alt_4$}
+
+Una tentación muy natural ante el Teorema de Lagrange es preguntar su recíproco: \emph{si un entero positivo $d$ divide a $|G|$, ¿existe necesariamente al menos un subgrupo $H \le G$ de orden $d$?} En grupos cíclicos $\Cyc_n$ la respuesta es siempre afirmativa (para cada $d \mid n$, el subgrupo $\langle r^{n/d}\rangle$ tiene orden $d$), y en $\Dih_3$ o $\Dih_4$ también aparecen subgrupos de cada divisor. Sin embargo, para grupos no abelianos en general \textbf{el recíproco de Lagrange es falso}. El contraejemplo más pequeño posible es precisamente el grupo de rotaciones del tetraedro regular, $\Alt_4$, de orden $12$.
+
+Recordemos de la Sesión 02 el inventario exacto de $\Alt_4$:
+\begin{itemize}
+    \item $1$ identidad $e$ (orden $1$).
+    \item $8$ rotaciones de $\pm 120^\circ$ alrededor de ejes vértice--cara, correspondientes a los ocho $3$-ciclos de $\Sym_4$ (orden $3$).
+    \item $3$ rotaciones de $180^\circ$ alrededor de ejes arista--arista (orden $2$), correspondientes a los elementos no triviales de $V_4 = \{e, (1\,2)(3\,4), (1\,3)(2\,4), (1\,4)(2\,3)\}$.
+\end{itemize}
+
+¿Qué pasa con el divisor $d = 6$ de $12$? Antes de demostrar su imposibilidad, recordemos una herramienta elemental de conteo: el \term{Principio del Palomar}, según el cual si distribuimos $m$ objetos en $k$ cajas con $m > k$, al menos una caja recibe $2$ o más objetos.
+
+\begin{theorembox}{Teorema 5.1 (Inexistencia de Subgrupos de Orden $6$ en $\Alt_4$)}
+El grupo alternante $\Alt_4$ (de orden $12$) \textbf{no} posee ningún subgrupo de orden $6$.
+\end{theorembox}
+
+\noindent\textbf{Demostración.}
+Supongamos por contradicción que existe un subgrupo $H \le \Alt_4$ con $|H| = 6$. Entonces el índice de $H$ en $\Alt_4$ es
+\[
+    [\Alt_4 : H] = \frac{12}{6} = 2.
+\]
+Es decir, $\Alt_4$ se particiona exactamente en \textbf{dos} clases laterales izquierdas: $H$ y su complemento $\Alt_4 \setminus H$.
+
+Sea ahora $\sigma \in \Alt_4$ cualquiera de los ocho $3$-ciclos (así $\sigma^3 = e$). Consideremos las tres clases laterales izquierdas
+\[
+    H, \qquad \sigma H, \qquad \sigma^2 H.
+\]
+Como solo existen $2$ clases laterales distintas de $H$ en todo $\Alt_4$, por el \textbf{Principio del Palomar} al menos dos de estas tres listas deben coincidir:
+\begin{itemize}
+    \item Si $H = \sigma H$, entonces $\sigma \in H$.
+    \item Si $H = \sigma^2 H$, entonces $\sigma^2 \in H$; como $\sigma = (\sigma^2)^2$ (pues $\sigma^4 = \sigma$), por cerradura también $\sigma \in H$.
+    \item Si $\sigma H = \sigma^2 H$, entonces por el Teorema 3.2(1) tenemos $\sigma^{-1}\sigma^2 = \sigma \in H$.
+\end{itemize}
+En los tres casos posibles concluimos obligatoriamente que $\sigma \in H$. Pero $\sigma$ era \emph{cualquier} $3$-ciclo de $\Alt_4$, lo cual obliga a que los ocho $3$-ciclos pertenezcan a $H$. Junto con la identidad $e \in H$, tendríamos
+\[
+    |H| \ge 1 + 8 = 9 > 6,
+\]
+lo cual contradice $|H| = 6$. Por lo tanto, no existe ningún subgrupo de orden $6$ en $\Alt_4$. \hfill $\blacksquare$
+
+De hecho, podemos enumerar todos los subgrupos reales de $\Alt_4$:
+\begin{itemize}
+    \item Orden $1$ ($1$ subgrupo): $\{e\}$.
+    \item Orden $2$ ($3$ subgrupos): los generados por cada giro arista--arista, $\langle(1\;2)(3\;4)\rangle$, $\langle(1\;3)(2\;4)\rangle$ y $\langle(1\;4)(2\;3)\rangle$.
+    \item Orden $3$ ($4$ subgrupos): uno por cada eje vértice--cara opuesta (agrupando los dos $3$-ciclos inversos entre sí junto con $e$, por ejemplo $\{e, (2\;3\;4), (2\;4\;3)\}$).
+    \item Orden $4$ ($1$ subgrupo): el grupo de Klein $V_4 = \{e, (1\;2)(3\;4), (1\;3)(2\;4), (1\;4)(2\;3)\}$.
+    \item Orden $12$ ($1$ subgrupo): $\Alt_4$ completo.
+\end{itemize}
+Total: $10$ subgrupos, con un vacío en el divisor $d = 6$.
+
+% =====================================================================
+\manualsection[6. Huella en la Tabla de Cayley]{6. Bloques Intactos frente a Bloques Fracturados en la Tabla de Cayley}
+
+Cerremos conectando la partición en clases laterales con las tablas de Cayley construidas en la Sesión 02. Supongamos que ordenamos las filas y columnas de la tabla de Cayley de un grupo $G$ agrupando juntos los elementos de cada clase lateral izquierda de un subgrupo $H \le G$. ¿Qué patrón cromático aparece si coloreamos cada celda según la clase lateral a la que pertenece su resultado?
+
+Comparemos en $\Dih_3$ las dos subestructuras que ya analizamos en el Ejemplo 2.2:
+\begin{enumerate}
+    \item \textbf{Ordenado por $\Cyc_3$ ($\{e, r, r^2\}$ y $\{f, fr, fr^2\}$):} Cada uno de los cuatro bloques $3\times 3$ cae \emph{íntegramente} dentro de una sola clase lateral (todos sus elementos comparten el mismo color). Esto ocurre porque $(g_1 \Cyc_3)(g_2 \Cyc_3) = g_1 (\Cyc_3 g_2) \Cyc_3 = g_1 (g_2 \Cyc_3) \Cyc_3 = (g_1 g_2)\Cyc_3$: el producto de dos elementos no depende de qué representantes elijamos en sus clases, gracias a que $g\Cyc_3 = \Cyc_3 g$.
+    \item \textbf{Ordenado por las clases izquierdas de $K = \{e, f\}$ ($C_0 = \{e,f\}$, $C_1 = rK = \{r, fr^2\}$, $C_2 = r^2 K = \{r^2, fr\}$):} Observemos el bloque $C_1 \times C_1$:
+    \[
+        r \cdot r = r^2 \in C_2, \qquad r \cdot (fr^2) = (rf)r^2 = fr^4 = fr \in C_2,
+    \]
+    pero en la segunda fila del mismo bloque tenemos
+    \[
+        (fr^2) \cdot r = f r^3 = f \in C_0, \qquad (fr^2) \cdot (fr^2) = f(r^2 f)r^2 = f(fr)r^2 = r^3 = e \in C_0.
+    \]
+    ¡Dentro de un mismo bloque $2\times 2$ se mezclan colores de clases distintas ($C_2$ arriba y $C_0$ abajo)! El producto de clases ha quedado fracturado porque $rK \neq Kr$.
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+    % Panel izquierdo: D3 por C3 (bloques limpios 3x3)
+    \begin{scope}[xshift=-4.7cm]
+        \node[font=\footnotesize\bfseries, align=center] at (1.8, 2.38) {$\Dih_3$ por $\Cyc_3$: bloques intactos};
+        \node[font=\tiny\bfseries, color=graymuted] at (-0.42, 1.55) {$\cdot$};
+        \foreach \lbl [count=\k from 0] in {$e$,$r$,$r^2$,$f$,$fr$,$fr^2$} {
+            \node[font=\tiny\bfseries] at (\k*0.6+0.3, 1.55) {\lbl};
+            \node[font=\tiny\bfseries] at (-0.42, 1.05-\k*0.45) {\lbl};
+        }
+        % Bloque 0,0 y 1,1 -> C3 (naranja); 0,1 y 1,0 -> fC3 (azul)
+        \foreach \r/\c/\col in {
+            0/0/orangebg, 0/1/orangebg, 0/2/orangebg, 0/3/navyaccent!16, 0/4/navyaccent!16, 0/5/navyaccent!16,
+            1/0/orangebg, 1/1/orangebg, 1/2/orangebg, 1/3/navyaccent!16, 1/4/navyaccent!16, 1/5/navyaccent!16,
+            2/0/orangebg, 2/1/orangebg, 2/2/orangebg, 2/3/navyaccent!16, 2/4/navyaccent!16, 2/5/navyaccent!16,
+            3/0/navyaccent!16, 3/1/navyaccent!16, 3/2/navyaccent!16, 3/3/orangebg, 3/4/orangebg, 3/5/orangebg,
+            4/0/navyaccent!16, 4/1/navyaccent!16, 4/2/navyaccent!16, 4/3/orangebg, 4/4/orangebg, 4/5/orangebg,
+            5/0/navyaccent!16, 5/1/navyaccent!16, 5/2/navyaccent!16, 5/3/orangebg, 5/4/orangebg, 5/5/orangebg} {
+            \fill[\col] (\c*0.6, 0.825-\r*0.45) rectangle (\c*0.6+0.6, 1.275-\r*0.45);
+        }
+        \foreach \r/\c/\txt in {
+            0/0/$e$, 0/1/$r$, 0/2/$r^2$, 0/3/$f$, 0/4/$fr$, 0/5/$fr^2$,
+            1/0/$r$, 1/1/$r^2$, 1/2/$e$, 1/3/$fr^2$, 1/4/$f$, 1/5/$fr$,
+            2/0/$r^2$, 2/1/$e$, 2/2/$r$, 2/3/$fr$, 2/4/$fr^2$, 2/5/$f$,
+            3/0/$f$, 3/1/$fr$, 3/2/$fr^2$, 3/3/$e$, 3/4/$r$, 3/5/$r^2$,
+            4/0/$fr$, 4/1/$fr^2$, 4/2/$f$, 4/3/$r^2$, 4/4/$e$, 4/5/$r$,
+            5/0/$fr^2$, 5/1/$f$, 5/2/$fr$, 5/3/$r$, 5/4/$r^2$, 5/5/$e$
+        } {
+            \node[font=\tiny] at (\c*0.6+0.3, 1.05-\r*0.45) {\txt};
+        }
+        \begin{scope}[shift={(0,-1.425)}]
+            \draw[blackmain!60, thin] (0,0) grid[xstep=0.6,ystep=0.45] (3.6,2.70);
+        \end{scope}
+        \draw[blackmain, line width=1.4pt] (1.8,-1.425)--(1.8,1.275) (0,-0.075)--(3.6,-0.075);
+        \node[font=\scriptsize, color=graymuted, align=center] at (1.8,-1.92) {Cada bloque $3\times 3$ es monocromático\\[-1pt]($g\Cyc_3 = \Cyc_3 g$)};
+    \end{scope}
+
+    % Panel derecho: D3 por clases izquierdas de K={e,f} (bloques 2x2 fracturados)
+    % Orden: C0=(e,f), C1=(r,fr2), C2=(r2,fr)
+    \begin{scope}[xshift=2.6cm]
+        \node[font=\footnotesize\bfseries, align=center] at (1.8, 2.38) {$\Dih_3$ por $gK$: bloques fracturados};
+        \node[font=\tiny\bfseries, color=graymuted] at (-0.42, 1.55) {$\cdot$};
+        \foreach \lbl [count=\k from 0] in {$e$,$f$,$r$,$fr^2$,$r^2$,$fr$} {
+            \node[font=\tiny\bfseries] at (\k*0.6+0.3, 1.55) {\lbl};
+            \node[font=\tiny\bfseries] at (-0.42, 1.05-\k*0.45) {\lbl};
+        }
+        % Colores: C0={e,f}->orangebg, C1={r,fr2}->orangeacc!32, C2={r2,fr}->navyaccent!20
+        % Tabla evaluada derecha-a-izquierda en orden [e, f, r, fr^2, r^2, fr]:
+        % row 0 (e): e, f, r, fr^2, r^2, fr -> C0, C0, C1, C1, C2, C2
+        % row 1 (f): f, e, fr, r^2, fr^2, r -> C0, C0, C2, C2, C1, C1
+        % row 2 (r): r, fr^2, r^2, fr, e, f -> C1, C1, C2, C2, C0, C0
+        % row 3 (fr^2): fr^2, r, f, e, fr, r^2 -> C1, C1, C0, C0, C2, C2
+        % row 4 (r^2): r^2, fr, e, f, r, fr^2 -> C2, C2, C0, C0, C1, C1
+        % row 5 (fr): fr, r^2, fr^2, r, f, e -> C2, C2, C1, C1, C0, C0
+        \foreach \r/\c/\col in {
+            0/0/orangebg, 0/1/orangebg, 0/2/orangeacc!32, 0/3/orangeacc!32, 0/4/navyaccent!20, 0/5/navyaccent!20,
+            1/0/orangebg, 1/1/orangebg, 1/2/navyaccent!20, 1/3/navyaccent!20, 1/4/orangeacc!32, 1/5/orangeacc!32,
+            2/0/orangeacc!32, 2/1/orangeacc!32, 2/2/navyaccent!20, 2/3/navyaccent!20, 2/4/orangebg, 2/5/orangebg,
+            3/0/orangeacc!32, 3/1/orangeacc!32, 3/2/orangebg, 3/3/orangebg, 3/4/navyaccent!20, 3/5/navyaccent!20,
+            4/0/navyaccent!20, 4/1/navyaccent!20, 4/2/orangebg, 4/3/orangebg, 4/4/orangeacc!32, 4/5/orangeacc!32,
+            5/0/navyaccent!20, 5/1/navyaccent!20, 5/2/orangeacc!32, 5/3/orangeacc!32, 5/4/orangebg, 5/5/orangebg} {
+            \fill[\col] (\c*0.6, 0.825-\r*0.45) rectangle (\c*0.6+0.6, 1.275-\r*0.45);
+        }
+        \foreach \r/\c/\txt in {
+            0/0/$e$, 0/1/$f$, 0/2/$r$, 0/3/$fr^2$, 0/4/$r^2$, 0/5/$fr$,
+            1/0/$f$, 1/1/$e$, 1/2/$fr$, 1/3/$r^2$, 1/4/$fr^2$, 1/5/$r$,
+            2/0/$r$, 2/1/$fr^2$, 2/2/$r^2$, 2/3/$fr$, 2/4/$e$, 2/5/$f$,
+            3/0/$fr^2$, 3/1/$r$, 3/2/$f$, 3/3/$e$, 3/4/$fr$, 3/5/$r^2$,
+            4/0/$r^2$, 4/1/$fr$, 4/2/$e$, 4/3/$f$, 4/4/$r$, 4/5/$fr^2$,
+            5/0/$fr$, 5/1/$r^2$, 5/2/$fr^2$, 5/3/$r$, 5/4/$f$, 5/5/$e$
+        } {
+            \node[font=\tiny] at (\c*0.6+0.3, 1.05-\r*0.45) {\txt};
+        }
+        \begin{scope}[shift={(0,-1.425)}]
+            \draw[blackmain!60, thin] (0,0) grid[xstep=0.6,ystep=0.45] (3.6,2.70);
+        \end{scope}
+        \draw[blackmain, line width=1.4pt] (1.2,-1.425)--(1.2,1.275) (2.4,-1.425)--(2.4,1.275);
+        \draw[blackmain, line width=1.4pt] (0,0.375)--(3.6,0.375) (0,-0.525)--(3.6,-0.525);
+        \node[font=\scriptsize, color=graymuted, align=center] at (1.8,-1.92) {Los bloques $2\times 2$ fuera de la primera\\[-1pt]columna mezclan clases ($rK \neq Kr$)};
+    \end{scope}
+\end{tikzpicture}
+\end{center}
+
+Esta dicotomía visual deja abierta la pregunta estructural que guiará nuestro siguiente paso: cuando un subgrupo satisface $gH = Hg$ para todo $g \in G$, sus bloques monocromáticos en la tabla de Cayley sugieren que las propias clases laterales pueden multiplicarse entre sí como los nodos de un grupo reducido; mientras que cuando $gH \neq Hg$, la tabla se fractura e impide esa compresión.
+
+\end{document}

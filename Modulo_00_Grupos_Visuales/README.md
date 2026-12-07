@@ -21,4 +21,5 @@
 | :---: | :--- | :---: | :---: | :---: | :---: | :---: |
 | **S01** | [Simetría, Generadores y Grafos de Cayley](Sesion_01_Simetria_Generadores_Cayley/) | `Lectura_01.pdf` | `Slides_01.pdf` | `Tarea_01.pdf` | `Lab_01.ipynb` | Publicado |
 | **S02** | [Grupos Cíclicos $C_n$, $S_n$ y Paridad](Sesion_02_Ciclicos_Permutaciones_Paridad/) | `Lectura_02.pdf` | `Slides_02.pdf` | `Tarea_02.pdf` | `Lab_02.ipynb` | Publicado |
-| **S03–S06** | Subgrupos, Lagrange, cocientes, isomorfismos y $\mathbb{C}$ | Pendiente | Pendiente | Pendiente | Pendiente | En cola |
+| **S03** | [Subgrupos, Clases Laterales y Lagrange](Sesion_03_Subgrupos_Cosets_Lagrange/) | `Lectura_03.pdf` | `Slides_03.pdf` | `Tarea_03.pdf` | `Lab_03.ipynb` | Publicado |
+| **S04–S06** | Subgrupos normales, cocientes, isomorfismos y $\mathbb{C}$ | Pendiente | Pendiente | Pendiente | Pendiente | En cola |

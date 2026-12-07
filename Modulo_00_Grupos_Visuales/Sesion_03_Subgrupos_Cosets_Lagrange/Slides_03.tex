@@ -1,0 +1,835 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage{../../Common/course_slides}
+\usepackage{../../Common/course_macros}
+\usepackage[spanish,provide=*]{babel}
+\usepackage{array}
+
+\title[Sesión 03: Subgrupos, Cosets y Lagrange]{Subgrupos, Clases Laterales y el Teorema de Lagrange}
+\subtitle{¿Por qué un subgrupo solo puede tener ciertos tamaños exactos?}
+\author{Geometría y Física I}
+\institute{}
+\date{}
+
+\begin{document}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+% ---------------------------------------------------------------------
+% SLIDE 1: PORTADA
+% ---------------------------------------------------------------------
+\begin{frame}
+  \titlepage
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 2: APERTURA EN FRÍO (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Órdenes Cíclicos, Paridad en $\Sym_5$ y Simetrías del Tetraedro}
+  \vspace{0.1cm}
+  \footnotesize
+  Responde en tu cuaderno sin apuntes (anota tu nivel de confianza $1\text{--}3$ antes de verificar):
+  \vspace{0.22cm}
+  \begin{enumerate}\itemsep11pt
+    \item En $\Cyc_{10} = \langle r \mid r^{10} = e \rangle$, calcula $\operatorname{ord}(r^4)$, escribe los elementos del subgrupo $\langle r^4 \rangle$ e indica cuáles potencias $r^k$ generan todo $\Cyc_{10}$.
+    \item En $\Sym_5$ (composición derecha-a-izquierda), expresa $\sigma = (1\;3\;4)(2\;4\;5)$ como producto de ciclos disjuntos, y determina $\operatorname{ord}(\sigma)$ y $\sgn(\sigma)$.
+    \item Enumera los tres requisitos de un subgrupo $H \le G$ y recuerda el censo por tipo de ciclo de las $12$ rotaciones propias del tetraedro regular $\Alt_4$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 3: RESOLUCIÓN DE APERTURA
+% ---------------------------------------------------------------------
+\begin{frame}{Órbitas en $\Cyc_{10}$, Descomposición Disjunta y Censo de $\Alt_4$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep8pt
+    \item \textbf{Órdenes y generadores en $\Cyc_{10}$:} $\operatorname{ord}(r^4) = \frac{10}{\gcd(4,10)} = \frac{10}{2} = 5$, con $\langle r^4 \rangle = \{e, r^4, r^8, r^2, r^6\}$. Los generadores totales corresponden a $\gcd(k,10)=1$: $\{r, r^3, r^7, r^9\}$.
+    \item \textbf{Ciclos disjuntos en $\Sym_5$:} Siguiendo cada elemento de derecha a izquierda: $1\mapsto 3$, $3\mapsto 4$, $4\mapsto 5\mapsto 2\mapsto 4\mapsto 1$:
+    \[
+      \sigma = (1\;3\;4)(2\;4\;5) = (1\;3\;4\;5\;2), \qquad \operatorname{ord}(\sigma) = 5, \qquad \sgn(\sigma) = (-1)^{5-1} = +1.
+    \]
+    \item \textbf{Subgrupos y tetraedro $\Alt_4$:} $H \le G$ exige identidad ($e\in H$), cerradura ($ab\in H$) e inversos ($a^{-1}\in H$). En $\Alt_4$ ($12$ elementos) hay $1$ identidad, $8$ giros de $\pm 120^\circ$ ($3$-ciclos) y $3$ giros de $180^\circ$ (dobles transposiciones $(a\;b)(c\;d)$).
+  \end{enumerate}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 1: SUBGRUPOS GENERADOS Y CRITERIO EN UN PASO
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 4 (A1): EXPLORACIÓN - SUBGRUPOS OCULTOS EN D4
+% ---------------------------------------------------------------------
+\begin{frame}{Subgrupos Ocultos en $\Dih_4$ y Comprobación Compacta}
+  \vspace{0.05cm}
+  \footnotesize
+  En el grupo del cuadrado $\Dih_4 = \langle r, f \mid r^4 = f^2 = e,\; rf = fr^3 \rangle$, conocemos las rotaciones $\Cyc_4 = \{e, r, r^2, r^3\}$ y los reflejos individuales $\{e, f\}$. Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Mezcla mínima:} Partiendo del par $S = \{r^2, f\}$, calcula todos los productos posibles usando $rf = fr^3$. ¿Cuántos elementos distintos genera $S$?
+    \item[(b)] \textbf{Tabla reducida:} Construye la tabla de multiplicar de $V_4^{(0)} = \{e, r^2, f, fr^2\}$. ¿A qué grupo de la Sesión 01 es idéntica?
+    \item[(c)] \textbf{Fuga entre espejos:} ¿Qué ocurre si intentas cerrar el conjunto generado por dos reflexiones adyacentes $\{f, fr\}$?
+    \item[(d)] \textbf{Test único:} Si un subconjunto no vacío $H \subseteq G$ cumple $a b^{-1} \in H$ para todos $a, b \in H$, ¿por qué contiene automáticamente a $e$, a $b^{-1}$ y a $ab$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 5 (A1'): RESOLUCIÓN EXPLÍCITA - V4 EN D4
+% ---------------------------------------------------------------------
+\begin{frame}{Cierre de $\langle r^2, f \rangle$, Fuga de $\langle f, fr\rangle$ y Criterio $ab^{-1}$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Conmutatividad con $r^2$:} Como $r^2 f = r(fr^3) = fr^6 = fr^2$, los productos de $S = \{r^2, f\}$ cierran en exactamente $4$ elementos: $V_4^{(0)} = \{e, r^2, f, fr^2\}$.
+    \item[(b)] \textbf{Grupo del rectángulo:} Todo elemento distinto de $e$ cumple $x^2 = e$ y el producto de dos distintos da el tercero: reproduce la estructura del grupo de Klein $V_4$ (simetrías del rectángulo inscrito en el cuadrado).
+    \item[(c)] \textbf{Fuga a todo $\Dih_4$:} $(f)(fr) = r \in \langle f, fr\rangle$, y a partir de $\{r, f\}$ se generan los $8$ elementos de $\Dih_4$.
+    \item[(d)] \textbf{Tres axiomas en uno:} Con $a = b = x \in H$ resulta $xx^{-1} = e \in H$; con $a = e$ resulta $b^{-1} = e b^{-1} \in H$; y con $a$ y $b^{-1}$ resulta $a(b^{-1})^{-1} = ab \in H$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 6 (B1): FORMALIZACIÓN - SUBGRUPO GENERADO Y CRITERIO
+% ---------------------------------------------------------------------
+\begin{frame}{Subgrupo Generado $\langle S \rangle$ y Criterio de un Solo Paso}
+  \begin{columns}[c]
+    \begin{column}{0.55\textwidth}
+      \begin{block}{Criterio de Subgrupo y Generación}
+        \scriptsize
+        \begin{itemize}\itemsep3pt
+          \item \textbf{Criterio en un paso:} Un subconjunto $H \neq \emptyset$ es subgrupo ($H \le G$) si y solo si
+          \[
+            \eqbox{a, b \in H \;\implies\; a b^{-1} \in H.}
+          \]
+          \item \textbf{Subgrupo generado $\langle S \rangle$:} Es el menor subgrupo de $G$ que contiene a $S \subseteq G$ (productos finitos de elementos de $S$ y sus inversos).
+          \item \textbf{Subgrupo trivial y propio:} $\{e\}$ es el subgrupo \emph{trivial}; si $H \subsetneq G$, se llama \emph{propio}.
+        \end{itemize}
+      \end{block}
+      \vspace{0.04cm}
+      \scriptsize
+      En $\Dih_4$ hay dos copias «ocultas» de $V_4$: $V_4^{(0)} = \langle r^2, f\rangle$ (ejes ortogonales) y $V_4^{(1)} = \langle r^2, fr\rangle$ (diagonales).
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.82]
+          % Cuadrado exterior punteado y rectangulo V4^(0) inscrito
+          \draw[graymuted!65, dashed, thick] (-1.35,-1.35) rectangle (1.35,1.35);
+          \fill[orangebg] (-1.35,-0.65) rectangle (1.35,0.65);
+          \draw[orangeacc, line width=1.4pt] (-1.35,-0.65) rectangle (1.35,0.65);
+          \draw[navyaccent, dashed, thick] (-1.7,0)--(1.7,0) (0,-1.65)--(0,1.65);
+          \node[font=\tiny\bfseries, color=navyaccent, right] at (1.38,0.18) {$f$};
+          \node[font=\tiny\bfseries, color=navyaccent, right] at (0.04,1.58) {$fr^2$};
+          \fill[blackmain] (0,0) circle (2pt);
+          \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0,-1.92) {Rectángulo $V_4^{(0)} = \langle r^2, f\rangle$};
+        \end{tikzpicture}%
+      }{El subgrupo $V_4^{(0)}$ preserva la orientación horizontal-vertical dentro del cuadrado.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 2: RETÍCULOS DE SUBGRUPOS (DIAGRAMAS DE HASSE)
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 7 (A2): EXPLORACIÓN - CENSO DE SUBGRUPOS EN D4
+% ---------------------------------------------------------------------
+\begin{frame}{Censo Completo y Mapa de Contenciones en $\Dih_4$}
+  \vspace{0.05cm}
+  \footnotesize
+  Queremos catalogar \emph{todos} los subgrupos de $\Dih_4$ (orden $8$) sin omitir ninguno. Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Orden $2$:} ¿Cuántos elementos $g \in \Dih_4$ satisfacen $g^2 = e$ ($g \neq e$)? Escribe todos los subgrupos de tamaño $2$.
+    \item[(b)] \textbf{Orden $4$:} Combinando $r^2$ con $f$ o con $fr$, además de las rotaciones $\Cyc_4$, ¿cuántos subgrupos distintos de orden $4$ obtienes? ¿Puede algún subgrupo de orden $4$ mezclar $r$ con alguna reflexión?
+    \item[(c)] \textbf{Orden $3, 5, 6, 7$:} ¿Has encontrado algún subgrupo de tamaño $3, 5, 6$ o $7$ en $\Dih_4$?
+    \item[(d)] \textbf{Jerarquía:} Ordena los subgrupos hallados por tamaño de abajo hacia arriba e indica qué subgrupo de orden $2$ vive dentro de los tres de orden $4$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 8 (A2'): RESOLUCIÓN EXPLÍCITA - LOS 10 SUBGRUPOS DE D4
+% ---------------------------------------------------------------------
+\begin{frame}{Inventario de los Diez Subgrupos de $\Dih_4$ y su Subgrupo Común $Z$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Cinco subgrupos de orden $2$:} El giro de $180^\circ$ da $Z = \{e, r^2\}$; cada una de las $4$ reflexiones da un espejo aislado: $K_0=\{e,f\}$, $K_1=\{e,fr\}$, $K_2=\{e,fr^2\}$, $K_3=\{e,fr^3\}$.
+    \item[(b)] \textbf{Tres subgrupos de orden $4$:} $\Cyc_4 = \{e, r, r^2, r^3\}$, $V_4^{(0)} = \{e, r^2, f, fr^2\}$ y $V_4^{(1)} = \{e, r^2, fr, fr^3\}$. Cualquier subgrupo que mezcle $r$ con una reflexión genera $\langle r, f\rangle = \Dih_4$ completo (tamaño $8$).
+    \item[(c)] \textbf{Ausencia de otros tamaños:} Ningún subconjunto cerrado de $\Dih_4$ tiene tamaño $3, 5, 6$ o $7$: los únicos tamaños realizados son $\{1, 2, 4, 8\}$.
+    \item[(d)] \textbf{Jerarquía compartida:} Total $= 1 + 5 + 3 + 1 = 10$ subgrupos. El subgrupo $Z = \{e, r^2\}$ está contenido simultáneamente en $\Cyc_4$, $V_4^{(0)}$ y $V_4^{(1)}$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 9 (B2): FORMALIZACIÓN - DIAGRAMAS DE HASSE
+% ---------------------------------------------------------------------
+\begin{frame}{Retículos de Subgrupos (Diagramas de Hasse) de $\Dih_3$ y $\Dih_4$}
+  \begin{columns}[c]
+    \begin{column}{0.43\textwidth}
+      \begin{block}{Definición: Retículo (Diagrama de Hasse)}
+        \scriptsize
+        Un \term{retículo de subgrupos} ordena todos los subgrupos de $G$ verticalmente por su tamaño:
+        \begin{itemize}\itemsep2pt
+          \item Base $\{e\}$, cúspide $G$.
+          \item Arista $H_1 \to H_2$ si $H_1 \subsetneq H_2$ y no hay subgrupo intermedio entre ambos.
+        \end{itemize}
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      El retículo exhibe de un golpe de vista tanto la simetría interna como los tamaños exactos permitidos ($1,2,3,6$ en $\Dih_3$; $1,2,4,8$ en $\Dih_4$).
+    \end{column}
+    \begin{column}{0.54\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.68]
+          % D3 a la izquierda
+          \begin{scope}[xshift=-3.6cm]
+            \node[font=\scriptsize\bfseries] at (0,2.85) {$\Dih_3$ ($6$ subgrupos)};
+            \node[rounded corners=2pt, draw=blackmain, fill=creambg, thick, font=\tiny\bfseries, inner sep=2pt] (d3) at (0,2.2) {$\Dih_3$};
+            \node[rounded corners=2pt, draw=orangeacc, fill=orangebg, thick, font=\tiny\bfseries, inner sep=2pt] (c3) at (-0.95,1.05) {$\Cyc_3$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2pt] (f0) at (0.15,0.2) {$\langle f\rangle$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2pt] (f1) at (0.95,0.2) {$\langle fr\rangle$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny\bfseries, inner sep=2pt] (f2) at (1.85,0.2) {$\langle fr^2\rangle$};
+            \node[rounded corners=2pt, draw=blackmain, fill=creambg, thick, font=\tiny\bfseries, inner sep=2pt] (e3) at (0,-0.95) {$\{e\}$};
+            \draw[blackmain!80] (e3)--(c3) (e3)--(f0) (e3)--(f1) (e3)--(f2);
+            \draw[blackmain!80] (c3)--(d3) (f0)--(d3) (f1)--(d3) (f2)--(d3);
+          \end{scope}
+          % D4 a la derecha
+          \begin{scope}[xshift=2.2cm]
+            \node[font=\scriptsize\bfseries] at (0,2.85) {$\Dih_4$ ($10$ subgrupos)};
+            \node[rounded corners=2pt, draw=blackmain, fill=creambg, thick, font=\tiny\bfseries, inner sep=2pt] (d4) at (0,2.2) {$\Dih_4$};
+            \node[rounded corners=2pt, draw=orangeacc, fill=orangebg, thick, font=\tiny\bfseries, inner sep=2pt] (v0) at (-1.55,1.15) {$V_4^{(0)}$};
+            \node[rounded corners=2pt, draw=orangeacc, fill=orangebg, thick, font=\tiny\bfseries, inner sep=2pt] (c4) at (0,1.15) {$\Cyc_4$};
+            \node[rounded corners=2pt, draw=orangeacc, fill=orangebg, thick, font=\tiny\bfseries, inner sep=2pt] (v1) at (1.55,1.15) {$V_4^{(1)}$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny, inner sep=1.8pt] (k0) at (-2.25,0.05) {$K_0$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny, inner sep=1.8pt] (k2) at (-1.15,0.05) {$K_2$};
+            \node[rounded corners=2pt, draw=orangeacc, fill=orangebg, thick, font=\tiny, inner sep=1.8pt] (z) at (0,0.05) {$Z$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny, inner sep=1.8pt] (k1) at (1.15,0.05) {$K_1$};
+            \node[rounded corners=2pt, draw=navyaccent, fill=navyaccent!8, thick, font=\tiny, inner sep=1.8pt] (k3) at (2.25,0.05) {$K_3$};
+            \node[rounded corners=2pt, draw=blackmain, fill=creambg, thick, font=\tiny\bfseries, inner sep=2pt] (e4) at (0,-0.95) {$\{e\}$};
+            \draw[blackmain!80] (e4)--(k0) (e4)--(k2) (e4)--(z) (e4)--(k1) (e4)--(k3);
+            \draw[blackmain!80] (k0)--(v0) (k2)--(v0) (z)--(v0) (z)--(c4) (z)--(v1) (k1)--(v1) (k3)--(v1);
+            \draw[blackmain!80] (v0)--(d4) (c4)--(d4) (v1)--(d4);
+          \end{scope}
+        \end{tikzpicture}%
+      }{Retículos completos de $\Dih_3$ y $\Dih_4$ ordenados por niveles de tamaño.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 3: PARTICIÓN DEL GRAFO DE CAYLEY Y CLASES DERECHAS
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 10 (A3): EXPLORACIÓN - BORRAR ARISTAS EN CAY(D3) Y CAY(D4)
+% ---------------------------------------------------------------------
+\begin{frame}{Recorte de Flechas en el Grafo de Cayley}
+  \vspace{0.05cm}
+  \footnotesize
+  Recuerda que en $\operatorname{Cay}(G, \{r, f\})$ cada flecha de color $s$ mueve el vértice $x$ hacia $s \cdot x$ (acción por la izquierda). Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Apagar $f$ en $\operatorname{Cay}(\Dih_3, \{r, f\})$:} Si borras todas las aristas azules ($f$) y dejas solo las flechas naranjas ($r$), ¿en cuántos bloques desconectados queda partido el grafo y qué nodos contiene cada bloque?
+    \item[(b)] \textbf{Apagar $r$ en $\operatorname{Cay}(\Dih_3, \{r, f\})$:} Ahora borra las flechas naranjas ($r$) y conserva únicamente las aristas azules ($f$). ¿Qué parejas de vértices quedan conectadas entre sí?
+    \item[(c)] \textbf{Lectura algebraica:} Partiendo de un nodo $g$ y aplicando a la izquierda los elementos $h \in H$ ($g \mapsto h \cdot g$), ¿el bloque conectado a $g$ es $\{gh : h \in H\}$ o $\{hg : h \in H\}$?
+    \item[(d)] \textbf{En $\Dih_4$:} Si en $\operatorname{Cay}(\Dih_4, \{r,f\})$ conservas solo las flechas $r$, ¿cuántos bloques resultan y de qué tamaño es cada uno?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 11 (A3'): RESOLUCIÓN EXPLÍCITA - PARTICIÓN DE CAYLEY
+% ---------------------------------------------------------------------
+\begin{frame}{Componentes Conexas de $\operatorname{Cay}(\Dih_3)$ y $\operatorname{Cay}(\Dih_4)$ al Restringir Generadores}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Conservar solo $r$ en $\Dih_3$:} Quedan $2$ triángulos disjuntos: $\{e, r, r^2\}$ (anillo exterior) y $\{f, fr^2, fr\}$ (anillo interior, pues $r\cdot f = fr^2$).
+    \item[(b)] \textbf{Conservar solo $f$ en $\Dih_3$:} Quedan $3$ parejas aisladas unidas por aristas azules: $\{e, f\}$, $\{r, fr\}$ y $\{r^2, fr^2\}$.
+    \item[(c)] \textbf{Acción izquierda sobre el grafo:} Como la flecha de $h \in H$ desde $g$ apunta a $h \cdot g$, la componente conexa del nodo $g$ es exactamente el conjunto $\eqbox{Hg = \{h g : h \in H\}}$ (el elemento $g$ queda a la \emph{derecha}).
+    \item[(d)] \textbf{Conservar solo $r$ en $\Dih_4$:} El grafo del cuadrado se parte en $2$ ciclos de longitud $4$: $\Cyc_4 e = \{e, r, r^2, r^3\}$ y $\Cyc_4 f = \{f, fr^3, fr^2, fr\}$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 12 (B3): FORMALIZACIÓN - CLASES LATERALES EN EL GRAFO
+% ---------------------------------------------------------------------
+\begin{frame}{Clases Laterales en el Grafo de Cayley: Teselado por Copias de $H$}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Definición: Clases Laterales Izquierda y Derecha}
+        \scriptsize
+        Dado un subgrupo $H \le G$ y cualquier $g \in G$:
+        \begin{itemize}\itemsep2pt
+          \item \textbf{Clase lateral izquierda:} $gH = \{g h : h \in H\}$.
+          \item \textbf{Clase lateral derecha:} $Hg = \{h g : h \in H\}$.
+        \end{itemize}
+      \end{block}
+      \vspace{0.04cm}
+      \scriptsize
+      Bajo nuestra convención de grafo de Cayley por acción izquierda ($x \xrightarrow{s} sx$), borrar las aristas externas a $H$ revela las \textbf{clases laterales derechas} $Hg$ como islas idénticas que recubren todo el grafo sin traslaparse.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.68]
+          % D3 por C3 arriba
+          \begin{scope}[xshift=-2.45cm]
+            \node[font=\tiny\bfseries] at (0,2.35) {$\Cyc_3$ en $\Dih_3$ (borrar $f$)};
+            \draw[draw=orangeacc, fill=orangebg, thick] (0,0) circle (1.96);
+            \draw[draw=orangeacc!80!black, fill=creambg, thick] (0,0) circle (1.02);
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (eA) at (90:1.54) {$e$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (rA) at (210:1.54) {$r$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (r2A) at (330:1.54) {$r^2$};
+            \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (fA) at (90:0.65) {$f$};
+            \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (frA) at (210:0.65) {$fr$};
+            \node[circle, draw=blackmain, fill=orangebg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (fr2A) at (330:0.65) {$fr^2$};
+            \draw[-{Stealth[length=1.5mm]}, orangeacc, thick] (eA) to[bend right=15] (rA);
+            \draw[-{Stealth[length=1.5mm]}, orangeacc, thick] (rA) to[bend right=15] (r2A);
+            \draw[-{Stealth[length=1.5mm]}, orangeacc, thick] (r2A) to[bend right=15] (eA);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc, thick] (fA) to[bend left=12] (fr2A);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc, thick] (fr2A) to[bend left=12] (frA);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc, thick] (frA) to[bend left=12] (fA);
+            \draw[navyaccent!30, dashed] (eA)--(fA) (rA)--(frA) (r2A)--(fr2A);
+          \end{scope}
+          % D3 por K={e,f} derecha
+          \begin{scope}[xshift=2.45cm]
+            \node[font=\tiny\bfseries] at (0,2.35) {$K=\{e,f\}$ en $\Dih_3$ (borrar $r$)};
+            \draw[rounded corners=5pt, draw=navyaccent, fill=navyaccent!10, thick] (-0.30,0.40) rectangle (0.30,1.98);
+            \draw[rounded corners=5pt, draw=navyaccent, fill=navyaccent!10, thick, rotate around={120:(0,0)}] (-0.30,0.40) rectangle (0.30,1.98);
+            \draw[rounded corners=5pt, draw=navyaccent, fill=navyaccent!10, thick, rotate around={240:(0,0)}] (-0.30,0.40) rectangle (0.30,1.98);
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (eB) at (90:1.65) {$e$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (rB) at (210:1.65) {$r$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (r2B) at (330:1.65) {$r^2$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (fB) at (90:0.72) {$f$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (frB) at (210:0.72) {$fr$};
+            \node[circle, draw=blackmain, fill=creambg, thick, minimum size=13pt, inner sep=0.5pt, font=\tiny\bfseries] (fr2B) at (330:0.72) {$fr^2$};
+            \draw[navyaccent, line width=1.3pt] (eB)--(fB) (rB)--(frB) (r2B)--(fr2B);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc!35, dashed] (eB) to[bend right=15] (rB);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc!35, dashed] (rB) to[bend right=15] (r2B);
+            \draw[-{Stealth[length=1.4mm]}, orangeacc!35, dashed] (r2B) to[bend right=15] (eB);
+          \end{scope}
+        \end{tikzpicture}%
+      }{Restringir el grafo de Cayley a un subgrupo deja exactamente las clases derechas $Hg$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 4: CLASES IZQUIERDAS VS. DERECHAS Y TABLA DE CAYLEY
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 13 (A4): EXPLORACIÓN - IZQUIERDAS VS DERECHAS
+% ---------------------------------------------------------------------
+\begin{frame}{Desplazamiento Izquierdo frente a Derecho en $\Dih_3$}
+  \vspace{0.05cm}
+  \footnotesize
+  Ahora traslademos un subgrupo aplicando un elemento $g$ por la \emph{izquierda} ($gH = \{gh : h \in H\}$) y comparemos con $Hg = \{hg : h \in H\}$. Trabaja en tu cuaderno usando $rf = fr^2$:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Con $H = \Cyc_3 = \{e, r, r^2\}$:} Calcula $f\Cyc_3$ y compáralo con $\Cyc_3 f$. ¿Coinciden ambos subconjuntos?
+    \item[(b)] \textbf{Con $K = \{e, f\}$:} Calcula explícitamente $rK = \{r\cdot e,\; r\cdot f\}$ y $r^2 K = \{r^2 \cdot e,\; r^2 \cdot f\}$, y compáralos con las clases derechas $Kr = \{r, fr\}$ y $Kr^2 = \{r^2, fr^2\}$.
+    \item[(c)] \textbf{En la tabla de Cayley:} Ordena las filas y columnas de $\Dih_3$ en bloques de $2$ según $C_0 = \{e,f\}$, $C_1 = rK$ y $C_2 = r^2 K$. Calcula los $4$ productos del bloque $C_1 \times C_1$: $r\cdot r$, $r\cdot(fr^2)$, $(fr^2)\cdot r$ y $(fr^2)\cdot(fr^2)$.
+    \item[(d)] \textbf{Contraste:} ¿Todos los resultados del bloque $C_1 \times C_1$ caen en la misma clase lateral?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 14 (A4'): RESOLUCIÓN EXPLÍCITA - COINCIDENCIA VS FRACTURA
+% ---------------------------------------------------------------------
+\begin{frame}{Coincidencia en $\Cyc_3$ y Ruptura de Bloques en $K = \{e, f\}$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Coincidencia en $\Cyc_3$:} $f\Cyc_3 = \{f, fr, fr^2\}$, mientras $\Cyc_3 f = \{f, rf, r^2 f\} = \{f, fr^2, fr\}$: exactamente el mismo conjunto ($g\Cyc_3 = \Cyc_3 g$ para todo $g$).
+    \item[(b)] \textbf{Divergencia en $K=\{e,f\}$:}
+    \[
+      rK = \{r, rf\} = \{r, fr^2\} \neq \{r, fr\} = Kr, \qquad r^2 K = \{r^2, r^2 f\} = \{r^2, fr\} \neq \{r^2, fr^2\} = Kr^2.
+    \]
+    \item[(c)] \textbf{Bloque $C_1 \times C_1$ con $C_1 = \{r, fr^2\}$:}
+    $r \cdot r = r^2 \in C_2$ y $r \cdot (fr^2) = (rf)r^2 = fr \in C_2$, pero $(fr^2)\cdot r = f \in C_0$ y $(fr^2)\cdot(fr^2) = f(fr)r^2 = e \in C_0$.
+    \item[(d)] \textbf{Fractura del bloque:} No: la primera fila cae en $C_2$ y la segunda en $C_0$. El producto depende del representante elegido dentro de $C_1$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 15 (B4): FORMALIZACIÓN - HUELLA EN LA TABLA DE CAYLEY
+% ---------------------------------------------------------------------
+\begin{frame}{Huella en la Tabla de Cayley: Bloques Intactos frente a Fracturados}
+  \begin{columns}[c]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Observación Estructural}
+        \scriptsize
+        Al reordenar la tabla de Cayley de $G$ según las clases laterales izquierdas de $H$:
+        \begin{itemize}\itemsep2.5pt
+          \item Si $gH = Hg$ para todo $g \in G$ (como $\Cyc_3 \le \Dih_3$ o $V_4^{(0)} \le \Dih_4$), cada bloque $|H|\times |H|$ cae \textbf{íntegramente} en una sola clase lateral.
+          \item Si existe $g \in G$ con $gH \neq Hg$ (como $K=\{e,f\}$ en $\Dih_3$), aparecen bloques con colores mezclados.
+        \end{itemize}
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      En ambos casos, sin embargo, las clases laterales tienen \textbf{exactamente el mismo tamaño} y recubren todo el grupo sin huecos.
+    \end{column}
+    \begin{column}{0.49\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.66]
+          % Panel izq: D3 por C3 (bloques limpios 2x2 de bloques 3x3)
+          \begin{scope}[xshift=-2.3cm]
+            \node[font=\tiny\bfseries] at (1.2, 2.05) {$\Dih_3$ por $\Cyc_3$ ($g\Cyc_3=\Cyc_3 g$)};
+            \fill[orangebg] (0,0.4) rectangle (1.2,1.6);
+            \fill[navyaccent!18] (1.2,0.4) rectangle (2.4,1.6);
+            \fill[navyaccent!18] (0,-0.8) rectangle (1.2,0.4);
+            \fill[orangebg] (1.2,-0.8) rectangle (2.4,0.4);
+            \draw[blackmain, thick] (0,-0.8) rectangle (2.4,1.6);
+            \draw[blackmain, thick] (1.2,-0.8)--(1.2,1.6) (0,0.4)--(2.4,0.4);
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0.6,1.0) {$\Cyc_3$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (1.8,1.0) {$f\Cyc_3$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (0.6,-0.2) {$f\Cyc_3$};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (1.8,-0.2) {$\Cyc_3$};
+          \end{scope}
+          % Panel der: D3 por gK (bloques 2x2 mezclados)
+          \begin{scope}[xshift=1.2cm]
+            \node[font=\tiny\bfseries] at (1.2, 2.05) {$\Dih_3$ por $gK$ ($rK \neq Kr$)};
+            % 6x6 simplificado en 3x3 bloques de 2x2 celdas (cada celda 0.4x0.4)
+            \foreach \r/\c/\col in {
+              0/0/orangebg, 0/1/orangebg, 0/2/orangeacc!35, 0/3/orangeacc!35, 0/4/navyaccent!22, 0/5/navyaccent!22,
+              1/0/orangebg, 1/1/orangebg, 1/2/navyaccent!22, 1/3/navyaccent!22, 1/4/orangeacc!35, 1/5/orangeacc!35,
+              2/0/orangeacc!35, 2/1/orangeacc!35, 2/2/navyaccent!22, 2/3/navyaccent!22, 2/4/orangebg, 2/5/orangebg,
+              3/0/orangeacc!35, 3/1/orangeacc!35, 3/2/orangebg, 3/3/orangebg, 3/4/navyaccent!22, 3/5/navyaccent!22,
+              4/0/navyaccent!22, 4/1/navyaccent!22, 4/2/orangebg, 4/3/orangebg, 4/4/orangeacc!35, 4/5/orangeacc!35,
+              5/0/navyaccent!22, 5/1/navyaccent!22, 5/2/orangeacc!35, 5/3/orangeacc!35, 5/4/orangebg, 5/5/orangebg} {
+              \fill[\col] (\c*0.4, 1.2-\r*0.4) rectangle (\c*0.4+0.4, 1.6-\r*0.4);
+            }
+            \begin{scope}[shift={(0,-0.8)}]\draw[blackmain!45, thin] (0,0) grid[xstep=0.4,ystep=0.4] (2.4,2.4);\end{scope}
+            \draw[blackmain, thick] (0,-0.8) rectangle (2.4,1.6);
+            \draw[blackmain, thick] (0.8,-0.8)--(0.8,1.6) (1.6,-0.8)--(1.6,1.6);
+            \draw[blackmain, thick] (0,0.8)--(2.4,0.8) (0,0.0)--(2.4,0.0);
+          \end{scope}
+        \end{tikzpicture}%
+      }{Bloques monocromáticos en $\Cyc_3$ frente a bloques fracturados en $K=\{e,f\}$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 5: RELACIÓN DE EQUIVALENCIA Y EQUICARDINALIDAD
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 16 (A5): EXPLORACIÓN - POR QUÉ LAS CLASES NO SE TRASLAPAN
+% ---------------------------------------------------------------------
+\begin{frame}{Igualdad de Clases, Biyección $\lambda_g$ y Partición Sin Traslapes}
+  \vspace{0.05cm}
+  \footnotesize
+  Sea $H \le G$ un subgrupo cualquiera. Queremos entender por qué dos clases laterales izquierdas nunca comparten un solo elemento sin coincidir por completo. Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Criterio de pertenencia:} Si $b \in aH$, expresa $b$ en términos de $a$ y un elemento de $H$, y despeja $a^{-1} b$. ¿Qué condición cumple $a^{-1} b$?
+    \item[(b)] \textbf{Sin choque parcial:} Si un elemento $x$ pertenece simultáneamente a $aH$ y a $bH$, escribe $x = a h_1 = b h_2$ ($h_1, h_2 \in H$) y prueba que $a^{-1} b \in H$, concluyendo que $aH = bH$.
+    \item[(c)] \textbf{Mismo tamaño:} Toma la función de traslación $\lambda_g : H \to gH$ definida por $\lambda_g(h) = gh$. Si $\lambda_g(h_1) = \lambda_g(h_2)$, ¿qué ley del grupo obliga a que $h_1 = h_2$?
+    \item[(d)] \textbf{Conteo cruzado:} ¿Puede haber más clases laterales izquierdas que derechas?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 17 (A5'): RESOLUCIÓN EXPLÍCITA - EQUIVALENCIA Y BIYECCIÓN
+% ---------------------------------------------------------------------
+\begin{frame}{Demostración de Partición Disjunta y Biyección de Traslación}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Condición $a^{-1}b \in H$:} $b \in aH \iff b = ah$ para algún $h \in H \iff a^{-1} b = h \in H$.
+    \item[(b)] \textbf{Todo o nada:} Si $x = a h_1 = b h_2$ con $h_1, h_2 \in H$, entonces $a^{-1} b = h_1 h_2^{-1} \in H$ (por cerradura e inversos de $H$). Por tanto $b = a(h_1 h_2^{-1})$, de donde todo $bh = a(h_1 h_2^{-1} h) \in aH$, así que $bH \subseteq aH$ (y por simetría $aH = bH$).
+    \item[(c)] \textbf{Biyección $\lambda_g$:} Es suprayectiva por definición de $gH$; si $g h_1 = g h_2$, multiplicando por $g^{-1}$ a la izquierda se cancela $g$ y queda $h_1 = h_2$ (inyectiva). Luego $|gH| = |H|$.
+    \item[(d)] \textbf{Izquierdas $\leftrightarrow$ derechas:} La regla $gH \mapsto H g^{-1}$ está bien definida ($a^{-1}b \in H \iff b^{-1}a = (a^{-1}b)^{-1} \in H \iff H a^{-1} = H b^{-1}$) y es biyectiva: hay igual número de clases izquierdas que derechas.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 18 (B5): FORMALIZACIÓN - EQUIVALENCIA MODULO H
+% ---------------------------------------------------------------------
+\begin{frame}{Relación de Equivalencia Módulo $H$ y Equicardinalidad}
+  \begin{block}{Teorema: Partición de $G$ en Clases Laterales}
+    \scriptsize
+    Sea $H \le G$. La relación $a \equiv_L b \pmod H \iff a^{-1} b \in H$ es una \term{relación de equivalencia} (reflexiva, simétrica y transitiva) cuyas clases son las clases laterales izquierdas $aH$:
+    \[
+      \eqbox{aH = bH \;\Longleftrightarrow\; a^{-1}b \in H, \qquad aH \neq bH \;\implies\; aH \cap bH = \emptyset.}
+    \]
+    Además, la traslación $\lambda_g(h)=gh$ es una biyección $H \to gH$ (y $\rho_g(h)=hg$ biyecta $H \to Hg$), por lo que para $H$ finito todas las clases tienen exactamente el mismo tamaño:
+    \[
+      \eqbox{|gH| = |H| = |Hg|.}
+    \]
+  \end{block}
+  \vspace{0.06cm}
+  \scriptsize
+  \textbf{Nota:} Toda relación de equivalencia particiona el conjunto ambiente en bloques disjuntos que lo cubren por completo ($G = \bigsqcup_{i=1}^k g_i H$).
+\end{frame}
+
+% =====================================================================
+% BLOQUE 6: TEOREMA DE LAGRANGE E ÍNDICE [G:H]
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 19 (A6): EXPLORACIÓN - TESELADO DE G
+% ---------------------------------------------------------------------
+\begin{frame}{Conteo por Baldosas Idénticas en un Grupo Finito}
+  \vspace{0.05cm}
+  \footnotesize
+  Acabas de probar dos hechos sobre cualquier subgrupo $H$ de un grupo finito $G$: (1) las clases laterales izquierdas distintas $g_1 H, g_2 H, \dots, g_k H$ no se traslapan y cubren todo $G$; (2) cada clase tiene exactamente $|H|$ elementos. Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Fórmula de área:} Si hay $k$ clases laterales distintas de $H$ en $G$, ¿cuántos elementos tiene $G$ en función de $k$ y $|H|$?
+    \item[(b)] \textbf{Prohibición aritmética:} En un grupo de orden $24$ (como $\Sym_4$), ¿por qué es imposible construir un subgrupo de tamaño $5$, $7$, $9$ o $10$?
+    \item[(c)] \textbf{Cómputo de índices:} ¿Cuántas clases laterales tiene $\Cyc_4$ dentro de $\Dih_4$? ¿Y $\Dih_4$ dentro de $\Sym_4$? ¿Y $\Alt_n$ dentro de $\Sym_n$ ($n \ge 2$)?
+    \item[(d)] \textbf{Elemento individual:} Si $g \in G$ tiene orden $m$, ¿qué tamaño tiene el subgrupo $\langle g \rangle$ y qué concluyes sobre $m$ frente a $|G|$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 20 (A6'): RESOLUCIÓN EXPLÍCITA - LAGRANGE
+% ---------------------------------------------------------------------
+\begin{frame}{Deducción del Teorema de Lagrange y Cálculo de Índices}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Suma de bloques disjuntos:} $G = g_1 H \sqcup \dots \sqcup g_k H$, con $|g_i H| = |H|$ para todo $i$, luego $\eqbox{|G| = k \cdot |H|}$.
+    \item[(b)] \textbf{Restricción de divisores:} Como $k$ es un entero positivo, $|H|$ debe dividir exactamente a $24$. Los únicos tamaños concebibles de subgrupos en $\Sym_4$ deben pertenecer a $\{1, 2, 3, 4, 6, 8, 12, 24\}$; quedan prohibidos $5, 7, 9, 10$, etc.
+    \item[(c)] \textbf{Número de clases laterales:} $[\Dih_4 : \Cyc_4] = 8/4 = 2$; $[\Sym_4 : \Dih_4] = 24/8 = 3$; y $[\Sym_n : \Alt_n] = n! / (n!/2) = 2$.
+    \item[(d)] \textbf{Divisibilidad de órdenes:} Como $|\langle g \rangle| = \operatorname{ord}(g)$, necesariamente $\operatorname{ord}(g) \mid |G|$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 21 (B6): FORMALIZACIÓN - TEOREMA DE LAGRANGE
+% ---------------------------------------------------------------------
+\begin{frame}{El Teorema de Lagrange y el Índice $[G : H]$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Teorema de Lagrange ($1770$)}
+        \scriptsize
+        Sea $G$ un grupo finito y $H \le G$. Si $[G : H]$ denota el \term{índice} de $H$ en $G$ (número de clases laterales distintas), entonces
+        \[
+          \eqbox{|G| = [G : H] \cdot |H|.}
+        \]
+        En particular, $|H| \mid |G|$ y $[G : H] \mid |G|$.
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      La fuerza del teorema radica en el \textbf{teselado perfecto}: $G$ no puede contener ningún subgrupo cuyo tamaño no divida exactamente al área total $|G|$.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.62]
+          \fill[orangebg] (0,0) rectangle (1.6,2.2);
+          \fill[orangeacc!18] (1.6,0) rectangle (3.2,2.2);
+          \fill[navyaccent!12] (3.2,0) rectangle (4.8,2.2);
+          \fill[navyaccent!24] (4.8,0) rectangle (6.4,2.2);
+          \draw[blackmain, thick] (0,0) rectangle (6.4,2.2);
+          \draw[blackmain, thick] (1.6,0)--(1.6,2.2) (3.2,0)--(3.2,2.2) (4.8,0)--(4.8,2.2);
+          \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0.8,1.5) {$H$};
+          \node[font=\tiny\bfseries, color=orangeacc!90!black] at (2.4,1.5) {$g_2 H$};
+          \node[font=\tiny\bfseries, color=navyaccent] at (4.0,1.5) {$g_3 H$};
+          \node[font=\tiny\bfseries, color=navyaccent] at (5.6,1.5) {$g_k H$};
+          \foreach \x in {0.35, 1.95, 3.55, 5.15} {
+            \fill[blackmain] (\x,0.65) circle (1.8pt) (\x+0.45,0.65) circle (1.8pt) (\x+0.9,0.65) circle (1.8pt);
+          }
+          \draw[<->, orangeacc, thick] (-0.3,0)--(-0.3,2.2) node[midway, left=1pt, font=\tiny\bfseries] {$|H|$};
+          \draw[<->, navyaccent, thick] (0,-0.32)--(6.4,-0.32) node[midway, below=1pt, font=\tiny\bfseries] {$k = [G:H]$ baldosas};
+        \end{tikzpicture}%
+      }{Cada clase lateral traslada a $H$ cubriendo $G$ sin huecos ni solapes.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 7: CONSECUENCIAS ARITMÉTICAS Y FERMAT
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 22 (A7): EXPLORACIÓN - POTENCIA |G| Y RESIDUOS MOD P
+% ---------------------------------------------------------------------
+\begin{frame}{Exponente del Grupo y Multiplicación Módulo Primo}
+  \vspace{0.05cm}
+  \footnotesize
+  Exploremos la huella aritmética inmediata del Teorema de Lagrange. Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Potencia $|G|$:} Si $g \in G$ tiene orden $m$ y sabemos que $m \mid |G|$ (es decir, $|G| = m \cdot q$), ¿qué vale $g^{|G|}$?
+    \item[(b)] \textbf{Residuos módulo $7$:} Toma el conjunto $\Z_7^\times = \{1, 2, 3, 4, 5, 6\}$ con la multiplicación módulo $7$. Verifica que $2, 3, 4, 5, 6$ tienen inverso multiplicativo en $\Z_7^\times$ (por ejemplo, $3 \cdot 5 = 15 \equiv 1 \pmod 7$).
+    \item[(c)] \textbf{Evaluación rápida:} Usando el orden $|\Z_7^\times| = 6$, calcula $3^6 \bmod 7$ y reduce sin calculadora la potencia gigante $3^{100} \bmod 7$.
+    \item[(d)] \textbf{Generalización:} Para un primo arbitrario $p$, ¿cuántos elementos tiene $\Z_p^\times = \{1, \dots, p-1\}$ y qué congruencia cumple $a^{p-1} \pmod p$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 23 (A7'): RESOLUCIÓN EXPLÍCITA - FERMAT
+% ---------------------------------------------------------------------
+\begin{frame}{Reducción por $g^{|G|} = e$ y Multiplicación en $\Z_7^\times$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Anulación universal:} Como $|G| = m q$ y $g^m = e$, resulta $g^{|G|} = (g^m)^q = e^q = e$ para \emph{todo} $g \in G$.
+    \item[(b)] \textbf{Inversos en $\Z_7^\times$:} $1\cdot 1 \equiv 1$, $2\cdot 4 = 8 \equiv 1$, $3\cdot 5 = 15 \equiv 1$, $6\cdot 6 = 36 \equiv 1 \pmod 7$. Como $7$ es primo, ningún producto de dos elementos no nulos da $0 \pmod 7$: $\Z_7^\times$ es un grupo de orden $6$.
+    \item[(c)] \textbf{Cálculo de $3^{100} \bmod 7$:} Por la parte (a), $3^6 \equiv 1 \pmod 7$. Como $100 = 6\cdot 16 + 4$:
+    \[
+      3^{100} = (3^6)^{16}\cdot 3^4 \equiv 1^{16} \cdot 81 \equiv 4 \pmod 7.
+    \]
+    \item[(d)] \textbf{Módulo primo general:} $|\Z_p^\times| = p-1$, por lo que $a^{p-1} \equiv 1 \pmod p$ siempre que $p \nmid a$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 24 (B7): FORMALIZACIÓN - COROLARIOS ARITMÉTICOS
+% ---------------------------------------------------------------------
+\begin{frame}{Corolarios Aritméticos y el Pequeño Teorema de Fermat}
+  \begin{block}{Corolario: Orden de Elementos y Grupo Multiplicativo $\Z_p^\times$}
+    \scriptsize
+    \begin{enumerate}\itemsep3pt
+      \item Para todo $g$ en un grupo finito $G$, $\operatorname{ord}(g) \mid |G|$ y $\eqbox{g^{|G|} = e}$.
+      \item Para todo primo $p$, el conjunto $\Z_p^\times = \{1, 2, \dots, p-1\}$ bajo producto módulo $p$ forma un grupo de orden $p - 1$. Aplicando $a^{|\Z_p^\times|} = 1$ se deduce el \term{Pequeño Teorema de Fermat}:
+      \[
+        \eqbox{a^{p-1} \equiv 1 \pmod p \qquad (\text{para todo } a \not\equiv 0 \pmod p).}
+      \]
+    \end{enumerate}
+  \end{block}
+  \vspace{0.05cm}
+  \scriptsize
+  \textbf{Por qué cierra $\Z_p^\times$:} Si $p$ es primo y $a, b \in \{1,\dots,p-1\}$, entonces $p \nmid ab$; además $x \mapsto ax \bmod p$ es inyectiva en un conjunto finito, luego suprayectiva, garantizando el inverso multiplicativo de cada $a$.
+\end{frame}
+
+% =====================================================================
+% BLOQUE 8: RIGIDEZ DE ORDEN PRIMO
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 25 (A8): EXPLORACIÓN - GRUPOS DE TAMAÑO PRIMO
+% ---------------------------------------------------------------------
+\begin{frame}{Estructura Forzada en Grupos de Orden Primo}
+  \vspace{0.05cm}
+  \footnotesize
+  En órdenes compuestos existen varios grupos distintos (por ejemplo, de orden $4$ tenemos $\Cyc_4$ y $V_4$; de orden $6$ tenemos $\Cyc_6$ y $\Dih_3$). ¿Qué pasa cuando el orden $|G| = p$ es un número primo ($2, 3, 5, 7, 11, \dots$)? Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Divisores permitidos:} Si $|G| = 7$, ¿qué tamaños puede tener cualquier subgrupo $H \le G$ según Lagrange?
+    \item[(b)] \textbf{Generación obligada:} Elige cualquier elemento $g \in G$ que no sea la identidad ($g \neq e$). ¿Cuál es el tamaño mínimo de $\langle g \rangle$ y, por tanto, su valor exacto?
+    \item[(c)] \textbf{Consecuencia sobre abelianeidad:} ¿Puede existir algún grupo \emph{no abeliano} de orden $5$, $7$ o $11$?
+    \item[(d)] \textbf{Contraste:} ¿Por qué este argumento no prohíbe a $V_4$ en orden $4$ ni a $\Dih_3$ en orden $6$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 26 (A8'): RESOLUCIÓN EXPLÍCITA - ORDEN PRIMO
+% ---------------------------------------------------------------------
+\begin{frame}{Unicidad Cíclica de Todo Grupo de Orden Primo}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Únicos divisores:} Los únicos divisores positivos de $7$ son $1$ y $7$: solo existen el subgrupo trivial $\{e\}$ y el grupo total $G$.
+    \item[(b)] \textbf{Todo $g \neq e$ genera $G$:} Como $g \neq e$, el subgrupo $\langle g \rangle$ contiene al menos $\{e, g\}$, así que $|\langle g \rangle| \ge 2$. Al dividir a $p$, necesariamente $|\langle g \rangle| = p$, luego $\langle g \rangle = G$.
+    \item[(c)] \textbf{Imposible no ser abeliano:} Como todo grupo de orden primo $p$ es cíclico ($\Cyc_p$), sus elementos son potencias $g^a g^b = g^{a+b} = g^b g^a$ y todos conmutan. No existen grupos no abelianos de orden primo.
+    \item[(d)] \textbf{Por qué $4$ y $6$ escapan:} En órdenes compuestos hay divisores propios ($2 \mid 4$, $2,3 \mid 6$), permitiendo que ningún elemento tenga orden igual a $|G|$ (como en $V_4$ o $\Dih_3$).
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 27 (B8): FORMALIZACIÓN - RIGIDEZ PRIMA
+% ---------------------------------------------------------------------
+\begin{frame}{Rigidez de Orden Primo: Todo Grupo de Orden $p$ es Cíclico}
+  \begin{block}{Corolario: Clasificación de Grupos de Orden Primo}
+    \scriptsize
+    Si $G$ es un grupo finito de orden primo $|G| = p$, entonces:
+    \begin{enumerate}\itemsep2.5pt
+      \item $G$ no posee subgrupos propios no triviales (sus únicos subgrupos son $\{e\}$ y $G$).
+      \item Todo elemento $g \neq e$ genera el grupo completo ($\langle g \rangle = G$), por lo que $G$ es \textbf{cíclico} ($\Cyc_p$) y, en particular, \textbf{abeliano}.
+    \end{enumerate}
+  \end{block}
+  \vspace{0.06cm}
+  \scriptsize
+  \begin{center}
+  \renewcommand{\arraystretch}{1.15}
+  \begin{tabular}{c c c c c c c}
+    \hline
+    Orden $|G|$ & $2$ & $3$ & $4$ & $5$ & $6$ & $7$ \\
+    \hline
+    Grupos posibles & $\Cyc_2$ & $\Cyc_3$ & $\Cyc_4, V_4$ & $\Cyc_5$ & $\Cyc_6, \Dih_3$ & $\Cyc_7$ \\
+    \hline
+  \end{tabular}
+  \end{center}
+  \vspace{0.04cm}
+  Hasta orden $5$, todos los grupos son abelianos; el primer grupo no abeliano aparece en el primer orden compuesto con dos factores primos distintos ($6 = 2 \cdot 3$, $\Dih_3$).
+\end{frame}
+
+% =====================================================================
+% BLOQUE 9: FALLA DEL RECÍPROCO EN A4
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 28 (A9): EXPLORACIÓN - ¿TIENE A4 UN SUBGRUPO DE ORDEN 6?
+% ---------------------------------------------------------------------
+\begin{frame}{¿Garantiza el Divisor $6 \mid 12$ un Subgrupo de Orden $6$ en $\Alt_4$?}
+  \vspace{0.05cm}
+  \footnotesize
+  El grupo de rotaciones del tetraedro regular $\Alt_4$ tiene orden $12$: contiene a $e$, los ocho $3$-ciclos ($\pm 120^\circ$) y las tres dobles transposiciones ($180^\circ$). Como $6 \mid 12$, ¿existirá un subgrupo $H \le \Alt_4$ de tamaño $6$? Supón que sí existe y deduce en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Número de piezas:} Si $|H| = 6$, ¿cuántas clases laterales izquierdas distintas de $H$ existen dentro de $\Alt_4$?
+    \item[(b)] \textbf{Tres clases para un $3$-ciclo:} Fija cualquiera de los ocho $3$-ciclos $\sigma \in \Alt_4$ y escribe la lista de tres clases $\{H,\; \sigma H,\; \sigma^2 H\}$. ¿Por qué al menos dos de estas tres listas deben ser iguales?
+    \item[(c)] \textbf{Colapso en $H$:} Verifica cada caso de igualdad ($H=\sigma H$, $H=\sigma^2 H$ y $\sigma H = \sigma^2 H$, usando $\sigma^3 = e$) para deducir que obligatoriamente $\sigma \in H$.
+    \item[(d)] \textbf{Contradicción:} ¿Cuántos elementos tendría que contener $H$ como mínimo si contiene a todo $3$-ciclo de $\Alt_4$?
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 29 (A9'): RESOLUCIÓN EXPLÍCITA - IMPOSIBILIDAD EN A4
+% ---------------------------------------------------------------------
+\begin{frame}{Prueba por Palomar de la Ausencia de Orden $6$ en $\Alt_4$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Índice $2$:} $[\Alt_4 : H] = 12 / 6 = 2$: solo hay dos clases laterales izquierdas de $H$ en todo $\Alt_4$.
+    \item[(b)] \textbf{Principio del Palomar:} Al colocar $3$ objetos ($H, \sigma H, \sigma^2 H$) en $2$ cajas (las únicas $2$ clases existentes), al menos dos coinciden.
+    \item[(c)] \textbf{Trampa para todo $3$-ciclo:}
+    \begin{itemize}\itemsep2pt
+      \item Si $H = \sigma H \implies \sigma \in H$.
+      \item Si $H = \sigma^2 H \implies \sigma^2 \in H \implies (\sigma^2)^2 = \sigma^4 = \sigma \in H$ (por cerradura).
+      \item Si $\sigma H = \sigma^2 H \implies \sigma^{-1}\sigma^2 = \sigma \in H$.
+    \end{itemize}
+    \item[(d)] \textbf{Explosión de tamaño:} Como $\sigma$ era arbitrario, los ocho $3$-ciclos pertenecen a $H$, más $e \in H$, obligando a $|H| \ge 9 > 6$: ¡contradicción!
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 30 (B9): FORMALIZACIÓN - CONTRAEJEMPLO AL RECÍPROCO
+% ---------------------------------------------------------------------
+\begin{frame}{El Límite de Lagrange: Falla del Recíproco en $\Alt_4$}
+  \begin{columns}[c]
+    \begin{column}{0.54\textwidth}
+      \begin{block}{Teorema: $\Alt_4$ Carece de Subgrupo de Orden $6$}
+        \scriptsize
+        El Teorema de Lagrange da una condición \textbf{necesaria}, pero \textbf{no suficiente}: aunque $6 \mid |\Alt_4| = 12$, el grupo $\Alt_4$ no tiene ningún subgrupo de orden $6$.
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      \textbf{Censo real de los $10$ subgrupos de $\Alt_4$:}
+      \begin{itemize}\itemsep2pt
+        \item Orden $1$: $\{e\}$ ($1$).
+        \item Orden $2$: $\langle(1\;2)(3\;4)\rangle$ y análogos ($3$).
+        \item Orden $3$: $\langle(2\;3\;4)\rangle$ y ejes vértice--cara ($4$).
+        \item Orden $4$: $V_4 = \{e, (1\;2)(3\;4), (1\;3)(2\;4), (1\;4)(2\;3)\}$ ($1$).
+        \item Orden $6$: \textbf{ninguno ($0$)}. \quad Orden $12$: $\Alt_4$ ($1$).
+      \end{itemize}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.68]
+          % Grafico de barras de divisores de 12 en A4
+          \draw[blackmain, thick, ->] (0,0)--(5.6,0) node[right, font=\tiny\bfseries] {$d \mid 12$};
+          \draw[blackmain, thick, ->] (0,0)--(0,2.85) node[above, font=\tiny\bfseries] {\# subgrupos};
+          \foreach \y in {1,2,3,4} {
+            \draw[graymuted!35, dotted] (0,\y*0.58)--(5.4,\y*0.58);
+            \node[left, font=\tiny] at (0,\y*0.58) {$\y$};
+          }
+          % Barras: d=1(1), d=2(3), d=3(4), d=4(1), d=6(0), d=12(1)
+          \fill[orangeacc!80] (0.35,0) rectangle (0.85,0.58);
+          \fill[orangeacc!80] (1.15,0) rectangle (1.65,1.74);
+          \fill[orangeacc!80] (1.95,0) rectangle (2.45,2.32);
+          \fill[orangeacc!80] (2.75,0) rectangle (3.25,0.58);
+          \fill[navyaccent!15] (3.55,0) rectangle (4.05,0.06);
+          \draw[navyaccent, thick, dashed] (3.55,0) rectangle (4.05,0.65);
+          \fill[orangeacc!80] (4.35,0) rectangle (4.85,0.58);
+          \foreach \x/\lbl in {0.6/$1$, 1.4/$2$, 2.2/$3$, 3.0/$4$, 3.8/$6$, 4.6/$12$} {
+            \node[below, font=\tiny\bfseries] at (\x,0) {\lbl};
+          }
+          \node[font=\tiny\bfseries, color=navyaccent] at (3.8,0.92) {$0$};
+        \end{tikzpicture}%
+      }{Divisores de $12$ frente al número real de subgrupos en $\Alt_4$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% =====================================================================
+% BLOQUE 10: MULTIPLICATIVIDAD DE ÍNDICES EN S4
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% SLIDE 31 (A10): EXPLORACIÓN - CADENAS EN S4
+% ---------------------------------------------------------------------
+\begin{frame}{Torres de Subgrupos y Multiplicación de Índices en $\Sym_4$}
+  \vspace{0.05cm}
+  \footnotesize
+  Dentro de $\Sym_4$ ($24$ elementos) viven tanto las simetrías del cuadrado $\Dih_4$ (orden $8$) como las rotaciones del tetraedro $\Alt_4$ (orden $12$), y dentro de ambas vive el subgrupo $V_4 = \{e, (1\;2)(3\;4), (1\;3)(2\;4), (1\;4)(2\;3)\}$ (orden $4$). Trabaja en tu cuaderno:
+  \vspace{0.15cm}
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Conteo por dos caminos:} Calcula los índices $[\Sym_4 : \Dih_4]$, $[\Dih_4 : V_4]$ y $[\Sym_4 : V_4]$. ¿Qué relación aritmética los une?
+    \item[(b)] \textbf{Ruta por $\Alt_4$:} Repite el cálculo para $[\Sym_4 : \Alt_4]$ y $[\Alt_4 : V_4]$.
+    \item[(c)] \textbf{Clases de $\Dih_4$ en $\Sym_4$:} Si $\Dih_4$ preserva las diagonales $\{1,3\}$ y $\{2,4\}$ del cuadrado, ¿a qué pareja de diagonales envía la transposición $(1\;2) \in \Sym_4$ al cuadrado? ¿Cuántas particiones de los $4$ vértices en dos pares existen?
+    \item[(d)] \textbf{Fórmula general:} Para cualquier cadena $K \le H \le G$, expresa $[G:K]$ mediante $[G:H]$ y $[H:K]$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 32 (A10'): RESOLUCIÓN EXPLÍCITA - TORRES DE ÍNDICES
+% ---------------------------------------------------------------------
+\begin{frame}{Cadenas $V_4 \le \Dih_4 \le \Sym_4$ y $V_4 \le \Alt_4 \le \Sym_4$}
+  \vspace{0.05cm}
+  \scriptsize
+  \begin{enumerate}\itemsep6.5pt
+    \item[(a)] \textbf{Cadena por $\Dih_4$:} $[\Sym_4 : \Dih_4] = 24/8 = 3$, $[\Dih_4 : V_4] = 8/4 = 2$ y $[\Sym_4 : V_4] = 24/4 = 6 = 3 \cdot 2$.
+    \item[(b)] \textbf{Cadena por $\Alt_4$:} $[\Sym_4 : \Alt_4] = 24/12 = 2$ y $[\Alt_4 : V_4] = 12/4 = 3$, dando el mismo producto $2 \cdot 3 = 6$.
+    \item[(c)] \textbf{Sentido geométrico de $[\Sym_4:\Dih_4]=3$:} Las $4$ etiquetas $\{1,2,3,4\}$ admiten exactamente $3$ formas de agruparse en dos diagonales sin orden: $\{13, 24\}$ (la de $\Dih_4$), $\{14, 23\}$ (obtenida con $(1\;2)\Dih_4$) y $\{12, 34\}$ (obtenida con $(2\;3)\Dih_4$).
+    \item[(d)] \textbf{Ley de la torre:} $[G:K] = \frac{|G|}{|K|} = \frac{|G|}{|H|}\cdot\frac{|H|}{|K|} = [G:H]\cdot[H:K]$.
+  \end{enumerate}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 33 (B10): FORMALIZACIÓN - MULTIPLICATIVIDAD DE ÍNDICES
+% ---------------------------------------------------------------------
+\begin{frame}{Multiplicatividad de Índices en Cadena y Mapa de $\Sym_4$}
+  \begin{columns}[c]
+    \begin{column}{0.53\textwidth}
+      \begin{block}{Proposición: Ley de Multiplicatividad de Índices}
+        \scriptsize
+        Si $K \le H \le G$ son subgrupos de un grupo finito $G$, entonces
+        \[
+          \eqbox{[G : K] = [G : H] \cdot [H : K].}
+        \]
+        Cada clase lateral de $H$ en $G$ se subdivide exactamente en $[H : K]$ copias desplazadas de $K$.
+      \end{block}
+      \vspace{0.05cm}
+      \scriptsize
+      En \texttt{Lab\_03.ipynb} construiremos automáticamente las clases laterales en $\Dih_4$ y $\Sym_4$, visualizaremos sus bloques en tablas de Cayley y verificaremos el vacío de orden $6$ en $\Alt_4$.
+    \end{column}
+    \begin{column}{0.44\textwidth}
+      \slidefig{%
+        \begin{tikzpicture}[scale=0.76]
+          \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3pt] (S4) at (0,2.2) {$\Sym_4$ ($24$)};
+          \node[rounded corners=3pt, draw=navyaccent, fill=navyaccent!10, thick, font=\scriptsize\bfseries, inner sep=3pt] (A4) at (-1.25,1.05) {$\Alt_4$ ($12$)};
+          \node[rounded corners=3pt, draw=orangeacc, fill=orangebg, thick, font=\scriptsize\bfseries, inner sep=3pt] (D4) at (1.25,1.05) {$\Dih_4$ ($8$)};
+          \node[rounded corners=3pt, draw=blackmain, fill=creambg, thick, font=\scriptsize\bfseries, inner sep=3pt] (V4) at (0,-0.15) {$V_4$ ($4$)};
+          \node[rounded corners=3pt, draw=graymuted, fill=creambg, thick, font=\tiny\bfseries, inner sep=2.5pt] (E) at (0,-1.15) {$\{e\}$ ($1$)};
+
+          \draw[navyaccent, thick] (S4)--(A4) node[midway, left=2pt, font=\tiny\bfseries] {$2$};
+          \draw[orangeacc, thick] (S4)--(D4) node[midway, right=2pt, font=\tiny\bfseries] {$3$};
+          \draw[navyaccent, thick] (A4)--(V4) node[midway, left=2pt, font=\tiny\bfseries] {$3$};
+          \draw[orangeacc, thick] (D4)--(V4) node[midway, right=2pt, font=\tiny\bfseries] {$2$};
+          \draw[blackmain, thick] (V4)--(E) node[midway, right=2pt, font=\tiny\bfseries] {$4$};
+        \end{tikzpicture}%
+      }{Dos rutas multiplicativas desde $V_4$ hasta $\Sym_4$ con producto $6$.}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% ---------------------------------------------------------------------
+% SLIDE 34: AUDITORÍA DE CIERRE (CANVAS LIMPIO)
+% ---------------------------------------------------------------------
+\begin{frame}{Síntesis Estructural y Preguntas de Frontera}
+  \vspace{0.15cm}
+  \footnotesize
+  Auditoría sin apuntes de los principios construidos hoy:
+  \vspace{0.22cm}
+  \begin{enumerate}\itemsep12pt
+    \item ¿Por qué dos clases laterales izquierdas distintas $aH$ y $bH$ nunca pueden traslaparse parcialmente, y qué biyección garantiza que todas tienen el mismo tamaño $|H|$?
+    \item ¿Por qué todo grupo de orden primo $p$ es necesariamente cíclico, y cómo demuestra $\Alt_4$ que la condición $|H| \mid |G|$ de Lagrange no basta para asegurar que exista un subgrupo de ese orden?
+    \item \textbf{Frontera abierta:} Al ordenar la tabla de Cayley de $\Dih_3$ por $\Cyc_3$, cada bloque $3\times 3$ quedó monocromático; al ordenarla por $K=\{e,f\}$, los bloques $2\times 2$ mezclaron clases. ¿Qué condición exacta sobre $gH$ y $Hg$ permite «colapsar» cada clase lateral en un único supernodo y definir una multiplicación coherente entre bloques?
+  \end{enumerate}
+\end{frame}
+
+\end{document}

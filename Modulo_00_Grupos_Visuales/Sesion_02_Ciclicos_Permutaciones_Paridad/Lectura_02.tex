@@ -149,11 +149,11 @@ Ahora podemos responder con precisión quirúrgica la pregunta inicial sobre rot
 % =====================================================================
 \manualsection[2. Grupos Cíclicos y Relojes Modulares]{2. Grupos Cíclicos $\Cyc_n$, Aritmética Modular $\Z_n$ y Polígonos Estrellados}
 
-El subgrupo de rotaciones $\Cyc_n = \{e, r, r^2, \dots, r^{n-1}\}$ es el prototipo de los grupos generados por un único elemento: decimos que un grupo $G$ es \term{cíclico} si existe algún $g \in G$ tal que $G = \langle g \rangle = \{g^k : k \in \Z\}$. Cuando $G$ tiene orden finito $n$, el generador $r$ cumple $r^n = e$ y multiplicar potencias de $r$ equivale exactamente a sumar sus exponentes como horas en un reloj de $n$ marcas:
+Recordemos de la Definición 5.2 de la Sesión 01 que el subgrupo de rotaciones $\Cyc_n = \{e, r, \dots, r^{n-1}\}$ (con presentación $\langle r \mid r^n = e \rangle$) es un grupo cíclico de orden $n$, generado por un solo elemento. Como $r^n = e$, multiplicar potencias de $r$ equivale exactamente a sumar sus exponentes como horas en un reloj de $n$ marcas:
 \[
-    r^a \cdot r^b = r^{(a+b) \bmod n}.
+    r^a \cdot r^b = r^{(a+b) \bmod n},
 \]
-Si trasladamos nuestra atención del movimiento físico $r^a$ al exponente entero $a \in \{0, 1, \dots, n-1\}$, obtenemos el grupo aditivo modular $\Z_n = (\{0, 1, \dots, n-1\}, +_n)$, donde la identidad es $0$ y el inverso aditivo de $a \neq 0$ es $n - a$. Ambos modelos ($\Cyc_n$ multiplicativo y $\Z_n$ aditivo) exhiben exactamente la misma estructura algebraica: uno habla en el idioma geométrico de rotaciones y el otro en el idioma aritmético de residuos módulo $n$.
+donde \term{$x \bmod n$} denota el residuo entero en $\{0, 1, \dots, n-1\}$ que queda al dividir $x$ entre $n$ (así la suma modular $a +_n b \equiv (a+b)\bmod n$). Si trasladamos nuestra atención del movimiento físico $r^a$ al exponente entero $a \in \{0, 1, \dots, n-1\}$, obtenemos el grupo aditivo modular $\Z_n = (\{0, 1, \dots, n-1\}, +_n)$, donde la identidad es $0$ y el inverso aditivo de $a \neq 0$ es $n - a$. Ambos modelos ($\Cyc_n$ multiplicativo y $\Z_n$ aditivo) exhiben exactamente la misma estructura algebraica: uno habla en el idioma geométrico de rotaciones y el otro en el idioma aritmético de residuos módulo $n$.
 
 ¿Todo elemento distinto de $e$ dentro de $\Cyc_n$ logra recorrer los $n$ vértices del reloj, o algunos quedan atrapados en polígonos menores? Explorémoslo geométricamente sobre el octágono regular $\Cyc_8$.
 
@@ -217,14 +217,14 @@ Si trasladamos nuestra atención del movimiento físico $r^a$ al exponente enter
 \end{tikzpicture}
 \end{center}
 
-En el reloj de $8$ horas, dar saltos de $2$ en $2$ desde $0$ visita únicamente $\{0, 2, 4, 6\}$ y regresa a $0$ en $4$ pasos; en cambio, dar saltos de $3$ en $3$ traza la estrella $\{8/3\}$ visitando los $8$ vértices en el orden $0 \to 3 \to 6 \to 1 \to 4 \to 7 \to 2 \to 5 \to 0$. ¿Qué regla aritmética separa los saltos que generan todo el reloj de aquellos que se cierran antes de tiempo?
+En el reloj de $8$ horas, dar saltos de $2$ en $2$ desde $0$ visita únicamente $\{0, 2, 4, 6\}$ y regresa a $0$ en $4$ pasos; en cambio, dar saltos de $3$ en $3$ traza la estrella $\{8/3\}$ visitando los $8$ vértices en el orden $0 \to 3 \to 6 \to 1 \to 4 \to 7 \to 2 \to 5 \to 0$. Para enunciar qué regla aritmética separa ambos casos, precisemos tres nociones básicas de divisibilidad entera: escribimos \term{$d \mid n$} («$d$ divide a $n$») cuando $n = d q$ para algún entero $q$; llamamos \term{máximo común divisor} $\gcd(k, n)$ (o $\operatorname{mcd}(k, n)$) al mayor entero positivo que divide simultáneamente a $k$ y a $n$ (y decimos que $k$ y $n$ son \termb{coprimos} si $\gcd(k, n) = 1$); y llamamos \term{mínimo común múltiplo} $\operatorname{mcm}(k, n)$ al menor entero positivo divisible por $k$ y por $n$.
 
 \begin{theorembox}{Orden de Potencias y Generadores de $\Cyc_n$}
 Sea $\Cyc_n = \langle r \mid r^n = e \rangle$ un grupo cíclico de orden $n$ y sea $k \in \Z$. El subgrupo $\langle r^k \rangle$ generado por $r^k$ tiene orden exactamente:
 \[
     \eqbox{\operatorname{ord}(r^k) = \frac{n}{\gcd(k, n)}.}
 \]
-En particular, $r^k$ es un \term{generador} de todo el grupo $\Cyc_n$ ($\langle r^k \rangle = \Cyc_n$) si y solo si $k$ y $n$ son \termb{coprimos}, es decir, $\gcd(k, n) = 1$. Además, por cada divisor positivo $d \mid n$ existe un único subgrupo de $\Cyc_n$ de tamaño $d$, a saber $\langle r^{n/d} \rangle$.
+En particular, $r^k$ es un \term{generador} de todo el grupo $\Cyc_n$ ($\langle r^k \rangle = \Cyc_n$) si y solo si $k$ y $n$ son coprimos ($\gcd(k, n) = 1$). Además, por cada divisor positivo $d \mid n$ existe un único subgrupo de $\Cyc_n$ de tamaño $d$, a saber $\langle r^{n/d} \rangle$.
 \end{theorembox}
 
 \noindent\textbf{Demostración:} Buscamos el menor entero positivo $m$ tal que $(r^k)^m = r^{km} = e$. Como $r$ tiene orden $n$, se cumple $r^{km} = e$ si y solo si $n$ divide a $km$; es decir, $km$ debe ser un múltiplo común positivo tanto de $k$ como de $n$. El menor múltiplo común positivo de ambos enteros es $\operatorname{mcm}(k, n) = \frac{k n}{\gcd(k, n)}$ (para $k > 0$; el caso $k=0$ da $\gcd(0,n)=n$ y orden $1$, y $k < 0$ comparte orden con $-k$). Igualando $k m_{\min} = \frac{kn}{\gcd(k,n)}$ y cancelando $k$, obtenemos $m_{\min} = \frac{n}{\gcd(k, n)}$. Finalmente, $\langle r^k \rangle = \Cyc_n \iff \operatorname{ord}(r^k) = n \iff \gcd(k,n) = 1$. \hfill$\square$
@@ -245,13 +245,13 @@ En el hexágono rotacional $\Cyc_6 = \{e, r, r^2, r^3, r^4, r^5\}$, los divisore
 Al cierre de la Sesión 01 dejamos abierta una asimetría desconcertante: en el triángulo equilátero las $6$ isometrías de $\Dih_3$ realizan todos los $3! = 6$ reordenamientos posibles de sus tres vértices, pero en el cuadrado solo $8$ de los $4! = 24$ reordenamientos de sus cuatro esquinas son simetrías rígidas ($\Dih_4$). Es hora de estudiar directamente el grupo completo de \emph{todos} los reordenamientos posibles sin restricción métrica.
 
 \begin{infobox}[navyaccent]{El Grupo Simétrico $\Sym_n$}
-Dado un conjunto de $n$ etiquetas $\{1, 2, \dots, n\}$, una \term{permutación} de grado $n$ es una función biyectiva $\sigma: \{1, 2, \dots, n\} \to \{1, 2, \dots, n\}$. El conjunto de todas estas biyecciones bajo la composición de funciones derecha-a-izquierda, $(\sigma \tau)(i) = \sigma(\tau(i))$, forma un grupo llamado el \termb{grupo simétrico} $\Sym_n$, cuyo orden es exactamente:
+Dado un conjunto de $n$ etiquetas $\{1, 2, \dots, n\}$, una \term{permutación} de grado $n$ es una \termb{función biyectiva} (o \emph{biyección}) $\sigma: \{1, 2, \dots, n\} \to \{1, 2, \dots, n\}$: una regla simultáneamente \emph{inyectiva} (entradas distintas van a salidas distintas) y \emph{suprayectiva} (todo destino es alcanzado), lo que equivale a admitir inversa exacta $\sigma^{-1}$. El conjunto de todas estas biyecciones bajo la composición de funciones derecha-a-izquierda, $(\sigma \tau)(i) = \sigma(\tau(i))$, forma un grupo llamado el \termb{grupo simétrico} $\Sym_n$, cuyo orden es exactamente:
 \[
     \eqbox{|\Sym_n| = n! = n \cdot (n-1) \cdots 2 \cdot 1.}
 \]
 \end{infobox}
 
-¿Por qué $\Dih_3$ agota $\Sym_3$ mientras que $\Dih_4$ es estrictamente menor que $\Sym_4$? En un triángulo equilátero, cualesquiera dos vértices distintos están unidos por un lado de longitud $\ell$: el grafo completo $K_3$ no posee diagonales, así que todo intercambio de etiquetas preserva automáticamente todas las distancias entre vértices. En cambio, en un cuadrado de lado $\ell$ los vértices opuestos $1$ y $3$ están a distancia diagonal $\sqrt{2}\,\ell \neq \ell$. La permutación que intercambia $1 \leftrightarrow 2$ y deja fijos a $3$ y $4$ envía el par $\{1, 3\}$ (distancia $\sqrt{2}\,\ell$) al par $\{2, 3\}$ (distancia $\ell$): pertenece a $\Sym_4$, pero \textbf{no} pertenece a $\Dih_4$. Toda simetría de $\Dih_n$ induce una permutación única de sus $n$ vértices, de modo que $\Dih_3 = \Sym_3$ (como acciones sobre $\{1,2,3\}$) y $\Dih_4 \le \Sym_4$ como subgrupo estricto de $8$ elementos dentro de $24$.
+¿Por qué $\Dih_3$ agota $\Sym_3$ mientras que $\Dih_4$ es estrictamente menor que $\Sym_4$? En un triángulo equilátero, cualesquiera dos vértices distintos están unidos por un lado de longitud $\ell$: el grafo completo $K_3$ (donde todo par de vértices está conectado por una arista) no posee diagonales, así que todo intercambio de etiquetas preserva automáticamente todas las distancias entre vértices. En cambio, en un cuadrado de lado $\ell$ los vértices opuestos $1$ y $3$ están a distancia diagonal $\sqrt{2}\,\ell \neq \ell$. La permutación que intercambia $1 \leftrightarrow 2$ y deja fijos a $3$ y $4$ envía el par $\{1, 3\}$ (distancia $\sqrt{2}\,\ell$) al par $\{2, 3\}$ (distancia $\ell$): pertenece a $\Sym_4$, pero \textbf{no} pertenece a $\Dih_4$. Toda simetría de $\Dih_n$ induce una permutación única de sus $n$ vértices, de modo que $\Dih_3 = \Sym_3$ (como acciones sobre $\{1,2,3\}$) y $\Dih_4 \le \Sym_4$ como subgrupo estricto de $8$ elementos dentro de $24$.
 
 Para manipular permutaciones sin dibujar matrices enormes, Cauchy introdujo la \term{notación de dos filas}, escribiendo arriba cada índice y abajo su imagen $\sigma(i)$, por ejemplo en $\Sym_6$:
 \[
@@ -473,11 +473,15 @@ donde $m$ es el número de transposiciones en \emph{cualquier} factorización $\
 \end{enumerate}
 \end{theorembox}
 
-Este invariante combinatorio conecta de inmediato con el álgebra lineal que usaremos intensivamente a partir del Módulo 01. Asociamos a cada $\sigma \in \Sym_n$ su \term{matriz de permutación} $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, es decir:
+Este invariante combinatorio conecta de inmediato con el álgebra lineal en $\R^n$. Para escribir sus entradas con precisión introducimos la \term{delta de Kronecker}:
+\[
+    \delta_{i, j} = \begin{cases} 1 & \text{si } i = j, \\ 0 & \text{si } i \neq j. \end{cases}
+\]
+Generalizando también la Definición 2.1 de la Sesión 01 de $\R^2$ a $\R^n$, decimos que un conjunto de vectores en $\R^n$ es \term{ortonormal} si cada vector es unitario ($\|\vec{v}\|=1$) y son mutuamente ortogonales ($\vec{u}\cdot\vec{v} = \sum_{k=1}^n u_k v_k = 0$), y el \term{grupo ortogonal} en dimensión $n$ es $\Orth(n) = \{M \in \R^{n\times n} \mid M^T M = I\}$. (Asimismo, la \term{traza} de cualquier matriz $M \in \R^{n\times n}$ es la suma diagonal $\Tr M = \sum_{i=1}^n M_{ii}$, que cumple la propiedad cíclica $\Tr(XY) = \Tr(YX)$). Asociamos entonces a cada $\sigma \in \Sym_n$ su \term{matriz de permutación} $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, es decir:
 \[
     \eqbox{(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}} \qquad \text{(un $1$ en la fila $\sigma(j)$, columna $j$, y $0$ en el resto).}
 \]
-Por construcción, $(P_\sigma P_\tau)\hat{e}_j = P_\sigma(\hat{e}_{\tau(j)}) = \hat{e}_{\sigma(\tau(j))} = P_{\sigma\tau}\hat{e}_j$, así que $P_{\sigma\tau} = P_\sigma P_\tau$. Más aún, $P_\sigma$ permuta vectores ortonormales de la base canónica, por lo que $P_\sigma^T P_\sigma = I$ ($P_\sigma^{-1} = P_\sigma^T = P_{\sigma^{-1}}$), y como cada transposición $\tau = (a\;b)$ corresponde a intercambiar dos columnas de la matriz identidad (lo cual multiplica el determinante por $-1$), se cumple $\det P_\tau = -1$ y por multiplicatividad del determinante:
+Por construcción, $(P_\sigma P_\tau)\hat{e}_j = P_\sigma(\hat{e}_{\tau(j)}) = \hat{e}_{\sigma(\tau(j))} = P_{\sigma\tau}\hat{e}_j$, así que $P_{\sigma\tau} = P_\sigma P_\tau$. Más aún, $P_\sigma$ permuta vectores ortonormales de la base canónica, por lo que $P_\sigma^T P_\sigma = I$ ($P_\sigma^{-1} = P_\sigma^T = P_{\sigma^{-1}} \in \Orth(n)$), y como cada transposición $\tau = (a\;b)$ corresponde a intercambiar dos columnas de la matriz identidad (lo cual multiplica el determinante por $-1$), se cumple $\det P_\tau = -1$ y por multiplicatividad del determinante:
 \[
     \eqbox{\det P_\sigma = \sgn(\sigma).}
 \]

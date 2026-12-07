@@ -65,7 +65,7 @@ Considera el reloj dodecagonal $\Cyc_{12} = \langle r \mid r^{12} = e \rangle$, 
 \end{problembox}
 
 \begin{problembox}{Problema 4: Representación Matricial de Permutaciones y Orientación en $\R^n$}
-A cada permutación $\sigma \in \Sym_n$ le asociamos la matriz $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, cuyas entradas son $(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}$.
+A cada permutación $\sigma \in \Sym_n$ le asociamos la matriz $P_\sigma \in \R^{n\times n}$ definida sobre la base canónica $\{\hat{e}_1, \dots, \hat{e}_n\}$ por $P_\sigma \hat{e}_j = \hat{e}_{\sigma(j)}$, cuyas entradas son $(P_\sigma)_{i,j} = \delta_{i,\sigma(j)}$ (donde la delta de Kronecker vale $\delta_{a,b} = 1$ si $a=b$ y $0$ si $a\neq b$).
 \begin{enumerate}[label=(\alph*)]
     \item Demuestra directamente mediante productos de matrices (o entrada por entrada con deltas de Kronecker) que $P_{\sigma\tau} = P_\sigma P_\tau$ para cualesquiera $\sigma, \tau \in \Sym_n$, y que $P_\sigma^T = P_{\sigma^{-1}}$. Deduce que $P_\sigma$ pertenece al grupo ortogonal $\Orth(n)$.
     \item Demuestra que $\det P_\sigma = \sgn(\sigma)$ para toda $\sigma \in \Sym_n$.
@@ -97,7 +97,7 @@ Abre el cuaderno \texttt{Lab\_02.ipynb} y recuerda redactar tu predicción escri
 \begin{enumerate}[label=(\alph*)]
     \item En el Experimento 2, al ordenar $\Sym_3$ colocando primero los elementos de $\Alt_3$ y después las $3$ transposiciones impares, describe la distribución exacta de bloques que observas en el mapa de calor de la tabla de Cayley de $\Sym_3$ y compárala con la diagonal simétrica de $\Cyc_6$.
     \item En el Experimento 3, reporta el conteo de permutaciones por estructura cíclica obtenido en $\Sym_4$ junto con su signo, y explica por qué los $12$ elementos filtrados como $\Alt_4$ pasan automáticamente la prueba computacional de cerradura.
-    \item Ejecuta la cápsula final sobre grafos de $5$ nodos bajo reetiquetado $A' = P_\sigma A P_\sigma^T$. Demuestra algebraicamente a partir de la propiedad cíclica $\Tr(X Y) = \Tr(Y X)$ por qué $\Tr(A^k)$ ($k = 1, 2, 3$) permanece exactamente invariante para toda permutación $\sigma \in \Sym_5$, y explica qué propiedad combinatoria del grafo mide $\frac{1}{6}\Tr(A^3)$.
+    \item Ejecuta la cápsula final sobre grafos de $5$ nodos bajo reetiquetado $A' = P_\sigma A P_\sigma^T$ (donde $A$ es la matriz de adyacencia: $A_{ij}=1$ si los nodos $i, j$ están conectados por una arista y $0$ en otro caso). Demuestra algebraicamente a partir de la propiedad cíclica de la traza ($\Tr M = \sum_i M_{ii}$, $\Tr(X Y) = \Tr(Y X)$) por qué $\Tr(A^k)$ ($k = 1, 2, 3$) permanece exactamente invariante para toda permutación $\sigma \in \Sym_5$, y explica qué propiedad combinatoria del grafo mide $\frac{1}{6}\Tr(A^3)$.
 \end{enumerate}
 \end{problembox}
 

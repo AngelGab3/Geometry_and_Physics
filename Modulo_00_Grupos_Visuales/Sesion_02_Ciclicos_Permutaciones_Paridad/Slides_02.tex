@@ -108,8 +108,8 @@
       \slidefig{%
         \begin{tikzpicture}[scale=0.75]
           % D3 global
-          \draw[rounded corners=6pt, draw=blackmain, fill=creambg, thick] (-2.0,-1.55) rectangle (2.0,1.55);
-          \node[font=\scriptsize\bfseries, color=blackmain] at (0, 1.30) {Sistema completo $\Dih_3$ ($6$ elementos)};
+          \draw[rounded corners=6pt, draw=blackmain, fill=creambg, thick] (-2.0,-1.55) rectangle (3.45,1.55);
+          \node[font=\scriptsize\bfseries, color=blackmain] at (0.725, 1.82) {Sistema completo $\Dih_3$ ($6$ elementos)};
           % C3 cerrado
           \draw[rounded corners=4pt, draw=orangeacc, fill=orangebg, line width=1.2pt] (-1.8,0.05) rectangle (1.8,1.02);
           \node[font=\scriptsize\bfseries, color=orangeacc] at (-1.05, 0.72) {$\Cyc_3 \le \Dih_3$};
@@ -120,7 +120,7 @@
           \node[font=\scriptsize\bfseries, color=navyaccent, anchor=west] at (-1.70, -0.56) {$\mathcal{R}_-$ (no cierra)};
           \node[font=\scriptsize] at (0.72, -0.85) {$\{f,\; fr,\; fr^2\}$};
           % Flecha de fuga
-          \draw[-{Stealth[length=2mm]}, navyaccent, line width=1.1pt] (0.85, -0.32) to[out=65, in=-65] node[right=1pt, font=\tiny\bfseries] {$(fr)f = r^2$} (0.85, 0.25);
+          \draw[-{Stealth[length=2mm]}, navyaccent, line width=1.1pt] (1.8,-0.75) to[out=0, in=0, looseness=1.6] node[right=1pt, font=\tiny\bfseries, align=left] {$f(fr)$\\$= r$} (1.8,0.55);
         \end{tikzpicture}%
       }{Dos reflexiones abandonan $\mathcal{R}_-$ y caen en $\Cyc_3$.}
     \end{column}
@@ -204,21 +204,25 @@
                 \ifnum\val=3 \node[font=\tiny] at (\c*0.5+0.25, 0.75-\r*0.42) {$r^3$}; \fi
               }
             }
-            \draw[blackmain!70, thin] (0,-0.72) grid[xstep=0.5,ystep=0.42] (2.0,0.96);
+            \begin{scope}[shift={(0,-0.72)}]\draw[blackmain!70, thin] (0,0) grid[xstep=0.5,ystep=0.42] (2.0,1.68);\end{scope}
           \end{scope}
           % D3 bloques abajo
           \begin{scope}[yshift=-0.95cm, xshift=-0.45cm]
-            \node[font=\scriptsize\bfseries] at (1.5, 0.98) {Bloques de $\Dih_3$ ($\Cyc_3$ vs. $\mathcal{R}_-$)};
+            \node[font=\scriptsize\bfseries] at (1.5, 1.35) {Bloques de $\Dih_3$ ($\Cyc_3$ vs. $\mathcal{R}_-$)};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0.75, 0.92) {$\Cyc_3$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (2.25, 0.92) {$\mathcal{R}_-$};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (-0.3, 0.21) {$\Cyc_3$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (-0.3, -0.81) {$\mathcal{R}_-$};
             \fill[orangeacc!25] (0, -0.3) rectangle (1.5, 0.72);
             \fill[navyaccent!18] (1.5, -0.3) rectangle (3.0, 0.72);
             \fill[navyaccent!18] (0, -1.32) rectangle (1.5, -0.3);
             \fill[orangeacc!25] (1.5, -1.32) rectangle (3.0, -0.3);
             \draw[blackmain, thick] (0,-1.32) rectangle (3.0,0.72);
             \draw[blackmain, thick] (1.5,-1.32)--(1.5,0.72) (0,-0.3)--(3.0,-0.3);
-            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (0.75, 0.21) {$\Cyc_3$ (cerrado)};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black, align=center] at (0.75, 0.21) {$\Cyc_3$\\[-1pt]{\tiny cerrado}};
             \node[font=\tiny\bfseries, color=navyaccent] at (2.25, 0.21) {$\mathcal{R}_-$};
             \node[font=\tiny\bfseries, color=navyaccent] at (0.75, -0.81) {$\mathcal{R}_-$};
-            \node[font=\tiny\bfseries, color=orangeacc!90!black] at (2.25, -0.81) {$\Cyc_3$ (fuga)};
+            \node[font=\tiny\bfseries, color=orangeacc!90!black, align=center] at (2.25, -0.81) {$\Cyc_3$\\[-1pt]{\tiny fuga}};
           \end{scope}
         \end{tikzpicture}%
       }{Cuadrado latino y simetría diagonal vs. estructura por bloques.}
@@ -287,7 +291,7 @@
         \begin{tikzpicture}[scale=0.82]
           \draw[graymuted!45, thin] (0,0) circle (1.55);
           \foreach \j in {0,...,5} {
-            \coordinate (H\j) at ({90-\j*60}:1.55);
+            \coordinate (H\j) at ({90+\j*60}:1.55);
           }
           % Triangulo r^2 (naranja)
           \draw[orangeacc, line width=1.3pt] (H0)--(H2)--(H4)--cycle;
@@ -363,20 +367,24 @@
         \begin{tikzpicture}[scale=0.78]
           % Cuadrado k=2 arriba izq
           \begin{scope}[xshift=-1.35cm]
-            \foreach \j in {0,...,7} { \coordinate (A\j) at ({90-\j*45}:1.1); }
+            \foreach \j in {0,...,7} { \coordinate (A\j) at ({90+\j*45}:1.1); }
             \draw[graymuted!35] (0,0) circle (1.1);
             \draw[navyaccent, line width=1.2pt] (A0)--(A2)--(A4)--(A6)--cycle;
             \foreach \j in {0,...,7} { \fill[blackmain] (A\j) circle (1.5pt); }
+            \node[font=\tiny] at (90:1.33) {$0$};
+            \node[font=\tiny] at (135:1.33) {$1$};
             \node[font=\tiny\bfseries, color=navyaccent] at (0,-1.42) {$r^2$: orden $8/2=4$};
           \end{scope}
           % Octagrama k=3 arriba der
           \begin{scope}[xshift=1.45cm]
-            \foreach \j in {0,...,7} { \coordinate (B\j) at ({90-\j*45}:1.1); }
+            \foreach \j in {0,...,7} { \coordinate (B\j) at ({90+\j*45}:1.1); }
             \draw[graymuted!35] (0,0) circle (1.1);
             \foreach \j [evaluate=\j as \jn using {int(mod(\j+3,8))}] in {0,...,7} {
               \draw[orangeacc, line width=1.1pt] (B\j)--(B\jn);
             }
             \foreach \j in {0,...,7} { \fill[blackmain] (B\j) circle (1.5pt); }
+            \node[font=\tiny] at (90:1.33) {$0$};
+            \node[font=\tiny] at (135:1.33) {$1$};
             \node[font=\tiny\bfseries, color=orangeacc] at (0,-1.42) {$r^3$: orden $8/1=8$};
           \end{scope}
         \end{tikzpicture}%
@@ -452,14 +460,15 @@
           % Permutado (1 2) der -> reloj de arena
           \begin{scope}[xshift=1.5cm]
             \draw[orangeacc, thick] (-0.75,0.75)--(0.75,0.75)--(-0.75,-0.75)--(0.75,-0.75)--cycle;
+            \draw[navyaccent, dashed, thick] (-0.75,0.75)--(-0.75,-0.75);
             \node[above left, font=\tiny\bfseries, color=orangeacc] at (-0.75,0.75) {$1$};
             \node[above right, font=\tiny\bfseries, color=orangeacc] at (0.75,0.75) {$2$};
             \node[below left, font=\tiny\bfseries] at (-0.75,-0.75) {$3$};
             \node[below right, font=\tiny\bfseries] at (0.75,-0.75) {$4$};
-            \node[font=\tiny\bfseries, color=orangeacc] at (0,-1.25) {$1\leftrightarrow 2$: rompe $1\text{--}3$};
+            \node[font=\tiny\bfseries, color=navyaccent] at (0,-1.25) {$d(1,3)=\ell\neq\sqrt{2}\,\ell$};
           \end{scope}
         \end{tikzpicture}%
-      }{La transposición $(1\;2) \in \Sym_4$ cruza bordes y no es simetría de $\Dih_4$.}
+      }{La transposición $(1\;2) \in \Sym_4$ acorta la diagonal $1\text{--}3$: no pertenece a $\Dih_4$.}
     \end{column}
   \end{columns}
 \end{frame}
@@ -928,19 +937,18 @@
     \begin{column}{0.44\textwidth}
       \slidefig{%
         \begin{tikzpicture}[scale=0.82]
-          % Caja A_3 arriba
           \draw[rounded corners=4pt, draw=orangeacc, fill=orangebg, thick] (-2.1, 0.35) rectangle (2.1, 1.45);
           \node[font=\scriptsize\bfseries, color=orangeacc, anchor=west] at (-1.95, 1.18) {$\Alt_3$ ($+1$)};
-          \node[font=\scriptsize] at (0.35, 0.85) {$e,\;\;(1\;2\;3),\;\;(1\;3\;2)$};
-          % Caja Impares abajo
+          \node[font=\scriptsize] (p1) at (-0.9, 0.72) {$e$};
+          \node[font=\scriptsize] (p2) at ( 0.3, 0.72) {$(1\;2\;3)$};
+          \node[font=\scriptsize] (p3) at ( 1.5, 0.72) {$(1\;3\;2)$};
           \draw[rounded corners=4pt, draw=navyaccent, dashed, fill=navyaccent!10, thick] (-2.1, -1.35) rectangle (2.1, -0.25);
-          \node[font=\scriptsize\bfseries, color=navyaccent, anchor=west] at (-1.95, -0.52) {Impares ($-1$)};
-          \node[font=\scriptsize] at (0.35, -0.92) {$(1\;2),\;(1\;3),\;(2\;3)$};
-          % Flechas de biyeccion (1 2)*sigma
-          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (-0.35, 0.55) -- (-0.35, -0.45);
-          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (0.55, 0.55) -- (0.55, -0.45);
-          \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (1.45, 0.55) -- (1.45, -0.45);
-          \node[font=\tiny\bfseries, color=blackmain] at (-1.25, 0.05) {$\Phi(\sigma)=(1\;2)\sigma$};
+          \node[font=\scriptsize\bfseries, color=navyaccent, anchor=west] at (-1.95, -1.10) {Impares ($-1$)};
+          \node[font=\scriptsize] (q1) at (-0.9, -0.62) {$(1\;2)$};
+          \node[font=\scriptsize] (q2) at ( 0.3, -0.62) {$(1\;3)$};
+          \node[font=\scriptsize] (q3) at ( 1.5, -0.62) {$(2\;3)$};
+          \foreach \i in {1,2,3} { \draw[{Stealth[length=1.8mm]}-{Stealth[length=1.8mm]}, blackmain, thick] (p\i.south) -- (q\i.north); }
+          \node[font=\tiny\bfseries, color=blackmain, anchor=east] at (-1.0, 0.05) {$\Phi(\sigma)=(1\;2)\sigma$};
         \end{tikzpicture}%
       }{Emparejamiento uno a uno entre las mitades par e impar de $\Sym_3$.}
     \end{column}
@@ -988,8 +996,8 @@
         Las $12$ rotaciones propias del tetraedro regular ($\det R = +1$ en $\R^3$) coinciden exactamente con $\Alt_4$:
         \begin{itemize}\itemsep2pt
           \item \textbf{$1$ identidad:} $e$.
-          \item \textbf{$8$ giros de $\pm 120^\circ$:} los ocho $3$-ciclos ($\sgn = +1$), $2$ por cada uno de los $4$ ejes vértice--cara opuesta.
-          \item \textbf{$3$ giros de $180^\circ$:} $(1\;2)(3\;4)$, $(1\;3)(2\;4)$, $(1\;4)(2\;3)$ ($\sgn = +1$), uno por cada eje arista--arista opuesta.
+          \item \textbf{$8$ giros de $\pm 120^\circ$:} los ocho $3$-ciclos ($\sgn = +1$), $2$ por cada uno de los $4$ ejes vértice--cara opuesta (eje naranja).
+          \item \textbf{$3$ giros de $180^\circ$:} $(1\;2)(3\;4)$, $(1\;3)(2\;4)$, $(1\;4)(2\;3)$ ($\sgn = +1$), uno por cada eje arista--arista opuesta (eje azul).
         \end{itemize}
       \end{block}
       \vspace{0.04cm}
@@ -1000,34 +1008,35 @@
       \slidefig{%
         \begin{tikzpicture}[scale=0.82]
           \coordinate (T1) at (0, 1.35);
-          \coordinate (T2) at (-1.2, -0.65);
-          \coordinate (T3) at (1.2, -0.65);
-          \coordinate (T4) at (0.32, 0.12);
-          \coordinate (C234) at (0.107, -0.39);
-          \coordinate (M12) at (-0.6, 0.35);
-          \coordinate (M34) at (0.76, -0.265);
-
-          \draw[dashed, graymuted, line width=0.8pt] (T2)--(T4) (T3)--(T4) (T1)--(T4);
-          \fill[orangeacc!10, opacity=0.65] (T1)--(T2)--(T3)--cycle;
-          \draw[blackmain, line width=1.25pt] (T1)--(T2)--(T3)--cycle;
-
-          % Eje vertice-cara (naranja)
-          \draw[orangeacc, line width=1.15pt] (0, 1.75)--(T1);
-          \draw[orangeacc, dotted, thick] (T1)--(C234);
-          \draw[orangeacc, line width=1.15pt] (C234)--(0.18,-1.05);
-          \draw[-{Stealth[length=1.6mm]}, orangeacc, thick] (-0.32, 1.56) arc (145:395:0.34 and 0.11);
-
-          % Eje arista-arista (azul)
-          \draw[navyaccent, line width=1.1pt] (-1.2, 0.62)--(M12);
+          \coordinate (T2) at (-1.2, -0.55);
+          \coordinate (T3) at (0.55, -0.85);
+          \coordinate (T4) at (1.15, -0.15);
+          \coordinate (C234) at (0.167, -0.517);
+          \coordinate (X1) at (0.191, -0.789);   % eje naranja cruza arista 2-3 en proyección
+          \coordinate (M12) at (-0.6, 0.4);
+          \coordinate (M34) at (0.85, -0.5);
+          % ocultos
+          \draw[dashed, graymuted, line width=0.8pt] (T2)--(T4);
+          \draw[orangeacc, dotted, thick] (T1)--(X1);
           \draw[navyaccent, dotted, thick] (M12)--(M34);
-          \draw[navyaccent, line width=1.1pt] (M34)--(1.35, -0.52);
-
+          % caras visibles 1-2-3 y 1-3-4
+          \fill[orangeacc!10, opacity=0.65] (T1)--(T2)--(T3)--cycle;
+          \fill[orangeacc!6, opacity=0.65] (T1)--(T3)--(T4)--cycle;
+          \draw[blackmain, line width=1.25pt] (T1)--(T2)--(T3)--(T4)--cycle (T1)--(T3);
+          % tramos visibles de ejes
+          \draw[orangeacc, line width=1.15pt] (-0.036, 1.75)--(T1);
+          \draw[orangeacc, line width=1.15pt] (X1)--(0.242, -1.357);
+          \draw[-{Stealth[length=1.6mm]}, orangeacc, thick] (-0.32, 1.56) arc (145:395:0.34 and 0.11);
+          \draw[navyaccent, line width=1.1pt] (-1.18, 0.76)--(M12);
+          \draw[navyaccent, line width=1.1pt] (M34)--(1.43, -0.86);
+          \node[font=\tiny\bfseries, color=orangeacc, right] at (0.2, 1.68) {$\pm 120^\circ$};
+          \node[font=\tiny\bfseries, color=navyaccent, above] at (-1.18, 0.76) {$180^\circ$};
           \fill (T1) circle (1.8pt) node[above left=0pt, font=\tiny\bfseries] {$1$};
-          \fill (T2) circle (1.8pt) node[below left=0pt, font=\tiny\bfseries] {$2$};
-          \fill (T3) circle (1.8pt) node[below right=0pt, font=\tiny\bfseries] {$3$};
-          \fill[graymuted] (T4) circle (1.6pt) node[above right=0pt, font=\tiny\bfseries] {$4$};
+          \fill (T2) circle (1.8pt) node[left=1pt, font=\tiny\bfseries] {$2$};
+          \fill (T3) circle (1.8pt) node[below left=0pt, font=\tiny\bfseries] {$3$};
+          \fill (T4) circle (1.8pt) node[right=1pt, font=\tiny\bfseries] {$4$};
         \end{tikzpicture}%
-      }{Dos familias de ejes rotacionales en el tetraedro ($\Alt_4$).}
+      }{Eje vértice--cara (naranja, $\pm120^\circ$) y eje arista--arista (azul, $180^\circ$) del tetraedro ($\Alt_4$).}
     \end{column}
   \end{columns}
 \end{frame}
